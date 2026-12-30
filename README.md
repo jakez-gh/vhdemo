@@ -8,7 +8,7 @@ A 30-minute technical demo: take a standard wealth management skill, change it t
 
 A general-purpose skill doesn't know a firm's rules, data sources or approval process. Here, three records disagree about one client's plan to buy a lake house. [Anthropic's skill](demo/backups/standard-skill.md) stopped and asked the advisor. [The adapted skill](demo/backups/petra-brief.md) delivers a brief that shows every version and turns the conflict into a question for the client. A [second firm](demo/backups/larkmoor-brief.md) uses the same skill with different rules and gets a different brief.
 
-An advisor rarely has just one meeting. `/prep-week` gives each client in the week to a separate agent, has other agents check the facts, and returns a one-page plan.
+An advisor rarely has just one meeting. `/prep-week` splits a week of them the way a careful office would: one agent for each client, so private records stay apart, another to check each client's facts, because writers shouldn't check their own work, and a lead that puts it all on one page.
 
 ## How it fits together
 
@@ -75,13 +75,15 @@ Each of these is a setting in the firm's profile. The skills and agents stay the
 - **Private fields never leave the server.** Tax IDs and birth dates are removed first.
 - **One client for each agent.** When a team prepares a week, a script blocks a preparer or checker from reading a second client.
 - **Read-only.** No tool lists clients, changes a record or sends anything.
-- **Every tool call is logged,** including refused ones.
+- **Every call that reaches the server is logged,** including refused ones. In this demo the log is printed, not stored.
 
 ## Starting point
 
 The standard version is the `pre-meeting` skill from Anthropic's [Claude for Financial Advisors](https://github.com/anthropics/claude-for-financial-advisors) plugin, version 2.2.1. An unchanged copy is in [plugins/](plugins/index.md), under its Apache 2.0 license.
 
 ## Try what is built
+
+This needs Claude Code, Node 22 or later and Python 3.
 
 ```
 python3 scripts/check_sample_data.py   # show where the records disagree

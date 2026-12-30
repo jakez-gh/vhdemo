@@ -111,7 +111,7 @@ def ask(kind, case, planted, busy, plugin, mcp, cwd):
     env = {**os.environ, "ENABLE_CLAUDEAI_MCP_SERVERS": "false", "CLAUDE_CODE_DISABLE_BACKGROUND_TASKS": "1"}
     out = subprocess.run(
         ["claude", "-p", prompt, "--model", "sonnet", "--plugin-dir", str(plugin), "--strict-mcp-config", "--mcp-config", str(mcp),
-         "--allowedTools", "Skill,mcp__client-records", "--setting-sources", "", "--output-format", "stream-json", "--verbose", *options],
+         "--allowedTools", "Skill,mcp__client-records", "--settings", str(ROOT / "scripts/demo_settings.json"), "--setting-sources", "", "--output-format", "stream-json", "--verbose", *options],
         cwd=cwd, env=env, capture_output=True, text=True, timeout=300, stdin=subprocess.DEVNULL).stdout
     run = {"kind": kind, "case": case, "planted": planted, "busy": busy, "reply": "", "agents": [], "reads": {}, "blocked": 0, "error": None}
     names = {}

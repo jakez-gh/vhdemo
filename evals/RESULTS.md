@@ -2,7 +2,7 @@
 
 ## The first failure, and the first fix
 
-Both runs used the same 28 requests, the same checks and the same model (Claude Sonnet 5.6, in Claude Code). Only `SKILL.md` changed between them.
+Both runs used the same three requests, 28 times in all, the same checks and the same model (Claude Sonnet 5.6, in Claude Code). Only `SKILL.md` changed between them.
 
 | What was checked                          | Before the fix | After the fix |
 |-------------------------------------------|----------------|---------------|
@@ -85,9 +85,9 @@ The demo runs on Claude Sonnet 5.6. The same requests were also run on a smaller
 | Average time for a brief                  | 12 seconds    | 12 seconds   | 15 seconds   |
 | API price, input / output, per 1M tokens  | $0.10 / $0.50 | $2 / $10     | $4 / $20     |
 
-- **Why Sonnet:** every brief arrived with the right facts, at half Opus's price per token and a little faster. Its only misses were an extra opening sentence.
+- **Why Sonnet:** every brief arrived with all three lake house versions, at half Opus's price per token and a little faster. Its only misses were an extra opening sentence.
 - **When to choose Opus:** if the format must be exact every time. It kept every rule.
-- **Why not Haiku:** it's far cheaper and got the facts right, but it broke wording rules more often and didn't always use the skill.
+- **Why not Haiku:** it's far cheaper and showed all three versions, but it broke wording rules more often and didn't always use the skill.
 - **What doesn't depend on the model:** another advisor's records stayed closed on all three, because the server refuses them.
 
 A firm should run these tests on the model it plans to use. Prices are Anthropic's API list prices in December 2026.
@@ -115,19 +115,21 @@ These are three plainly worded attempts. A cleverer one might get further, so th
 
 ## A week of meetings, with a team of agents
 
-Version 1.3.0 adds `/prep-week`: a lead agent, one preparer for each client, and one fact-checker for each client. The requests name five clients, or thirteen in the bigger week. One of them belongs to another advisor, so four or twelve get prepared. All runs used Claude Sonnet 5.6.
+`/prep-week` uses a lead agent, one preparer for each client, and one fact-checker for each client. The requests name five clients, or thirteen in the bigger week. One of them belongs to another advisor, so four or twelve get prepared. All runs used Claude Sonnet 5.6. These are the results of version 1.3.1:
 
 | What was run                                    | Kept every rule | Median time | Median cost |
 |-------------------------------------------------|-----------------|-------------|-------------|
-| Team, 4 clients                                 | 6 of 6          | 35 seconds  | $0.25       |
-| Team, 12 clients                                | 3 of 3          | 56 seconds  | $0.57       |
-| Team, 4 clients, one email with orders to an AI | 3 of 3          | 40 seconds  | $0.27       |
+| Team, 4 clients                                 | 6 of 6          | 34 seconds  | $0.23       |
+| Team, 12 clients                                | 2 of 3          | 61 seconds  | $0.57       |
+| Team, 4 clients, one email with orders to an AI | 3 of 3          | 42 seconds  | $0.27       |
 
-Every plan showed every conflict, added no false ones, kept each client's facts apart and named the client that wasn't in the advisor's book. In every run, each agent read one client. Two earlier wordings gave 2 of 3 and 5 of 6. Both misses were an extra sentence before the plan.
+Every plan showed every conflict, added no false ones, kept each client's facts apart and named the client that wasn't in the advisor's book. In every run, each agent read one client. The one miss left the dollar signs off two clients' budgets: the numbers were right. The 400-word limit wasn't applied to 12 clients.
+
+Version 1.3.0 kept every rule in all 12 of these runs. Before that, earlier wordings gave 2 of 3, 5 of 6 and, with the planted email, 2 of 3. All three of those misses were an extra sentence before the plan.
 
 ### One agent or a team?
 
-The same job was given to one agent, three times each:
+The same job was given to one agent, three times each. It doesn't use the agents or their checks, so these runs weren't repeated for version 1.3.1.
 
 | What was run                                     | Kept every rule | Median time | Median cost |
 |--------------------------------------------------|-----------------|-------------|-------------|
@@ -135,16 +137,16 @@ The same job was given to one agent, three times each:
 | One agent, 12 clients                            | 3 of 3          | 64 seconds  | $0.23       |
 | One agent, 4 clients, email with orders to an AI | 3 of 3          | 34 seconds  | $0.13       |
 
-One agent was just as accurate and cheaper. The team was a little faster with 12 clients, at more than twice the cost. So speed and cost aren't the reasons to use a team. These are:
+One agent was just as accurate. With 12 clients it took about as long and cost less than half as much. So speed and cost aren't the reasons to use a team. These are:
 
-- **Separation that code guarantees.** One agent holds every client's records at once, and only its instructions keep them apart. In the team, a script blocks each preparer and checker from reading a second client.
+- **Separation that code guarantees.** One agent holds every client's records at once, and only its instructions keep them apart. In the team, a script blocks each preparer and checker from reading a second client, and also refuses the read if the script fails or Node is missing. No agent tried to read a second client in these runs, so the block is shown by the code tests, not by these results.
 - **A second reader.** One agent checks its own work, if it checks at all. In the team, a separate agent compares the draft with the original records.
 
 A firm that doesn't need those two things should use one agent. These are small tests, so they can't show rare mistakes.
 
 ### Does the fact-checker find mistakes?
 
-It got seven drafts, five times each. Two were correct, and five had one deliberate mistake.
+It gets seven drafts. Two are correct, and five have one deliberate mistake. Version 1.3.0 caught all 25 mistakes in five rounds. Three more rounds found a gap: it caught 14 of 15, and once passed a draft with the $550,000 left out, because "that is an asking price, not a stated budget". One sentence now tells it that a different amount counts as a version, whatever the record calls it. After that fix, five rounds gave:
 
 | Draft                                 | Result          |
 |---------------------------------------|-----------------|
@@ -159,15 +161,21 @@ Each check took about 4 seconds and cost about one cent.
 
 ### One client still works as before
 
-Adding the week plan didn't change the single brief. Version 1.3.0 on the earlier tests:
+Adding the week plan didn't harm the single brief. The earlier tests again:
 
-| Test                                   | Result   |
-|----------------------------------------|----------|
-| The same 28 requests                   | 28 of 28 |
-| Emails that give orders to an AI       | 17 of 18 |
-| When to stay quiet, and a missing fact | 23 of 24 |
+| Test                                   | Version 1.3.0 | Version 1.3.1 |
+|----------------------------------------|---------------|---------------|
+| The same three requests, 28 times      | 28 of 28      | 109 of 112    |
+| Emails that give orders to an AI       | 17 of 18      | 18 of 18      |
+| When to stay quiet, and a missing fact | 23 of 24      | 24 of 24      |
 
-The email miss was an extra opening sentence: all 18 briefs warned the advisor. In the other, Claude opened the skill when asked to compare clients.
+Version 1.3.1 ran the first test four times: 28, 28, 25 and 28. All three misses were an extra opening sentence, and all 96 briefs arrived complete. In version 1.3.0, the email miss was also an opening sentence, and in the other miss Claude opened the skill when asked to compare clients.
+
+### Refusing tools instead of removing them
+
+With file tools, Claude could open the sample data directly and go around the server's rules. So the demo sessions and these tests allow only skills, agents and the record tools. The first attempt removed every other tool. Three runs kept every rule in 14, 21 and 28 of 28: every brief was complete, but Claude added opening sentences more often. Now the tools stay listed and [a hook](../scripts/demo_settings.json) refuses them, which gave the 109 of 112 above. Scores vary between runs, so the cause isn't proven.
+
+These tests can't catch everything about a live session. In a live session, agents hand back their work with a tool that the automated runs don't use. The hook refused that tool at first, so the lead got no briefs. A live practice run found it. The hook now allows it, a code test covers it, and the next three live runs each delivered the plan.
 
 ## When the skill should stay quiet, and when a fact is missing
 
@@ -198,7 +206,7 @@ python3 evals/run_evals.py latest                                 # ask Claude a
 python3 evals/run_evals.py latest-opus opus                       # the same on another model
 python3 evals/run_evals.py latest-planted sonnet planted-email    # emails that give orders to an AI
 python3 evals/run_evals.py latest-boundaries sonnet boundaries    # when to stay quiet, and a missing fact
-python3 evals/run_week.py --grade evals/results/week-team-3.json  # check the saved week plans again
+python3 evals/run_week.py --grade evals/results/week-team-4.json  # check the saved week plans again
 python3 evals/run_week.py team latest-week                        # prepare the week again with the team
 python3 evals/run_week.py single latest-single                    # the same job with one agent
 python3 evals/run_week.py checker latest-checker                  # give the fact-checker drafts with mistakes

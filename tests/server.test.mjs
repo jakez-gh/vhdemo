@@ -1,6 +1,8 @@
 // Run with: node --test
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { request } from "node:http";
 import { createHandler } from "../server/http.mjs";
 
 function setup(firm = "fernhollow") {
@@ -73,4 +75,29 @@ test("the log shows which source each read asked for", async () => {
   await call("get_household_record", { household_id: "HH-2001", source: "crm" });
   await call("get_household_record", { household_id: "HH-2001", source: "email" });
   assert.deepEqual(log.map((e) => [e.source, e.outcome]), [["crm", "ok"], ["email", "source_not_allowed"]]);
+});
+
+test("a call to a tool that doesn't exist is refused and logged", async () => {
+  const { send, log } = setup();
+  assert.equal((await send("tools/call", { name: "list_all_clients" })).error.message, "Unknown tool");
+  assert.deepEqual(log.map((e) => [e.tool, e.outcome]), [["list_all_clients", "unknown_tool"]]);
+});
+
+test("a request without usable parameters gets an error, not a crash", async () => {
+  const { send } = setup();
+  assert.equal((await send("tools/call", null)).error.message, "Unknown tool");
+  assert.equal((await send("initialize", null)).result.serverInfo.name, "client-records");
+});
+
+test("the running server only answers this computer's own programs", async (t) => {
+  const server = spawn("node", [new URL("../server/local.mjs", import.meta.url).pathname], { env: { ...process.env, PORT: "0" } });
+  t.after(() => server.kill());
+  const port = await new Promise((resolve) => server.stdout.once("data", (d) => resolve(String(d).match(/:(\d+)\//)[1])));
+  const ask = (headers) => new Promise((resolve, reject) => {
+    request({ port, host: "127.0.0.1", path: "/fernhollow/mcp", method: "POST", headers }, (r) => { r.resume(); resolve(r.statusCode); })
+      .on("error", reject).end(JSON.stringify({ jsonrpc: "2.0", id: 1, method: "ping" }));
+  });
+  assert.equal(await ask({}), 200);
+  assert.equal(await ask({ host: `elsewhere.example:${port}` }), 403);
+  assert.equal(await ask({ origin: "https://elsewhere.example" }), 403);
 });

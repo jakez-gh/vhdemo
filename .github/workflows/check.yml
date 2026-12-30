@@ -23,7 +23,8 @@ jobs:
           score before | grep "every rule: 15 of 28"
           score after | grep "every rule: 27 of 28"
           week() { python3 evals/run_week.py --grade "evals/results/$1.json" || true; }
-          week week-team-3 | grep "every rule: 6 of 6"
-          week week-checker-2 | grep "every rule: 35 of 35"
+          week week-team-4 | grep "every rule: 6 of 6"
+          week week-checker-3 | grep "every rule: 20 of 21"
+          week week-checker-4 | grep "every rule: 35 of 35"
       - name: Anthropic's plugin is unchanged
         run: test "$(git rev-parse HEAD:plugins/claude-for-financial-advisors)" = 2cb838e6f5fc103ee4b49076f0cb1ff1e5ee38c9

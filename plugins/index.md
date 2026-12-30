@@ -5,8 +5,8 @@ A plugin is a folder that Claude can install. It bundles skills, connections and
 | Item                             | What it is                                                                                       |
 |----------------------------------|--------------------------------------------------------------------------------------------------|
 | `claude-for-financial-advisors/` | Anthropic's plugin, version 2.2.1, unchanged. The starting point and the "before" in the demo    |
-| `meeting-prep-fernhollow/`       | Our plugin for Fernhollow, version 1.3.0. The "after" in the demo                                |
-| `meeting-prep-larkmoor/`         | The same for a second firm, version 1.3.0. Only the names, description and server address differ |
+| `meeting-prep-fernhollow/`       | Our plugin for Fernhollow, version 1.3.1. The "after" in the demo                                |
+| `meeting-prep-larkmoor/`         | The same for a second firm, version 1.3.1. Only the names, description and server address differ |
 
 ## Inside each `meeting-prep-…/` plugin
 

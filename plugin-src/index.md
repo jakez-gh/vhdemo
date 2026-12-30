@@ -10,6 +10,6 @@ Everything here is generic. The firm's rules come from the server when it runs.
 | `agents/fact-checker.md`            | Compares a draft with one client's records. It can only read client records                                |
 | `hooks/hooks.json`                  | Tells Claude Code when to run each script below                                                            |
 | `hooks/one-client.mjs`              | Blocks a preparer or checker from reading a second client                                                  |
-| `hooks/require-week.mjs`            | Sends the lead back once if a client wasn't prepared or checked, or the plan isn't finished                |
+| `hooks/require-week.mjs`            | Sends the lead back once if a client wasn't prepared and then checked, or isn't in a finished plan         |
 | `hooks/require-brief.mjs`           | The stop check: if records were read but no brief was written, Claude is sent back once                    |
 | `skills/pre-meeting-brief/LICENSE`  | Apache License 2.0, kept because the skill is based on Anthropic's                                         |

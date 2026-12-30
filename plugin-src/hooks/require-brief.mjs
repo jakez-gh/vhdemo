@@ -12,9 +12,11 @@ const parts = (entry) => (Array.isArray(entry.message?.content) ? entry.message.
 const isRequest = (entry) => entry.type === "user" && !entry.isMeta &&
   (typeof entry.message?.content === "string" || parts(entry).some((p) => p.type === "text"));
 
-const thisTurn = entries.slice(entries.findLastIndex(isRequest) + 1);
+const start = entries.findLastIndex(isRequest);
+const thisTurn = entries.slice(start + 1);
 const calls = thisTurn.flatMap(parts).filter((p) => p.type === "tool_use");
-const usedSkill = calls.some((c) => c.name === "Skill" && String(c.input?.skill).endsWith("pre-meeting-brief"));
+const typed = /<command-name>\/?[\w-]*:?pre-meeting-brief<\/command-name>/.test(JSON.stringify(entries[start]?.message ?? "")); // The advisor can also type its name.
+const usedSkill = typed || calls.some((c) => c.name === "Skill" && String(c.input?.skill).endsWith("pre-meeting-brief"));
 const readRecords = calls.some((c) => c.name.endsWith("get_household_record"));
 
 // Every finished brief ends with the firm's footer, which came from the firm's profile.

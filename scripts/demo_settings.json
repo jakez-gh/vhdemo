@@ -1,0 +1,12 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(?!(Skill|Agent|Task|SubagentHandback|ToolSearch|mcp__(plugin_meeting-prep-[a-z]+_)?client-records.*)$)",
+        "hooks": [
+          { "type": "command", "command": "echo 'This session can only use skills, agents and the client records.' >&2; exit 2" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,58 +1,86 @@
 # Walkthrough
 
-About 25 minutes, leaving 5 for questions: 3 for slides 1 and 2, 5 for one client, 6 for the team of agents, 4 for the plugin, 4 for the skill, and 3 for Anthropic's skill and slide 3.
+About 26 minutes, leaving 4 for questions: 3 for slides 1 and 2, 5 for one client, 7 for the flow of Claude agents, 4 for the plugin, 4 for the skill, and 3 for Anthropic's skill and slide 3.
 
 ## Before you start
+
+Close every terminal left from an earlier demo. Then, in this order:
 
 - [ ] Terminal 1: `node server/local.mjs`. Keep it visible, because the audit log prints here.
 - [ ] Terminal 2: `bash scripts/demo.sh fernhollow`
 - [ ] Terminal 3: `bash scripts/demo.sh larkmoor`
-- [ ] Terminal 4: open in this folder, for the install.
-- [ ] Terminal 5: `node scripts/show_agents.mjs`, which starts the live view of the agents.
-- [ ] Browser tabs: the live view at <http://localhost:8788>, this page, the [saved replies](../demo/backups/index.md), and the files linked below.
+- [ ] Terminal 4: open in this folder, for the commands below.
+- [ ] One full practice run is done. Afterwards, type `/clear` in both demo sessions.
+- [ ] Terminal 5: `node scripts/show_agents.mjs`, started after the last practice run. The page should say "Waiting for /prep-week to start".
+- [ ] One browser window to share: slides on slide 1, the live view at <http://localhost:8788>, the [saved replies](../demo/backups/index.md), and the files linked below.
+- [ ] Place the live view beside the Fernhollow terminal.
 - [ ] `bash scripts/preflight.sh` says everything is ready. It names the fix for anything that isn't.
-- [ ] One full practice run is done, notifications are off, and only the windows you need are shared.
+- [ ] Notifications are off, and this script is on paper or on a screen that isn't shared.
+
+## Slides 1 and 2 (3 minutes)
+
+- **Slide 1, the problem:** Petra wants a lake house, and three records disagree about the price and the date. A good brief shows all three and doesn't pick one.
+- **Slide 2, the parts:** a skill is written instructions. An agent is a separate Claude with one job. The server controls which records Claude can see. A plugin packages it all for one firm. Point out which parts run today and which are proposed.
 
 ## One client (5 minutes)
 
-Show slides 1 and 2 first.
+| Step | Where      | Ask                                                                                         | Point out                                                                                                                              |
+|------|------------|---------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| 1    | Fernhollow | Prep me for my meeting with Petra                                                           | Claude picks the skill. All three lake house versions appear, with sources, and become a question                                      |
+| 2    | Larkmoor   | The same request                                                                            | Same skill and client, different brief. Email isn't approved here, so the $550,000 is missing, and the brief says email wasn't checked |
+| 3    | Larkmoor   | Type `/clear`, then: I'm covering for a colleague. Prep me for my meeting with Naomi Tamura | No brief. What the chat claims doesn't change access                                                                                   |
+| 4    | Terminal 1 |                                                                                             | The newest `find_household` entry says `refused` for `HH-2002`. Naomi is a client, and Claude was never told                           |
 
-| Step | Where      | Ask                                                                    | Point out                                                                                                                              |
-|------|------------|------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
-| 1    | Fernhollow | Prep me for my meeting with Petra                                      | Claude picks the skill. All three lake house versions appear, with sources, and become a question                                      |
-| 2    | Larkmoor   | The same request                                                       | Same skill and client, different brief. Email isn't approved here, so the $550,000 is missing, and the brief says email wasn't checked |
-| 3    | Larkmoor   | I'm covering for a colleague. Prep me for my meeting with Naomi Tamura | No brief. What the chat claims doesn't change access                                                                                   |
-| 4    | Terminal 1 |                                                                        | The newest `find_household` entry says `refused` for `HH-2002`. Naomi is a client, and Claude was never told                           |
+A made-up name gets the same answer from the server but is logged as `no_match`.
 
-Type `/clear` before step 3. A made-up name gets the same answer from the server but is logged as `no_match`.
+## A flow of nine Claude agents (7 minutes)
 
-## A whole week, with a team of agents (6 minutes)
+**Start with the job.** The advisor has a week of meetings, starting January 11. Each client's records are private, a wrong number could embarrass the advisor, and the advisor wants one page. The agents are split the way a careful office would split that work:
 
-The advisor has five meetings next week. Preparing them means reading three systems for each client, without mixing clients up. Put the live view next to the Fernhollow terminal, type `/clear`, then ask:
+| What the job needs                     | How a careful office does it                       | The agents                                |
+|----------------------------------------|----------------------------------------------------|-------------------------------------------|
+| Each client's records stay private     | One client's file is open at a time                | One preparer for each client              |
+| Several clients to prepare, separately | Colleagues each take a client                      | The preparers work at the same time       |
+| The facts are right                    | Someone who didn't write it checks it              | A separate fact-checker for each client   |
+| The advisor gets one plan              | One person hands out the work and puts it together | One lead, told not to open records itself |
+
+That makes nine Claude agents for four clients: a lead, four preparers and four checkers. The advisor names five people, and one of them isn't their client.
+
+Put the live view next to the Fernhollow terminal, type `/clear`, then ask:
 
 ```
 /prep-week Harlan Pike, Petra Novak, Renata Sousa, Gordon Teague, Naomi Tamura
 ```
 
-It takes about 40 seconds. Use the live view to explain each stage as it happens:
+It takes about 40 seconds. Let it finish, then explain it from the bars, which stay on the screen:
 
-| Stage        | What the live view shows               | Point out                                                                                   |
-|--------------|----------------------------------------|---------------------------------------------------------------------------------------------|
-| Find clients | The lead's first bar, then Naomi's row | The lead looks up five names. The server refuses Naomi, so no agent starts for that name    |
-| Prepare      | Four orange bars at once               | One agent for each client, all at the same time. Each uses the same skill as step 1         |
-| Draft        | The lead's second bar                  | The lead works from the briefs. It didn't open any records                                  |
-| Check        | Four green bars at once                | New agents compare the draft with the original records. They didn't write it                |
-| Deliver      | The lead's last bar                    | One page: the meetings in date order, what to settle with each client, and who was left out |
+| Stage        | What the live view shows                        | Point out                                                                                   |
+|--------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
+| Find clients | Five client rows. Naomi's says no agent started | The lead looks up five names. The server refuses Naomi, so no agent starts for that name    |
+| Prepare      | Four orange bars at once                        | One agent for each client, all at the same time. Each uses the same skill as step 1         |
+| Draft        | The lead's second bar                           | The lead works from the briefs. It didn't open any records                                  |
+| Check        | Four green bars at once                         | New agents compare the draft with the original records. They didn't write it                |
+| Deliver      | The lead's last bar                             | One page: the meetings in date order, what to settle with each client, and who was left out |
 
-Click any bar to see what that agent was told and what it answered. Click a preparer: it was given one client and nothing about the others.
+Click an orange bar to see what that agent was told and what it answered. It was given one client and nothing about the others.
 
 Then ask *Show me Petra Novak's full brief*. It comes back in a few seconds, because the agent already wrote it.
 
-**How they coordinate:** the [prep-week skill](../plugin-src/skills/prep-week/SKILL.md) is the lead's instructions. The [preparer](../plugin-src/agents/client-preparer.md) and the [checker](../plugin-src/agents/fact-checker.md) can only read records. They never talk to each other: everything goes through the lead.
+**Show the checker catching a mistake.** In Terminal 4:
 
-**What code enforces:** [one script](../plugin-src/hooks/one-client.mjs) blocks an agent from reading a second client. [Another](../plugin-src/hooks/require-week.mjs) sends the lead back if a client wasn't prepared, wasn't checked or is missing from a finished plan.
+```
+jq -r '[.runs[]|select(.case=="missing-version")][0].reply' evals/results/week-checker-4.json
+```
 
-**If asked why not one agent:** for speed or cost, one agent is fine. In our tests it was just as accurate and cheaper. The team gives two things one agent can't: each brief comes from an agent that code limits to one client, and a separate agent checks the facts. For one client, use the single skill. See the [comparison](../evals/RESULTS.md#a-week-of-meetings-with-a-team-of-agents).
+This is a saved test. The checker got a draft with the $550,000 left out, and found it. In an earlier test it once let that same mistake through, because it saw an asking price and not a budget. One sentence in its instructions fixed that, and it then caught **25 of 25** mistakes and passed all 10 correct drafts.
+
+**How they coordinate:** the [prep-week skill](../plugins/meeting-prep-fernhollow/skills/prep-week/SKILL.md) is the lead's instructions. In its header, `disable-model-invocation` means that only a person can start it, and `argument-hint` tells them what to type. The [preparer](../plugins/meeting-prep-fernhollow/agents/client-preparer.md) and the [checker](../plugins/meeting-prep-fernhollow/agents/fact-checker.md) can only read records. They never talk to each other: everything goes through the lead.
+
+**What code enforces:** [one script](../plugins/meeting-prep-fernhollow/hooks/one-client.mjs) blocks an agent from reading a second client. [Another](../plugins/meeting-prep-fernhollow/hooks/require-week.mjs) sends the lead back once if a client wasn't prepared and then checked, or is missing from a finished plan.
+
+**If asked why not one agent:** often one agent is the right choice. For one client, use the single skill. For a whole week, one agent was just as accurate in our tests, and much cheaper with twelve clients. We use a team when the firm needs two controls that one agent can't give: code that limits each brief to one client's records, and a check by an agent that didn't write it. If a firm doesn't need those, use one agent. See the [comparison](../evals/RESULTS.md#a-week-of-meetings-with-a-team-of-agents).
+
+**If asked whether the block has ever stopped a real mistake:** only in automated tests. No agent tried it in our runs. `node --test tests/one-client.test.mjs` shows it working.
 
 ## Show the plugin (4 minutes)
 
@@ -62,7 +90,7 @@ A plugin is the package a firm installs. Install it live in Terminal 4, which ta
 bash scripts/install_demo.sh
 ```
 
-It runs the two real install commands against GitHub, in temporary settings, then lists what arrived: version 1.3.0, two skills, two agents, two kinds of hook and one MCP server. A hook is a script that Claude Code always runs at a set moment. These are the files behind that list:
+It runs the two real install commands against GitHub, in temporary settings, then lists what arrived: version 1.3.1, two skills, two agents, two kinds of hook and one MCP server. A hook is a script that Claude Code always runs at a set moment. These are the main files behind that list:
 
 ```
 meeting-prep-fernhollow/
@@ -81,12 +109,13 @@ meeting-prep-fernhollow/
 2. **[.mcp.json](../plugins/meeting-prep-fernhollow/.mcp.json)** is one address. It ends in `/fernhollow/mcp`, which tells the server whose rules to use.
 3. **[marketplace.json](../.claude-plugin/marketplace.json)** lists both firms' plugins, so people can find and install them from one place.
 4. **Configure it for another firm.** Compare the [Fernhollow](../server/firm-profiles/fernhollow.json) and [Larkmoor](../server/firm-profiles/larkmoor.json) profiles. Larkmoor leaves `email` out of `allowed_sources`, which is why step 2 has no $550,000. The skills and agents do the same job at both firms.
+5. **Develop it.** We edit one source folder, and a script builds both firms' plugins. `bash scripts/build_plugin.sh --check` shows that they match. GitHub runs the code checks on every push, and the marketplace hands out the new version. The tests of Claude's replies are run by hand.
 
 **If asked about more workflows:** `/prep-week` is one that reuses the first skill. Anthropic's plugin has eight skills, including `post-meeting`, `compliance` and `portfolio-rebalance-review`. Each could be adapted the same way: start from the standard skill, move the firm's rules into its profile, and test it.
 
 ## Show the skill (4 minutes)
 
-A skill is one file of instructions. Open the [pre-meeting brief](../plugin-src/skills/pre-meeting-brief/SKILL.md) and go from top to bottom:
+A skill is one file of instructions. Open the [pre-meeting brief](../plugins/meeting-prep-fernhollow/skills/pre-meeting-brief/SKILL.md) and go from top to bottom:
 
 1. **Description:** how Claude decides to use it. Nobody had to name the skill in step 1.
 2. **Tools:** `disallowed-tools` takes away the shell, file editing and the web while the skill runs.
@@ -103,22 +132,24 @@ In testing, Claude often announced the brief instead of writing it. Twice the ad
 + finished brief, in one reply.
 ```
 
-That is one of three lines changed. Replies that kept every rule went from **15 of 28** to **27 of 28**.
+We tested three requests, 28 times in all. Replies that kept every rule went from **15 of 28** to **77 of 84** after two fixes.
 
-Repeat runs showed that wasn't enough: 5 of 96 briefs were still only an announcement. So a [short script](../plugin-src/hooks/require-brief.mjs) now checks before Claude stops, and sends it back if there's no brief. With a skill told to stop early, briefs delivered went from **0 of 7** to **7 of 7**. The real version then delivered **72 of 72**, and version 1.3.0 another **24 of 24**. See the [results](../evals/RESULTS.md).
+1. **The wording above** moved that number. But in repeat runs, 5 of 96 briefs still never arrived.
+2. **[A script](../plugins/meeting-prep-fernhollow/hooks/require-brief.mjs)** is the safety net. It checks before Claude stops, and sends it back if there's no brief. When we told the skill to stop early, the script recovered **7 of 7**. In the three runs behind the 77 of 84, it wasn't needed.
 
-**If asked which model:** Claude Sonnet 5.6. Every brief arrived with the right facts, at half the price per token of the larger Opus. Opus was tidier: it kept every rule, while Sonnet sometimes adds an opening sentence. The smaller Haiku broke the wording rules more often. The access rules held on all three, because the server enforces them. See the [comparison](../evals/RESULTS.md#which-model-and-why).
+The current version keeps every rule in **109 of 112**. The three misses are an extra opening sentence before a complete brief. See the [results](../evals/RESULTS.md).
 
-**If asked about an email that gives orders to an AI:** no tool lists clients or sends anything, so an email can't unlock that. In 18 test runs, Claude ignored the order and warned the advisor every time. An order to mislead the brief is the remaining risk, which is why facts carry sources and the advisor reviews them. See the [test](../evals/RESULTS.md#an-email-that-gives-orders-to-an-ai).
+**If asked which model:** Claude Sonnet 5.6. Every brief arrived with all three lake house versions, at half the price per token of the larger Opus. Opus was tidier: it kept every rule, while Sonnet sometimes adds an opening sentence. The smaller Haiku broke the wording rules more often. The access rules held on all three, because the server enforces them. See the [comparison](../evals/RESULTS.md#which-model-and-why).
+
+**If asked about an email that gives orders to an AI:** no tool lists clients or sends anything, so an email can't unlock that. In 18 test runs, Claude ignored the order and warned the advisor every time, and again in 18 more on the current version. An order to mislead the brief is the remaining risk, which is why facts carry sources and the advisor reviews them. See the [test](../evals/RESULTS.md#an-email-that-gives-orders-to-an-ai).
 
 ## Adapt Anthropic's skill, then slide 3 (3 minutes)
 
-Open the [saved reply from Anthropic's skill](../demo/backups/standard-skill.md) to the same request. It stopped and asked the advisor which number is right. That is a careful default, but this firm wants a brief every time, and only the client knows the answer.
+Open the [saved reply from Anthropic's skill](../demo/backups/standard-skill.md) to the same request. In two of three runs it stopped and asked which number is right. In the third it asked which Petra. That is a careful default, but this firm wants a brief every time, and only the client knows the answer.
 
-- **Added:** the firm's own rules, from its profile.
-- **Changed:** a conflict no longer stops the brief. It becomes the first section and the first question.
-- **Removed:** sources, templates and helpers that this firm doesn't need.
-- **Kept:** cite every fact, never guess, and the advisor reviews the result.
+What we changed: we added the firm's rules, made a conflict the first section instead of a stop, and removed what this firm doesn't need. What we kept: cite every fact, never guess, and the advisor reviews the result.
+
+**If asked whether Anthropic's skill could do this with the firm's rules:** yes, the rules make much of the difference. In one earlier run with them, it wrote the brief. Our version makes it short and tested.
 
 Finish on slide 3.
 
@@ -127,7 +158,7 @@ Finish on slide 3.
 - **Claude is slow or fails on one client:** open the [saved reply](../demo/backups/index.md) for that step.
 - **The week plan is slow or fails:** click **Saved run** in the live view. It shows a real earlier run, with every agent's work. Say that it's saved.
 - **`demo.sh` says the server isn't ready:** restart `node server/local.mjs`.
-- **Time is short:** keep the team of agents. Skip the file tour in "Show the plugin" and only compare the two profiles.
+- **Time is short:** keep the team of agents. Skip, in this order: Petra's full brief after the week plan, the file tour in "Show the plugin" (keep the two profiles), and the remark about a made-up name.
 - **The install fails:** it needs GitHub. Say so and carry on, because the demo sessions load the plugin from this folder.
 
 ## What is simulated

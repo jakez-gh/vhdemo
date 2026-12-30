@@ -21,7 +21,8 @@ export function createHandler({ advisorId, log }) {
     if (typeof message?.method !== "string") {
       return json({ jsonrpc: "2.0", id: null, error: { code: -32600, message: "Send one JSON-RPC request" } }, 400);
     }
-    const { id, method, params = {} } = message;
+    const { id, method } = message;
+    const params = message.params ?? {};
     if (id === undefined) return new Response(null, { status: 202 }); // Notifications need no reply.
 
     const reply = (result) => json({ jsonrpc: "2.0", id, result });
@@ -45,7 +46,10 @@ export function createHandler({ advisorId, log }) {
       });
     }
     if (method === "tools/call") {
-      if (!Object.hasOwn(tools, params.name)) return fail(-32602, "Unknown tool");
+      if (!Object.hasOwn(tools, params.name)) {
+        log({ time: new Date().toISOString(), advisor_id: advisorId, firm, tool: String(params.name), outcome: "unknown_tool", household_ids: [] });
+        return fail(-32602, "Unknown tool");
+      }
       const result = tools[params.name].run(params.arguments ?? {});
       return reply({ content: [{ type: "text", text: JSON.stringify(result) }] });
     }

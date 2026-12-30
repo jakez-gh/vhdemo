@@ -45,6 +45,11 @@ test("a run in progress shows who was found, who is working and what was blocked
   assert.deepEqual(run.agents[0].reads.map((r) => [r.household_id, r.blocked]), [["HH-2001", false], ["HH-2003", true]]);
 });
 
+test("a record that the lead opens itself is reported", () => {
+  assert.deepEqual(readRun(session(working, subagent)).leadReads, []);
+  assert.deepEqual(readRun(session([...working, call(7, "r", "mcp__get_household_record", { household_id: "HH-2001", source: "crm" })], subagent)).leadReads, [7]);
+});
+
 test("a finished run ends with the plan", () => {
   const run = readRun(session([...working, answer(9, "a", "The brief"), line(12, "assistant", [{ type: "text", text: "# Week of January 11" }])], subagent));
   assert.deepEqual([run.finished, run.elapsed, run.agents[0].end, run.agents[0].returned], [true, 12, 9, "The brief"]);

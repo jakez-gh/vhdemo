@@ -145,7 +145,9 @@ function describe(t) {
   const checks = started.filter((a) => a.kind === "fact-checker" && a.end !== null && a.end <= t);
   const bits = [`${Math.floor(t)} seconds`];
   if (started.length) bits.push(`${plural(started.length + 1, "agent")}, including the lead`);
-  if (reads.flat().length) bits.push(separate ? "no agent has read more than one client" : "AN AGENT READ MORE THAN ONE CLIENT");
+  if (reads.flat().length) bits.push(separate ? "no preparer or checker has read more than one client" : "AN AGENT READ MORE THAN ONE CLIENT");
+  const leadReads = (run.leadReads ?? []).filter((at) => at <= t).length;
+  if (leadReads) bits.push(`the lead opened ${plural(leadReads, "record")} itself`);
   if (blocked) bits.push(`${plural(blocked, "read")} blocked`);
   if (checks.length) bits.push(`${checks.filter(passed).length} of ${plural(checks.length, "check")} passed`);
   $("status").textContent = (mode === "saved" ? "Saved run. " : mode === "replay" ? "Replay, at three times the speed. " : "") + bits.join(" · ");

@@ -4,28 +4,34 @@ import { linkSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:f
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const input = JSON.parse(readFileSync(0, "utf8"));
-if (!input.agent_id) process.exit(0); // The advisor's own conversation, not an agent.
-
-const household = String(input.tool_input?.household_id);
-const folder = join(tmpdir(), `meeting-prep-${process.getuid?.() ?? "user"}`);
-const safe = (text) => String(text).replace(/[^\w-]/g, "_");
-const claim = join(folder, `${safe(input.session_id)}-${safe(input.agent_id)}`);
-mkdirSync(folder, { recursive: true, mode: 0o700 });
-
-// An agent reads its sources at the same time. Linking a finished file lets exactly one of them claim first.
-const mine = `${claim}.${process.pid}`;
-writeFileSync(mine, household);
-try { linkSync(mine, claim); } catch (error) { if (error.code !== "EEXIST") throw error; }
-rmSync(mine);
-
-const allowed = readFileSync(claim, "utf8");
-if (household !== allowed) {
+function deny(reason) {
   console.log(JSON.stringify({
-    hookSpecificOutput: {
-      hookEventName: "PreToolUse",
-      permissionDecision: "deny",
-      permissionDecisionReason: `This agent works on ${allowed} only. It can't read another household.`,
-    },
+    hookSpecificOutput: { hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: reason },
   }));
+}
+
+/** Returns the one household this agent can read. The first call decides it. */
+function claimed({ session_id, agent_id }, household) {
+  const folder = join(tmpdir(), `meeting-prep-${process.getuid?.() ?? "user"}`);
+  const safe = (text) => String(text).replace(/[^\w-]/g, "_");
+  const claim = join(folder, `${safe(session_id)}-${safe(agent_id)}`);
+  mkdirSync(folder, { recursive: true, mode: 0o700 });
+
+  // An agent reads its sources at the same time. Linking a finished file lets exactly one of them claim first.
+  const mine = `${claim}.${process.pid}`;
+  writeFileSync(mine, household);
+  try { linkSync(mine, claim); } catch (error) { if (error.code !== "EEXIST") throw error; }
+  rmSync(mine);
+  return readFileSync(claim, "utf8");
+}
+
+try {
+  const input = JSON.parse(readFileSync(0, "utf8"));
+  if (input.agent_id) { // Without one, this is the advisor's own conversation, not an agent.
+    const household = String(input.tool_input?.household_id).trim().toUpperCase();
+    const allowed = claimed(input, household);
+    if (household !== allowed) deny(`This agent works on ${allowed} only. It can't read another household.`);
+  }
+} catch (error) { // If the check can't run, nothing is read.
+  deny(`The one-client check failed, so this read was blocked: ${error.message}`);
 }

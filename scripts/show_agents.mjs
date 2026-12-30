@@ -33,10 +33,12 @@ export function readRun(path, now = Date.now()) {
   const calls = new Map();
   const clients = [];
   const agents = [];
+  const leadReads = []; // When the lead opened a record itself. The skill tells it not to.
   let plan = null;
   for (const entry of entries) {
     for (const part of parts(entry)) {
       if (part.type === "tool_use") calls.set(part.id, part);
+      if (part.type === "tool_use" && part.name.endsWith("get_household_record")) leadReads.push(at(entry));
       if (part.type === "tool_use" && part.input.subagent_type) {
         const prompt = String(part.input.prompt);
         agents.push({ call: part.id, kind: part.input.subagent_type.split(":").pop(), household: prompt.match(/HH-\d+/)?.[0], given: prompt, start: at(entry), end: null, reads: [], returned: null });
@@ -83,7 +85,7 @@ export function readRun(path, now = Date.now()) {
     agent.reads = [...reads.values()];
   }
   for (const agent of agents) delete agent.call;
-  return { plugin, began, elapsed: plan?.end ?? (now - began) / 1000, finished: Boolean(plan), clients, agents, plan };
+  return { plugin, began, elapsed: plan?.end ?? (now - began) / 1000, finished: Boolean(plan), clients, agents, leadReads, plan };
 }
 
 const seen = new Map(); // Finished files don't change, so each version of a file is only searched once.
@@ -110,7 +112,7 @@ if (process.argv[1] && basename(process.argv[1]) === "show_agents.mjs") {
     const opened = Date.now();
     const port = Number(process.env.PORT ?? 8788);
     createServer((request, response) => {
-      const send = (status, type, body) => response.writeHead(status, { "content-type": type, "cache-control": "no-store" }).end(body);
+      const send = (status, type, body) => response.writeHead(status, { "content-type": type, "cache-control": "no-store", "x-started": new Date(opened).toISOString() }).end(body);
       if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(request.headers.host ?? "")) return send(403, "text/plain", "This page is only for this computer.");
       if (request.url === "/") return send(200, "text/html; charset=utf-8", readFileSync(new URL("./show_agents.html", import.meta.url)));
       if (request.url === "/saved") return send(200, "application/json", existsSync(SAVED) ? readFileSync(SAVED) : "null");

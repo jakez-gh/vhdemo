@@ -1,6 +1,6 @@
 // Runs each time Claude is about to stop. After /prep-week, it confirms that every client found had their own
-// preparer, then their own checker, and that the advisor got the plan. If not, Claude is sent back once with a
-// list of what is missing. The skill asks for these steps; this confirms they happened.
+// preparer, then their own checker, that none of those agents failed, and that the finished plan names every client.
+// If not, Claude is sent back once with a list of what is missing. It doesn't judge what the plan says.
 import { readFileSync } from "node:fs";
 
 const input = JSON.parse(readFileSync(0, "utf8"));
@@ -30,21 +30,27 @@ const answers = thisTurn.filter((p) => p.type === "tool_result").flatMap((p) => 
   try { return [JSON.parse(Array.isArray(p.content) ? p.content[0].text : p.content)]; } catch { return []; }
 });
 const footer = answers.find((a) => a?.allowed_sources)?.brief.footer;
-const agents = thisTurn.filter((p) => p.type === "tool_use" && p.input?.subagent_type)
+const failed = new Set(thisTurn.filter((p) => p.type === "tool_result" && p.is_error).map((p) => p.tool_use_id));
+const agents = thisTurn.filter((p) => p.type === "tool_use" && p.input?.subagent_type && !failed.has(p.id))
   .map((p) => ({ kind: p.input.subagent_type.split(":").pop(), prompt: String(p.input.prompt) }));
 const matches = answers.filter((a) => a?.households).map((a) => a.households);
 const askingWhich = !agents.length && matches.some((households) => households.length > 1);
 const found = matches.filter((households) => households.length === 1).flat();
 if (!found.length || askingWhich) process.exit(0); // A refusal or a question back needs no agents.
 
+const reply = input.last_assistant_message ?? "";
+const finished = footer && reply.includes(footer);
 const missing = [];
 for (const { household_id: id, household_name: name } of found) {
-  const prepared = agents.findLastIndex((a) => a.kind === "client-preparer" && a.prompt.includes(id));
-  const checked = agents.findLastIndex((a) => a.kind === "fact-checker" && a.prompt.includes(id));
+  const others = found.filter((other) => other.household_id !== id);
+  const last = (kind) => agents.findLastIndex((a) => a.kind === kind && a.prompt.includes(id) && !others.some((o) => a.prompt.includes(o.household_id)));
+  const prepared = last("client-preparer"), checked = last("fact-checker");
   if (prepared < 0) missing.push(`a client-preparer for ${name} (${id})`);
   if (checked <= prepared) missing.push(`a fact-checker for ${name} (${id}), after its brief`);
+  // "Novak-Bell" can appear in the plan as "Petra Novak", so any part of the name counts.
+  if (finished && !name.split(/[^\p{L}]+/u).some((part) => part.length > 2 && reply.includes(part))) missing.push(`${name} (${id}) in the finished plan`);
 }
-if (!footer || !(input.last_assistant_message ?? "").includes(footer)) missing.push("the finished plan, in the reply");
+if (!finished) missing.push("the finished plan, in the reply");
 
 if (missing.length) {
   console.log(JSON.stringify({

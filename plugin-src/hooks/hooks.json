@@ -3,7 +3,7 @@
   "hooks": {
     "PreToolUse": [
       { "matcher": "mcp__.*client-records__get_household_record", "hooks": [
-        { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/one-client.mjs\"", "timeout": 10 }
+        { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/one-client.mjs\" || exit 2", "timeout": 10 }
       ] }
     ],
     "Stop": [

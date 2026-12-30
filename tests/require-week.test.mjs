@@ -14,12 +14,12 @@ const user = (content) => ({ type: "user", message: { content } });
 const command = user("<command-message>x:prep-week</command-message>\n<command-name>/x:prep-week</command-name>\n<command-args>names</command-args>");
 const answer = (value) => user([{ type: "tool_result", content: [{ type: "text", text: JSON.stringify(value) }] }]);
 const find = (name) => answer(tools.find_household.run({ name }));
-const agent = (kind, id) => ({ type: "assistant", message: { content: [{ type: "tool_use", name: "Agent", input: { subagent_type: `x:${kind}`, prompt: `household_id: ${id}` } }] } });
+const agent = (kind, id) => ({ type: "assistant", message: { content: [{ type: "tool_use", id: `${kind} ${id}`, name: "Agent", input: { subagent_type: `x:${kind}`, prompt: `household_id: ${id}` } }] } });
 const [PETRA, HARLAN] = ["HH-2001", "HH-2003"];
 const start = [command, answer(profile), find("Petra"), find("Harlan"), find("Tamura")];
 const prepared = [agent("client-preparer", PETRA), agent("client-preparer", HARLAN)];
 const checked = [agent("fact-checker", PETRA), agent("fact-checker", HARLAN)];
-const plan = `# Week of January 11, 2027\n\n${profile.brief.footer}`;
+const plan = `# Week of January 11, 2027\n\nPetra Novak: lake house\nHarlan Pike: retirement date\n\n${profile.brief.footer}`;
 
 function stop(transcript, reply, extra = {}) {
   const path = join(mkdtempSync(join(tmpdir(), "week-")), "transcript.jsonl");
@@ -46,6 +46,20 @@ test("a client whose facts weren't checked after the brief is sent back", () => 
 
 test("a reply without the plan is sent back", () => {
   assert.match(stop([...start, ...prepared, ...checked], "All the checks passed."), /the finished plan/);
+});
+
+test("a plan that leaves out a client is sent back", () => {
+  const short = plan.replace(/Harlan Pike.*/, "");
+  assert.match(stop([...start, ...prepared, ...checked], short), /Pike \(HH-2003\) in the finished plan/);
+});
+
+test("an agent that failed doesn't count", () => {
+  const failed = user([{ type: "tool_result", tool_use_id: `fact-checker ${HARLAN}`, is_error: true, content: "API error" }]);
+  assert.match(stop([...start, ...prepared, ...checked, failed], plan), /a fact-checker for Pike/);
+});
+
+test("one agent given two clients doesn't count for either", () => {
+  assert.match(stop([...start, agent("client-preparer", `${PETRA} and ${HARLAN}`), ...checked], plan), /a client-preparer for Novak-Bell .*a client-preparer for Pike/);
 });
 
 test("refusals, a question about which client, and ordinary requests are left alone", () => {

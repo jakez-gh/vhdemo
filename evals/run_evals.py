@@ -72,7 +72,7 @@ def ask(case, model, plugin, mcp, cwd):
     out = subprocess.run(
         ["claude", "-p", case["request"], "--model", model, "--plugin-dir", str(plugin),
          "--strict-mcp-config", "--mcp-config", str(mcp), "--allowedTools", "Skill,mcp__client-records",
-         "--setting-sources", "", "--output-format", "stream-json", "--verbose"],
+         "--settings", str(ROOT / "scripts/demo_settings.json"), "--setting-sources", "", "--output-format", "stream-json", "--verbose"],
         cwd=cwd, capture_output=True, text=True, timeout=180, stdin=subprocess.DEVNULL).stdout
     run = {"case": case["id"], "reply": "", "sources_read": [], "lookups": [], "used_skill": False, "messages": [], "error": None}
     for line in out.splitlines():

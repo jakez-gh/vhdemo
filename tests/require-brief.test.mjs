@@ -34,6 +34,10 @@ for (const firm of ["fernhollow", "larkmoor"]) {
     assert.equal(stop(turn, "Writing the brief now."), "block");
     assert.equal(stop(turn, "Writing the brief now.", { stop_hook_active: true }), "allowed");
   });
+  test(`${firm}: the check also runs when the advisor types the skill's name`, () => {
+    const typed = user("<command-message>x:pre-meeting-brief</command-message>\n<command-name>/x:pre-meeting-brief</command-name>\n<command-args>Petra</command-args>");
+    assert.equal(stop([typed, result, record], "Writing the brief now."), "block");
+  });
   test(`${firm}: a finished brief is left alone`, () => {
     assert.equal(stop(turn, `# Brief\n\n${profile.brief.footer}`), "allowed");
   });

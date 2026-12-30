@@ -48,7 +48,7 @@ The workflow ends with a person reviewing and approving the result.
 
 ## 8. The agents
 
-The job must be one that several agents do better than one. An advisor's week of meetings fits: each client's work is separate, their records must not mix, and a second reader should check the facts.
+The job must split into parts that have to stay apart, and need a second reader. An advisor's week of meetings fits: each client's records must not mix with another's, and someone who didn't write the plan should check its facts.
 
 - A lead agent plans the work, hands it out and combines the results.
 - Each other agent gets one client and only the tools it needs.
