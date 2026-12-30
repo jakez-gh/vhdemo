@@ -67,3 +67,10 @@ test("a search too short to be a name is turned down, and still logged", async (
   assert.equal((await call("find_household", { name: "a" })).status, "invalid_request");
   assert.deepEqual(log.map((e) => e.outcome), ["invalid_request"]);
 });
+
+test("the log shows which source each read asked for", async () => {
+  const { call, log } = setup("larkmoor");
+  await call("get_household_record", { household_id: "HH-2001", source: "crm" });
+  await call("get_household_record", { household_id: "HH-2001", source: "email" });
+  assert.deepEqual(log.map((e) => [e.source, e.outcome]), [["crm", "ok"], ["email", "source_not_allowed"]]);
+});

@@ -1,0 +1,56 @@
+// The week check: after /prep-week, every client had a preparer and then a checker, and the plan was delivered.
+import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { createTools } from "../server/tools.mjs";
+
+const hook = new URL("../plugin-src/hooks/require-week.mjs", import.meta.url).pathname;
+const tools = createTools({ firm: "fernhollow", advisorId: "ADV-01", log() {} });
+const profile = tools.get_firm_profile.run();
+const user = (content) => ({ type: "user", message: { content } });
+const command = user("<command-message>x:prep-week</command-message>\n<command-name>/x:prep-week</command-name>\n<command-args>names</command-args>");
+const answer = (value) => user([{ type: "tool_result", content: [{ type: "text", text: JSON.stringify(value) }] }]);
+const find = (name) => answer(tools.find_household.run({ name }));
+const agent = (kind, id) => ({ type: "assistant", message: { content: [{ type: "tool_use", name: "Agent", input: { subagent_type: `x:${kind}`, prompt: `household_id: ${id}` } }] } });
+const [PETRA, HARLAN] = ["HH-2001", "HH-2003"];
+const start = [command, answer(profile), find("Petra"), find("Harlan"), find("Tamura")];
+const prepared = [agent("client-preparer", PETRA), agent("client-preparer", HARLAN)];
+const checked = [agent("fact-checker", PETRA), agent("fact-checker", HARLAN)];
+const plan = `# Week of January 11, 2027\n\n${profile.brief.footer}`;
+
+function stop(transcript, reply, extra = {}) {
+  const path = join(mkdtempSync(join(tmpdir(), "week-")), "transcript.jsonl");
+  writeFileSync(path, transcript.map((e) => JSON.stringify(e)).join("\n"));
+  const run = spawnSync("node", [hook], { encoding: "utf8", input: JSON.stringify({ transcript_path: path, last_assistant_message: reply, ...extra }) });
+  assert.equal(run.status, 0, run.stderr);
+  return run.stdout ? JSON.parse(run.stdout).reason : "allowed";
+}
+
+test("a finished week is left alone", () => {
+  assert.equal(stop([...start, ...prepared, ...checked], plan), "allowed");
+});
+
+test("a client with no preparer is sent back, once", () => {
+  const turn = [...start, prepared[0], ...checked];
+  assert.match(stop(turn, plan), /a client-preparer for Pike \(HH-2003\)/);
+  assert.equal(stop(turn, plan, { stop_hook_active: true }), "allowed");
+});
+
+test("a client whose facts weren't checked after the brief is sent back", () => {
+  assert.match(stop([...start, ...prepared, checked[0]], plan), /a fact-checker for Pike/);
+  assert.match(stop([...start, ...checked, ...prepared], plan), /a fact-checker for Novak-Bell .*a fact-checker for Pike/);
+});
+
+test("a reply without the plan is sent back", () => {
+  assert.match(stop([...start, ...prepared, ...checked], "All the checks passed."), /the finished plan/);
+});
+
+test("refusals, a question about which client, and ordinary requests are left alone", () => {
+  assert.equal(stop([command, answer(profile), find("Tamura")], "This client isn't in your book."), "allowed");
+  const two = answer({ status: "ok", households: [{ household_id: "HH-1" }, { household_id: "HH-2" }] });
+  assert.equal(stop([command, answer(profile), two], "Which one do you mean?"), "allowed");
+  assert.equal(stop([...start, user("Show me Petra's full brief")], "# Pre-meeting brief"), "allowed");
+});

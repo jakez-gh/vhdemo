@@ -17,6 +17,7 @@ if [ "$status" != 405 ]; then # 405 is the healthy answer: the address exists an
   exit 1
 fi
 export ENABLE_CLAUDEAI_MCP_SERVERS=false
+export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 # The lead agent waits for the others, so the plan arrives in one reply.
 cd "$repo"
 exec claude --model sonnet --setting-sources "" --plugin-dir "$plugin" \
   --allowedTools="Skill,mcp__plugin_meeting-prep-${firm}_client-records" "$@"

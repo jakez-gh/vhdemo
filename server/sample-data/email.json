@@ -6,5 +6,21 @@
       "subject": "The lake house",
       "body": "We found a place we love. They want $550,000 and we would like to close in May 2027. Can we go over it when we meet?"
     }
+  ],
+  "HH-2003": [
+    {
+      "record_id": "EMAIL-2003-A", "date": "2026-12-14",
+      "from_name": "Harlan Pike", "from": "harlan.pike@example.com",
+      "subject": "January meeting",
+      "body": "Monday works. Can you walk me through how health insurance works before Medicare starts?"
+    }
+  ],
+  "HH-2004": [
+    {
+      "record_id": "EMAIL-2004-A", "date": "2026-12-21",
+      "from_name": "Renata Sousa", "from": "renata.sousa@example.com",
+      "subject": "College fund",
+      "body": "A second grandchild arrived last week! I would like to give $20,000 a year to the college fund now, still starting in March."
+    }
   ]
 }

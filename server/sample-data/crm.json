@@ -18,5 +18,36 @@
     ],
     "risk_profile": "Growth",
     "next_meeting": { "date": "2027-01-14", "type": "Annual review" }
+  },
+  "HH-2003": {
+    "record_id": "CRM-2003", "last_updated": "2026-10-05",
+    "household_name": "Pike", "advisor_id": "ADV-01", "client_since": "2015-09-21",
+    "members": [
+      { "name": "Harlan Pike", "role": "primary", "date_of_birth": "1964-08-13", "tax_id": "000-00-6001", "occupation": "Civil engineer" }
+    ],
+    "risk_profile": "Moderate",
+    "retirement": { "target_date": "2029-12", "annual_spending": 90000 },
+    "next_meeting": { "date": "2027-01-11", "type": "Retirement review" }
+  },
+  "HH-2004": {
+    "record_id": "CRM-2004", "last_updated": "2026-07-30",
+    "household_name": "Sousa", "advisor_id": "ADV-01", "client_since": "2019-05-14",
+    "members": [
+      { "name": "Renata Sousa", "role": "primary", "date_of_birth": "1958-02-27", "tax_id": "000-00-7001", "occupation": "Retired pharmacist" }
+    ],
+    "risk_profile": "Conservative",
+    "college_fund": { "annual_gift": 12000, "first_gift": "2027-03" },
+    "next_meeting": { "date": "2027-01-13", "type": "Annual review" }
+  },
+  "HH-2005": {
+    "record_id": "CRM-2005", "last_updated": "2026-11-04",
+    "household_name": "Teague", "advisor_id": "ADV-01", "client_since": "2020-01-09",
+    "members": [
+      { "name": "Gordon Teague", "role": "primary", "date_of_birth": "1975-12-01", "tax_id": "000-00-8001", "occupation": "Restaurant owner" },
+      { "name": "Lila Teague", "role": "spouse", "date_of_birth": "1977-04-18", "tax_id": "000-00-8002", "occupation": "Physical therapist" }
+    ],
+    "risk_profile": "Growth",
+    "charitable_gift": { "amount": 30000, "target_date": "2027-11" },
+    "next_meeting": { "date": "2027-01-15", "type": "Annual review" }
   }
 }

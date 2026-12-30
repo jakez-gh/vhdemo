@@ -1,8 +1,16 @@
 {
-  "description": "Makes sure the advisor gets the brief, not only an announcement of it.",
+  "description": "Keeps each agent to one client, and makes sure the advisor gets a finished brief or week plan.",
   "hooks": {
+    "PreToolUse": [
+      { "matcher": "mcp__.*client-records__get_household_record", "hooks": [
+        { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/one-client.mjs\"", "timeout": 10 }
+      ] }
+    ],
     "Stop": [
-      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-brief.mjs\"", "timeout": 10 }] }
+      { "hooks": [
+        { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-brief.mjs\"", "timeout": 10 },
+        { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-week.mjs\"", "timeout": 10 }
+      ] }
     ]
   }
 }

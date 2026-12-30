@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Agents at work</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --surface: #fff; --page: #f6f6f5; --ink: #191919; --muted: #5c5c5c; --line: #e2e2e0;
+          --lead: #257de0; --preparer: #f47230; --checker: #00b894; --bad: #b3261e; color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 24px 32px; background: var(--page); color: var(--ink); font: 17px/1.45 system-ui, sans-serif; }
+  main { max-width: 1320px; margin: auto; }
+  header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; }
+  h1 { font-size: 26px; margin: 0; }
+  h2 { font-size: 17px; margin: 0 0 6px; }
+  button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid #b9b9b6; border-radius: 6px; padding: 5px 14px; cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  button:focus-visible { outline: 3px solid var(--lead); outline-offset: 2px; }
+  #status { margin: 8px 0 14px; min-height: 26px; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin-bottom: 14px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .key i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 7px; vertical-align: -2px; }
+  .row { display: grid; grid-template-columns: 210px 1fr; align-items: center; min-height: 54px; border-top: 1px solid var(--line); }
+  .who { padding-right: 14px; line-height: 1.25; }
+  .who small { display: block; color: var(--muted); font-size: 14px; }
+  .lane { position: relative; height: 38px; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: var(--step) 100%; }
+  .bar { position: absolute; top: 3px; height: 32px; padding: 0 8px; border: 2px solid var(--hue); background: color-mix(in srgb, var(--hue) 20%, #fff);
+         border-radius: 5px; text-align: left; font-size: 15px; white-space: nowrap; overflow: hidden; }
+  .bar.lead { --hue: var(--lead); } .bar.client-preparer { --hue: var(--preparer); } .bar.fact-checker { --hue: var(--checker); }
+  .bar.running { border-right-style: dashed; }
+  .bar[aria-pressed="true"] { background: color-mix(in srgb, var(--hue) 45%, #fff); color: var(--ink); border-color: var(--ink); }
+  .none { position: absolute; top: 7px; left: 8px; color: var(--muted); background: var(--surface); padding: 0 6px; }
+  .axis { position: relative; height: 22px; color: var(--muted); font-size: 14px; }
+  .axis span { position: absolute; transform: translateX(-50%); }
+  .axis span:first-child { transform: none; }
+  #detail { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 28px; }
+  #detail > h2 { grid-column: 1 / -1; font-size: 19px; }
+  #detail section { min-width: 0; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 14px/1.45 ui-monospace, monospace; margin: 0; max-height: 380px; overflow: auto; }
+  details { margin-bottom: 6px; } summary { cursor: pointer; }
+  .bad { color: var(--bad); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Preparing the week: agents at work</h1>
+    <div role="group" aria-label="What to show">
+      <button id="live">Live</button> <button id="replay">Replay</button> <button id="saved">Saved run</button>
+    </div>
+  </header>
+  <p id="status" role="status"></p>
+  <div class="card">
+    <p class="key">
+      <span><i style="background:var(--lead)"></i>Lead agent: plans and combines</span>
+      <span><i style="background:var(--preparer)"></i>Client preparer: writes one client's brief</span>
+      <span><i style="background:var(--checker)"></i>Fact checker: checks one client's facts</span>
+    </p>
+    <div id="rows"></div>
+  </div>
+  <div class="card" id="detail"></div>
+</main>
+<script>
+const SOURCES = { crm: "CRM", planning: "plan", email: "email" };
+const $ = (id) => document.getElementById(id);
+const make = (tag, text, className) => { const e = document.createElement(tag); if (text) e.textContent = text; if (className) e.className = className; return e; };
+let run = null, mode = "live", clock = null, chosen = null, detailShown = null;
+
+const passed = (agent) => /^\W*PASS\b/.test(agent.returned ?? "");
+const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const sourcesRead = (reads) => [...new Set(reads.map((r) => SOURCES[r.source] ?? r.source))].join(", ");
+
+/** The lead's own work: before the first agent, between the two groups, and after the last check. */
+function leadWork() {
+  const kinds = ["client-preparer", "fact-checker"].map((kind) => run.agents.filter((a) => a.kind === kind));
+  const [first, second] = kinds.map((group) => group.length ? { start: Math.min(...group.map((a) => a.start)), end: group.every((a) => a.end) ? Math.max(...group.map((a) => a.end)) : null } : null);
+  const work = [{ label: "Finds clients", start: 0, end: first?.start ?? run.plan?.end ?? null }];
+  if (first?.end) work.push({ label: "Drafts", start: first.end, end: second?.start ?? null });
+  if (second?.end) work.push({ label: "Delivers", start: second.end, end: run.plan?.end ?? null });
+  return work.map((w) => ({ ...w, kind: "lead" }));
+}
+
+function bar(work, id, label, t, scale) {
+  const end = Math.min(work.end ?? t, t);
+  const b = make("button", label, `bar ${work.kind}${work.end === null || work.end > t ? " running" : ""}`);
+  b.style.left = `${work.start / scale * 100}%`;
+  b.style.width = `calc(${Math.max(0, end - work.start) / scale * 100}% - 2px)`;
+  b.dataset.id = id;
+  b.title = `${label}: ${work.start.toFixed(0)} to ${end.toFixed(0)} seconds. Select to see its work.`;
+  b.setAttribute("aria-pressed", String(chosen === id));
+  return b;
+}
+
+function row(name, small) {
+  const r = make("div", "", "row"), who = make("div", name, "who"), lane = make("div", "", "lane");
+  who.append(make("small", small));
+  r.append(who, lane);
+  return [r, lane];
+}
+
+function draw() {
+  const rows = $("rows"), focused = document.activeElement?.dataset?.id;
+  if (!run) { rows.replaceChildren(); $("detail").hidden = true; return; }
+  const t = clock ?? run.elapsed;
+  const whole = mode === "live" && !run.finished ? Math.max(40, t * 1.1) : run.elapsed;
+  const step = whole > 100 ? 20 : whole > 50 ? 10 : 5;
+  const scale = Math.ceil(whole / step) * step;
+  rows.style.setProperty("--step", `${step / scale * 100}%`);
+  const out = [];
+
+  const running = run.agents.filter((a) => a.start <= t && (a.end === null || a.end > t)).length;
+  const [leadRow, leadLane] = row("Lead agent", running ? `Waiting for ${plural(running, "agent")}` : t >= (run.plan?.end ?? Infinity) ? "Plan delivered" : "Working");
+  leadWork().forEach((work, i) => { if (work.start <= t) leadLane.append(bar(work, `lead-${i}`, work.label, t, scale)); });
+  out.push(leadRow);
+
+  for (const client of run.clients.filter((c) => c.found <= t)) {
+    const own = run.agents.map((a, i) => [a, `agent-${i}`]).filter(([a]) => client.household && a.household === client.household && a.start <= t);
+    const reads = own.flatMap(([a]) => a.reads).filter((r) => r.at <= t && !r.blocked);
+    const [r, lane] = row(client.name, client.household ? (reads.length ? `Read: ${sourcesRead(reads)}` : client.household) : "Not in this advisor's book");
+    for (const [agent, id] of own) {
+      const done = agent.end !== null && agent.end <= t;
+      const label = agent.kind === "client-preparer" ? (done ? "Brief ready" : "Preparing") : !done ? "Checking" : passed(agent) ? "✓ Passed" : "⚠ Problems";
+      lane.append(bar(agent, id, label, t, scale));
+    }
+    if (!client.household) lane.append(make("span", "No agent started. The server refused the name.", "none"));
+    out.push(r);
+  }
+
+  const axis = make("div", "", "axis");
+  for (let s = 0; s <= scale; s += step) { const mark = make("span", s ? String(s) : "0 seconds"); mark.style.left = `${s / scale * 100}%`; axis.append(mark); }
+  const foot = make("div", "", "row"); foot.append(make("div"), axis); out.push(foot);
+  rows.replaceChildren(...out);
+  if (focused) rows.querySelector(`[data-id="${focused}"]`)?.focus();
+  describe(t);
+  detail(t);
+}
+
+function describe(t) {
+  if (mode === "live" && run.earlier) return;
+  const started = run.agents.filter((a) => a.start <= t);
+  const reads = started.map((a) => a.reads.filter((r) => r.at <= t));
+  const separate = reads.every((list) => new Set(list.filter((r) => !r.blocked).map((r) => r.household_id)).size <= 1);
+  const blocked = reads.flat().filter((r) => r.blocked).length;
+  const checks = started.filter((a) => a.kind === "fact-checker" && a.end !== null && a.end <= t);
+  const bits = [`${Math.floor(t)} seconds`];
+  if (started.length) bits.push(`${plural(started.length + 1, "agent")}, including the lead`);
+  if (reads.flat().length) bits.push(separate ? "no agent has read more than one client" : "AN AGENT READ MORE THAN ONE CLIENT");
+  if (blocked) bits.push(`${plural(blocked, "read")} blocked`);
+  if (checks.length) bits.push(`${checks.filter(passed).length} of ${plural(checks.length, "check")} passed`);
+  $("status").textContent = (mode === "saved" ? "Saved run. " : mode === "replay" ? "Replay, at three times the speed. " : "") + bits.join(" · ");
+}
+
+function detail(t) {
+  const box = $("detail"), agent = chosen?.startsWith("agent-") ? run.agents[chosen.slice(6)] : null;
+  const state = JSON.stringify([chosen, run.began, agent && [agent.reads.filter((r) => r.at <= t).length, agent.end !== null && agent.end <= t], run.finished]);
+  box.hidden = false;
+  if (state === detailShown) return; // Redrawing would close what the viewer opened and lose their place.
+  detailShown = state;
+  const section = (title, ...content) => { const s = make("section"); s.append(make("h2", title), ...content); return s; };
+  if (!agent) {
+    if (chosen?.startsWith("lead") && run.plan && run.plan.end <= t + 0.01) return box.replaceChildren(section("What the lead delivered to the advisor", make("pre", run.plan.text)));
+    return box.replaceChildren(make("span", "Select any bar to see what that agent was given, what it read and what it sent back."));
+  }
+  const name = run.clients.find((c) => c.household === agent.household)?.name ?? agent.household;
+  const reads = agent.reads.filter((r) => r.at <= t).map((r) => {
+    const d = make("details"), records = [r.record].flat().filter(Boolean);
+    d.append(make("summary", `${SOURCES[r.source] ?? r.source} for ${r.household_id}: ${r.blocked ? "blocked" : records.map((x) => x.record_id).join(", ") || "nothing returned"}`, r.blocked ? "bad" : ""), make("pre", JSON.stringify(r.record, null, 2)));
+    return d;
+  });
+  box.replaceChildren(
+    make("h2", `${agent.kind === "client-preparer" ? "Client preparer" : "Fact checker"}: ${name}`),
+    section("What it was given", make("pre", agent.given)),
+    section("What it read", ...(reads.length ? reads : [make("span", "Nothing yet")])),
+    section("What it sent back", make("pre", agent.end !== null && agent.end <= t ? agent.returned : "Still working")));
+}
+
+function press() { for (const id of ["live", "replay", "saved"]) $(id).setAttribute("aria-pressed", String(id === mode)); }
+
+let timer = null, visit = 0;
+async function live() {
+  mode = "live"; clock = null; press(); clearTimeout(timer);
+  const mine = ++visit;
+  const poll = async () => {
+    let next = 500;
+    try {
+      const latest = await (await fetch("/run")).json();
+      if (mine !== visit) return;
+      if (latest && !latest.earlier) { if (run?.began !== latest.began) chosen = null; run = latest; if (run.finished) next = 2000; draw(); }
+      else { run = null; draw(); $("status").textContent = "Waiting for /prep-week to start in the demo session."; }
+    } catch { if (mine !== visit) return; $("status").textContent = "The page lost its connection. Start it again: node scripts/show_agents.mjs"; }
+    timer = setTimeout(poll, next);
+  };
+  await poll();
+}
+
+async function play(name) {
+  clearTimeout(timer);
+  const mine = ++visit;
+  const wanted = name === "saved" ? await (await fetch("/saved")).json() : run?.finished ? run : await (await fetch("/run")).json();
+  if (mine !== visit) return;
+  mode = name; press();
+  if (!wanted?.finished) { run = null; draw(); $("status").textContent = name === "saved" ? "There is no saved run." : "There is no finished run to replay."; return; }
+  run = { ...wanted, earlier: false }; chosen = null;
+  const began = performance.now(), speed = name === "replay" ? 3 : Infinity;
+  const tick = () => {
+    if (mine !== visit) return;
+    clock = Math.min(run.elapsed, speed === Infinity ? run.elapsed : (performance.now() - began) / 1000 * speed);
+    draw();
+    if (clock < run.elapsed) timer = setTimeout(tick, 100);
+  };
+  tick();
+}
+
+$("live").onclick = live;
+$("replay").onclick = () => play("replay");
+$("saved").onclick = () => play("saved");
+$("rows").onpointerdown = (event) => { // Not "click": the bars are redrawn while an agent works, which would lose it.
+  const id = event.target.closest("button")?.dataset.id;
+  if (id) { chosen = id; draw(); }
+};
+$("rows").onkeydown = (event) => { if (["Enter", " "].includes(event.key) && event.target.dataset.id) { event.preventDefault(); chosen = event.target.dataset.id; draw(); } };
+live();
+</script>
+</body>
+</html>

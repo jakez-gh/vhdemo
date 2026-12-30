@@ -4,5 +4,23 @@
     "risk_profile": "Moderate",
     "lake_house": { "budget": 250000, "target_date": "2030-06" },
     "probability_of_success_pct": 87
+  },
+  "HH-2003": {
+    "record_id": "PLAN-2003", "last_updated": "2025-11-20",
+    "risk_profile": "Moderate",
+    "retirement": { "target_date": "2027-12", "annual_spending": 90000 },
+    "probability_of_success_pct": 81
+  },
+  "HH-2004": {
+    "record_id": "PLAN-2004", "last_updated": "2026-08-03",
+    "risk_profile": "Conservative",
+    "college_fund": { "annual_gift": 12000, "first_gift": "2027-03" },
+    "probability_of_success_pct": 93
+  },
+  "HH-2005": {
+    "record_id": "PLAN-2005", "last_updated": "2026-11-06",
+    "risk_profile": "Growth",
+    "charitable_gift": { "amount": 30000, "target_date": "2027-11" },
+    "probability_of_success_pct": 90
   }
 }

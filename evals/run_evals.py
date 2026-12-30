@@ -144,8 +144,7 @@ def main():
         cwd.mkdir()
         (plugin / ".claude-plugin").mkdir(parents=True)
         (plugin / ".claude-plugin/plugin.json").write_text('{"name": "eval", "version": "0.0.1", "description": "eval"}')
-        shutil.copytree(SKILL, plugin / "skills/pre-meeting-brief")
-        shutil.copytree(ROOT / "plugin-src/hooks", plugin / "hooks")
+        subprocess.run(["bash", str(ROOT / "scripts/build_plugin.sh"), "--to", str(plugin), "eval", "mcp__client-records"], check=True)
         servers, mcp = [], {}
         try:
             # One server for each planted text, on a copy of the data. The sample data itself never changes.

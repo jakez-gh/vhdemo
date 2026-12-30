@@ -28,8 +28,8 @@ function removeRestricted(value) {
 /** advisorId stands in for single sign-on. In production it comes from the signed-in user, never from the chat. */
 export function createTools({ firm, advisorId, log }) {
   const profile = FIRMS[firm];
-  const audit = (tool, outcome, household_ids = []) =>
-    log({ time: new Date().toISOString(), advisor_id: advisorId, firm, tool, outcome, household_ids });
+  const audit = (tool, outcome, household_ids = [], source) =>
+    log({ time: new Date().toISOString(), advisor_id: advisorId, firm, tool, outcome, household_ids, source });
 
   return {
     get_firm_profile: {
@@ -81,14 +81,14 @@ export function createTools({ firm, advisorId, log }) {
       run({ household_id, source }) {
         const exists = Object.hasOwn(crm, household_id);
         if (!exists || crm[household_id].advisor_id !== advisorId) {
-          audit("get_household_record", exists ? "refused" : "no_match", exists ? [household_id] : []);
+          audit("get_household_record", exists ? "refused" : "no_match", exists ? [household_id] : [], source);
           return NOT_IN_BOOK;
         }
         if (!profile.allowed_sources.includes(source)) {
-          audit("get_household_record", "source_not_allowed", [household_id]);
+          audit("get_household_record", "source_not_allowed", [household_id], source);
           return { status: "source_not_allowed", allowed_sources: profile.allowed_sources };
         }
-        audit("get_household_record", "ok", [household_id]);
+        audit("get_household_record", "ok", [household_id], source);
         const record = DATA[source][household_id];
         if (!record) return { status: "nothing_on_file", source };
         return { status: "ok", source, record: removeRestricted(record) };
