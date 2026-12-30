@@ -33,7 +33,7 @@ Keeping these apart is what makes the plugin adaptable to the next firm.
 
 | Agent           | Why it's needed                                                     | Job                                                      | What it uses                        |
 |-----------------|---------------------------------------------------------------------|----------------------------------------------------------|-------------------------------------|
-| Client preparer | Each client's records are private, so one agent works on one client | Writes that client's full brief                          | The firm's rules and client records |
+| Client preparer | Clients' facts must not mix, so one agent works on one client       | Writes that client's full brief                          | The firm's rules and client records |
 | Fact-checker    | Writers shouldn't check their own work                              | Compares one client's part of the draft with the records | Client records                      |
 | Lead            | The advisor needs one plan, not a pile of briefs                    | Finds the clients, hands out the work, writes the plan   | The firm's rules and client search  |
 

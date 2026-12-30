@@ -19,7 +19,7 @@ Close every terminal left from an earlier demo. Then, in this order:
 
 ## Slides 1 and 2 (3 minutes)
 
-- **Slide 1, the problem:** Petra wants a lake house, and three records disagree about the price and the date. A good brief shows all three and doesn't pick one.
+- **Slide 1, the problem:** we started from Anthropic's pre-meeting skill and changed it for a made-up advisory firm. Petra wants a lake house, and three records disagree about the price and the date. A good brief shows all three and doesn't pick one.
 - **Slide 2, the parts:** a skill is written instructions. An agent is a separate Claude with one job. The server controls which records Claude can see. A plugin packages it all for one firm. Point out which parts run today and which are proposed.
 
 ## One client (5 minutes)
@@ -35,11 +35,11 @@ A made-up name gets the same answer from the server but is logged as `no_match`.
 
 ## A flow of nine Claude agents (7 minutes)
 
-**Start with the job.** The advisor has a week of meetings, starting January 11. Each client's records are private, a wrong number could embarrass the advisor, and the advisor wants one page. The agents are split the way a careful office would split that work:
+**Start with the job.** The advisor has a week of meetings, starting January 11. One client's facts must never end up in another client's brief, a wrong number could embarrass the advisor, and the advisor wants one page. The agents are split the way a careful office would split that work:
 
 | What the job needs                     | How a careful office does it                       | The agents                                |
 |----------------------------------------|----------------------------------------------------|-------------------------------------------|
-| Each client's records stay private     | One client's file is open at a time                | One preparer for each client              |
+| Clients' facts don't get mixed up      | One client's file is open at a time                | One preparer for each client              |
 | Several clients to prepare, separately | Colleagues each take a client                      | The preparers work at the same time       |
 | The facts are right                    | Someone who didn't write it checks it              | A separate fact-checker for each client   |
 | The advisor gets one plan              | One person hands out the work and puts it together | One lead, told not to open records itself |
@@ -52,7 +52,7 @@ Put the live view next to the Fernhollow terminal, type `/clear`, then ask:
 /prep-week Harlan Pike, Petra Novak, Renata Sousa, Gordon Teague, Naomi Tamura
 ```
 
-It takes about 40 seconds. Let it finish, then explain it from the bars, which stay on the screen:
+It takes about 40 seconds. While it runs, say what the lead is doing: it looks up five names, then starts one agent for each client it's allowed to see, all at once. Explain the rest from the finished bars, which stay on the screen:
 
 | Stage        | What the live view shows                        | Point out                                                                                   |
 |--------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
@@ -151,14 +151,14 @@ What we changed: we added the firm's rules, made a conflict the first section in
 
 **If asked whether Anthropic's skill could do this with the firm's rules:** yes, the rules make much of the difference. In one earlier run with them, it wrote the brief. Our version makes it short and tested.
 
-Finish on slide 3.
+Finish on slide 3: what changed, what every firm can reuse, and how it was tested. A real firm would next need its own sign-in, read-only connections to its systems and a private marketplace. Those aren't built yet. Then ask which part to look at more closely.
 
 ## If something goes wrong
 
 - **Claude is slow or fails on one client:** open the [saved reply](../demo/backups/index.md) for that step.
 - **The week plan is slow or fails:** click **Saved run** in the live view. It shows a real earlier run, with every agent's work. Say that it's saved.
 - **`demo.sh` says the server isn't ready:** restart `node server/local.mjs`.
-- **Time is short:** keep the team of agents. Skip, in this order: Petra's full brief after the week plan, the file tour in "Show the plugin" (keep the two profiles), and the remark about a made-up name.
+- **Time is short:** keep the team of agents. Skip, in this order: Petra's full brief after the week plan, the saved checker test, and the file tour in "Show the plugin" (keep the two profiles).
 - **The install fails:** it needs GitHub. Say so and carry on, because the demo sessions load the plugin from this folder.
 
 ## What is simulated

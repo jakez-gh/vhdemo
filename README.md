@@ -8,7 +8,7 @@ A 30-minute technical demo: take a standard wealth management skill, change it t
 
 A general-purpose skill doesn't know a firm's rules, data sources or approval process. Here, three records disagree about one client's plan to buy a lake house. [Anthropic's skill](demo/backups/standard-skill.md) stopped and asked the advisor. [The adapted skill](demo/backups/petra-brief.md) delivers a brief that shows every version and turns the conflict into a question for the client. A [second firm](demo/backups/larkmoor-brief.md) uses the same skill with different rules and gets a different brief.
 
-An advisor rarely has just one meeting. `/prep-week` splits a week of them the way a careful office would: one agent for each client, so private records stay apart, another to check each client's facts, because writers shouldn't check their own work, and a lead that puts it all on one page.
+An advisor rarely has just one meeting. `/prep-week` splits a week of them the way a careful office would: one agent for each client, so their facts don't get mixed up, another to check each client's facts, because writers shouldn't check their own work, and a lead that puts it all on one page.
 
 ## How it fits together
 
