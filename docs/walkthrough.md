@@ -17,6 +17,16 @@
 | 18-22   | Refused request, tests and human approval                           |
 | 22-30   | Questions                                                           |
 
+## Showing the failure and the fix (minutes 18-22)
+
+1. **Show it failing:** `python3 evals/run_evals.py --grade evals/results/before.json`. 15 of 28 replies kept every rule.
+2. **Show what the advisor saw:** the quoted reply in [the results](../evals/RESULTS.md). It says the brief is being written, and there is no brief.
+3. **Show the fix:** lines 16, 31 and 32 of `SKILL.md`.
+4. **Show it fixed:** `python3 evals/run_evals.py --grade evals/results/after.json`. 27 of 28.
+5. **Say why it isn't 28:** instructions lower the chance of a mistake. Anything that must never happen is enforced in the server.
+
+These commands check saved replies, so they work without Claude or a connection.
+
 ## Questions to be ready for
 
 - How were these skills created?

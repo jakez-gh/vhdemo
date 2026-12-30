@@ -2,7 +2,7 @@
 
 A 30-minute technical demo: take a standard wealth management skill, change it to fit one advisory firm, and show that the result works.
 
-**Status:** in progress. The fictional firm, its records, the MCP server and the adapted skill are ready. The plugin and the skill's tests come next. All firms, people and data in the demo are fictional.
+**Status:** in progress. The fictional firm, its records, the MCP server and the adapted skill are ready. The skill's tests found a failure, which is fixed: see [the results](evals/RESULTS.md). The plugin comes next. All firms, people and data in the demo are fictional.
 
 ## The idea
 
@@ -18,6 +18,8 @@ The standard version is the `pre-meeting` skill from Anthropic's [Claude for Fin
 python3 scripts/check_sample_data.py   # show where the records disagree
 node --test                            # test the access rules
 node server/local.mjs                  # start the MCP server
+python3 evals/run_evals.py --grade evals/results/before.json   # the skill breaking its rules
+python3 evals/run_evals.py --grade evals/results/after.json    # the same checks after the fix
 ```
 
 ## Contents
@@ -27,6 +29,7 @@ node server/local.mjs                  # start the MCP server
 | [Requirements](docs/requirements.md)    | What the demo must show, in priority order, and how to check it  |
 | [Architecture](docs/architecture.md)    | The development environment, and what is reusable or firm-specific |
 | [Walkthrough](docs/walkthrough.md)      | Slides and running order for 30 minutes                          |
+| [Skill test results](evals/RESULTS.md)  | One failure, found and fixed, with results before and after      |
 
 ## Files and folders
 

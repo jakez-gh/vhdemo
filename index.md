@@ -8,7 +8,7 @@ Each folder that has files in it also has its own `index.md`.
 | `.claude-plugin/` | Empty for now. Will hold `marketplace.json`, the list Claude reads to find and install our plugin |
 | `demo/`           | Empty for now. `backups/` will hold saved results to show if the live demo fails                  |
 | `docs/`           | Requirements, architecture and the 30-minute running order                                        |
-| `evals/`          | Empty for now. Will hold test requests for the adapted skill, and their results                   |
+| `evals/`          | Tests of the skill's replies, with the results before and after a fix                             |
 | `plugin-src/`     | The source of our adapted skill, shared by every firm                                             |
 | `plugins/`        | Installable plugins: Anthropic's original, and later our firm's version                           |
 | `presentation/`   | Empty for now. Will hold the slides                                                               |
