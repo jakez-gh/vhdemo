@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
-# Copy the tested skill into the installable plugin: bash scripts/build_plugin.sh
-# With --check, only confirm that the two copies match.
+# Copy the tested skill into each firm's plugin: bash scripts/build_plugin.sh
+# With --check, only confirm that every copy matches.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-from=plugin-src/skills to=plugins/meeting-prep-fernhollow/skills
-if [ "${1:-}" != "--check" ]; then
-  mkdir -p "$to"
-  cp -r "$from/." "$to/"
-fi
-diff -r "$from" "$to" && echo "The plugin has the current skill."
+from=plugin-src/skills
+for plugin in plugins/meeting-prep-*; do
+  if [ "${1:-}" != "--check" ]; then
+    mkdir -p "$plugin/skills"
+    cp -r "$from/." "$plugin/skills/"
+  fi
+  diff -r "$from" "$plugin/skills" && echo "$(basename "$plugin") has the current skill."
+done

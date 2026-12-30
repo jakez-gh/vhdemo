@@ -28,13 +28,19 @@ Three lines of `SKILL.md` changed:
 
 | Line | What it says now                                                                                        |
 |------|---------------------------------------------------------------------------------------------------------|
-| 16   | Go straight from the records to the finished brief, and why: an announcement leaves the advisor with nothing |
-| 31   | Never write as "I" in any reply, with an example of what to write instead                                |
-| 32   | What the reply starts with, what it ends with, and that nothing else is added                            |
+| 17   | Go straight from the records to the finished brief, and why: an announcement leaves the advisor with nothing |
+| 32   | Never write as "I" in any reply, with an example of what to write instead                                |
+| 33   | What the reply starts with, what it ends with, and that nothing else is added                            |
 
 ### After
 
 Every advisor request got a complete brief. One of the 24 still opened with a sentence before it. That one is left in the results: written instructions make a mistake less likely, not impossible. The access rules don't rely on instructions. The server enforces them, and `node --test` checks them.
+
+## Latest run
+
+Version 1.1.0 adds one line, which takes away the shell, file editing and the web while the skill runs. All 28 requests were run again, and 28 of 28 kept every rule. The difference from 27 is normal variation between runs, not an effect of that line.
+
+These tests cover Fernhollow. Larkmoor's brief was checked in four runs, by reading them, and has no test set yet.
 
 ## How the checks work
 

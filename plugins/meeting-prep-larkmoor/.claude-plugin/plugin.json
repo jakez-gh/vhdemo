@@ -1,0 +1,7 @@
+{
+  "name": "meeting-prep-larkmoor",
+  "version": "1.0.0",
+  "description": "Prepares Larkmoor Wealth's advisors for client meetings, using only the sources the firm has approved.",
+  "author": { "name": "Jake Brewer" },
+  "license": "Apache-2.0"
+}

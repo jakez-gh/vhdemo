@@ -3,12 +3,12 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHandler } from "../server/http.mjs";
 
-function setup() {
+function setup(firm = "fernhollow") {
   const log = [];
   const handle = createHandler({ advisorId: "ADV-01", log: (entry) => log.push(entry) });
   const send = async (method, params) => {
     const body = JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
-    return (await handle(new Request("http://test/fernhollow/mcp", { method: "POST", body }))).json();
+    return (await handle(new Request(`http://test/${firm}/mcp`, { method: "POST", body }))).json();
   };
   const call = async (name, args = {}) =>
     JSON.parse((await send("tools/call", { name, arguments: args })).result.content[0].text);
@@ -47,6 +47,12 @@ test("a source the firm hasn't approved is refused", async () => {
   const { call } = setup();
   const answer = await call("get_household_record", { household_id: "HH-2001", source: "portfolio" });
   assert.equal(answer.status, "source_not_allowed");
+});
+
+test("the same request for email works at one firm and is refused at the other", async () => {
+  const request = { household_id: "HH-2001", source: "email" };
+  assert.equal((await setup("fernhollow").call("get_household_record", request)).status, "ok");
+  assert.equal((await setup("larkmoor").call("get_household_record", request)).status, "source_not_allowed");
 });
 
 test("every tool is marked read-only", async () => {

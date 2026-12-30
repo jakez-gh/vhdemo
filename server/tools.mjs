@@ -4,8 +4,9 @@ import email from "./sample-data/email.json" with { type: "json" };
 import manifest from "./sample-data/manifest.json" with { type: "json" };
 import planning from "./sample-data/planning.json" with { type: "json" };
 import fernhollow from "./firm-profiles/fernhollow.json" with { type: "json" };
+import larkmoor from "./firm-profiles/larkmoor.json" with { type: "json" };
 
-export const FIRMS = { fernhollow };
+export const FIRMS = { fernhollow, larkmoor };
 const DATA = { crm, planning, email };
 const RESTRICTED = new Set(manifest.restricted_fields);
 

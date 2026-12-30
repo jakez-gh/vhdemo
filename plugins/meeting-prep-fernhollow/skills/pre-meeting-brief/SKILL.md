@@ -1,6 +1,7 @@
 ---
 name: pre-meeting-brief
 description: Prepares an advisor for one client meeting with a short, sourced brief that puts conflicting records first. Use when an advisor asks to prepare for a client meeting or says they have one coming up, such as "Prep me for my meeting with Petra" or "I am meeting with Petra". Not for writing to clients, meeting follow-up or comparing clients.
+disallowed-tools: Bash, Edit, Write, NotebookEdit, WebFetch, WebSearch
 ---
 
 # Pre-meeting brief

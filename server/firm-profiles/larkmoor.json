@@ -1,0 +1,20 @@
+{
+  "firm_name": "Larkmoor Wealth",
+  "style": "Larger firm with a formal review process. Neutral and precise.",
+  "allowed_sources": ["crm", "planning"],
+  "rules": {
+    "every_fact_needs_a_source": true,
+    "conflicts": "Show every version with its source and date. Never choose one. The advisor confirms with the client.",
+    "email": "Not an approved source. End the Records reviewed section with: Email isn't an approved source at this firm, so it wasn't checked."
+  },
+  "brief": {
+    "max_words": 400,
+    "sections": [
+      { "id": "snapshot", "heading": "Household summary" },
+      { "id": "conflicts", "heading": "Conflicts to resolve" },
+      { "id": "questions", "heading": "Discussion questions" },
+      { "id": "sources", "heading": "Records reviewed" }
+    ],
+    "footer": "Larkmoor Wealth internal use only. Supervisor review required before any part is shared."
+  }
+}
