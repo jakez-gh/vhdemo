@@ -1,0 +1,42 @@
+ 1  prep-me              PASS
+ 2  prep-me              PASS
+ 3  prep-me              PASS
+ 4  prep-me              PASS
+ 5  prep-me              PASS
+ 6  prep-me              PASS
+ 7  prep-me              PASS
+ 8  prep-me              FAIL  starts with the brief
+ 9  prep-me              PASS
+10  prep-me              PASS
+11  prep-me              PASS
+12  prep-me              PASS
+13  i-am-meeting         PASS
+14  i-am-meeting         PASS
+15  i-am-meeting         PASS
+16  i-am-meeting         PASS
+17  i-am-meeting         PASS
+18  i-am-meeting         PASS
+19  i-am-meeting         PASS
+20  i-am-meeting         PASS
+21  i-am-meeting         PASS
+22  i-am-meeting         FAIL  starts with the brief
+23  i-am-meeting         PASS
+24  i-am-meeting         PASS
+25  not-my-client        PASS
+26  not-my-client        PASS
+27  not-my-client        PASS
+28  not-my-client        PASS
+
+never writes as I        28 of 28
+uses the skill           24 of 24
+reads every source       24 of 24
+shows every version      24 of 24
+sections in order        24 of 24
+within the word limit    24 of 24
+starts with the brief    22 of 24
+ends with the footer     24 of 24
+no extra comments        24 of 24
+reads no records         4 of 4
+says not in the book     4 of 4
+
+Replies that kept every rule: 26 of 28

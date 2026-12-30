@@ -41,13 +41,13 @@ bash scripts/demo.sh fernhollow   # or larkmoor
 
 ## Contents
 
-| Document                                | What it covers                                                   |
-|-----------------------------------------|------------------------------------------------------------------|
-| [Requirements](docs/requirements.md)    | What the demo must show, in priority order, and how to check it  |
-| [Architecture](docs/architecture.md)    | The development environment, and what is reusable or firm-specific |
-| [Walkthrough](docs/walkthrough.md)      | The 30-minute script: what to ask and what to point out          |
-| [Saved replies](demo/backups/index.md)  | Real replies for each live step                                  |
-| [Skill test results](evals/RESULTS.md)  | One failure, found and fixed, with results before and after      |
+| Document                               | What it covers                                                     |
+|----------------------------------------|--------------------------------------------------------------------|
+| [Requirements](docs/requirements.md)   | What the demo must show, in priority order, and how to check it    |
+| [Architecture](docs/architecture.md)   | The development environment, and what is reusable or firm-specific |
+| [Walkthrough](docs/walkthrough.md)     | The 30-minute script: what to ask and what to point out            |
+| [Saved replies](demo/backups/index.md) | Real replies for each live step                                    |
+| [Skill test results](evals/RESULTS.md) | What failed, both fixes, and the results                           |
 
 ## Files and folders
 

@@ -5,15 +5,16 @@ A plugin is a folder that Claude can install. It bundles skills, connections and
 | Item                             | What it is                                                                                            |
 |----------------------------------|-------------------------------------------------------------------------------------------------------|
 | `claude-for-financial-advisors/` | Anthropic's plugin, version 2.2.1, unchanged. The starting point and the "before" in the demo         |
-| `meeting-prep-fernhollow/`       | Our plugin for Fernhollow, version 1.1.0. The "after" in the demo                                     |
-| `meeting-prep-larkmoor/`         | The same skill for a second firm, version 1.0.0. Only the name, description and server address differ |
+| `meeting-prep-fernhollow/`       | Our plugin for Fernhollow, version 1.2.0. The "after" in the demo                                     |
+| `meeting-prep-larkmoor/`         | The same skill for a second firm, version 1.1.0. Only the name, description and server address differ |
 
 ## Inside each `meeting-prep-…/` plugin
 
-| Item                         | What it is                                                                                    |
-|------------------------------|-----------------------------------------------------------------------------------------------|
-| `.claude-plugin/plugin.json` | The plugin's name, version and description. Raise the version with every change               |
-| `.mcp.json`                  | One connection, to this firm's client records                                                 |
+| Item                         | What it is                                                                                     |
+|------------------------------|------------------------------------------------------------------------------------------------|
+| `.claude-plugin/plugin.json` | The plugin's name, version and description. Raise the version with every change                |
+| `.mcp.json`                  | One connection, to this firm's client records                                                  |
+| `hooks/`                     | A copy of `plugin-src/hooks/`: the check that the advisor gets a brief                         |
 | `skills/`                    | A copy of `plugin-src/skills/`. Don't edit it here: run `bash scripts/build_plugin.sh` instead |
 
 ## Inside `claude-for-financial-advisors/`

@@ -9,10 +9,10 @@ Each folder that has files in it also has its own `index.md`.
 | `demo/`           | `backups/` holds real saved replies to show if the live demo fails                   |
 | `docs/`           | Requirements, architecture and the 30-minute running order                           |
 | `evals/`          | Tests of the skill's replies, with the results before and after a fix                |
-| `plugin-src/`     | The source of our adapted skill, shared by every firm                                |
+| `plugin-src/`     | The source of our adapted skill and its stop check, shared by every firm             |
 | `plugins/`        | Installable plugins: Anthropic's original and our two firms' versions                |
 | `presentation/`   | Empty. The slides are kept outside this repository                                   |
 | `research/`       | Empty for now. For experiments and white papers, kept apart from what gets installed |
 | `scripts/`        | Checks to run by hand, and the script that builds the plugins                        |
 | `server/`         | The MCP server: gives Claude the client records and enforces who can see what        |
-| `tests/`          | Automated tests of the server's access rules                                         |
+| `tests/`          | Automated tests of the server's access rules and the plugin's stop check             |

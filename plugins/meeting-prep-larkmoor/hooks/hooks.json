@@ -1,0 +1,8 @@
+{
+  "description": "Makes sure the advisor gets the brief, not only an announcement of it.",
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/require-brief.mjs\"", "timeout": 10 }] }
+    ]
+  }
+}

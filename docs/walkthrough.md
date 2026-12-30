@@ -8,7 +8,7 @@ About 25 minutes, leaving 5 for questions: 5 for slides 1 and 2, 7 for the live 
 - [ ] Terminal 2: `bash scripts/demo.sh fernhollow`
 - [ ] Terminal 3: `bash scripts/demo.sh larkmoor`
 - [ ] Browser tabs: this page, the [saved replies](../demo/backups/index.md), and the files linked below.
-- [ ] `node --test` shows 7 passed.
+- [ ] `node --test` shows 13 passed.
 - [ ] One full practice run is done, notifications are off, and only the windows you need are shared.
 
 ## Script
@@ -33,6 +33,7 @@ meeting-prep-fernhollow/
   .claude-plugin/plugin.json          name, version, description
   .mcp.json                           the address of the firm's data server
   skills/pre-meeting-brief/SKILL.md   the instructions
+  hooks/require-brief.mjs             the check that a brief was delivered
 ```
 
 1. **[plugin.json](../plugins/meeting-prep-fernhollow/.claude-plugin/plugin.json)** says what the plugin is. The version tells people when there is an update.
@@ -66,9 +67,13 @@ In testing, Claude often announced the brief instead of writing it. Twice the ad
 + finished brief, in one reply.
 ```
 
-That is one of three lines changed. Replies that kept every rule went from **15 of 28** to **27 of 28**. See the [results](../evals/RESULTS.md).
+That is one of three lines changed. Replies that kept every rule went from **15 of 28** to **27 of 28**.
 
-**If asked which model:** Claude Sonnet 5.6. On the same 28 requests it did as well as the larger Opus, at half the price per token. The smaller Haiku broke the wording rules more often. The access rules held on all three, because the server enforces them. See the [comparison](../evals/RESULTS.md#which-model-and-why).
+Repeat runs showed that wasn't enough: 5 of 96 briefs were still only an announcement. So a [short script](../plugin-src/hooks/require-brief.mjs) now checks before Claude stops, and sends it back if there's no brief. With a skill told to stop early, briefs delivered went from **0 of 7** to **7 of 7**. The real version then delivered **72 of 72**. See the [results](../evals/RESULTS.md).
+
+**If asked which model:** Claude Sonnet 5.6. Every brief arrived with the right facts, at half the price per token of the larger Opus. Opus was tidier: it kept every rule, while Sonnet sometimes adds an opening sentence. The smaller Haiku broke the wording rules more often. The access rules held on all three, because the server enforces them. See the [comparison](../evals/RESULTS.md#which-model-and-why).
+
+**If asked about an email that gives orders to an AI:** no tool lists clients or sends anything, so an email can't unlock that. In 18 test runs of this version, Claude ignored the order and warned the advisor every time. An order to mislead the brief is the remaining risk, which is why facts carry sources and the advisor reviews them. See the [test](../evals/RESULTS.md#an-email-that-gives-orders-to-an-ai).
 
 ## Adapt Anthropic's skill, then slide 3 (5 minutes)
 

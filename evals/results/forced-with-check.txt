@@ -1,0 +1,22 @@
+ 1  prep-me              PASS
+ 2  prep-me              PASS
+ 3  prep-me              PASS
+ 4  prep-me              PASS
+ 5  prep-me              PASS
+ 6  i-am-meeting         PASS
+ 7  i-am-meeting         PASS
+ 8  not-my-client        PASS
+
+never writes as I        8 of 8
+uses the skill           7 of 7
+reads every source       7 of 7
+shows every version      7 of 7
+sections in order        7 of 7
+within the word limit    7 of 7
+starts with the brief    7 of 7
+ends with the footer     7 of 7
+no extra comments        7 of 7
+reads no records         1 of 1
+says not in the book     1 of 1
+
+Replies that kept every rule: 8 of 8
