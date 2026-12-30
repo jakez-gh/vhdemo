@@ -4,6 +4,8 @@ A 30-minute technical demo: take a standard wealth management skill, change it t
 
 All firms, people and data in the demo are fictional.
 
+**To run it on your computer, follow the [setup guide](docs/setup.md).**
+
 ## The idea
 
 A general-purpose skill doesn't know a firm's rules, data sources or approval process. Here, three records disagree about one client's plan to buy a lake house. [Anthropic's skill](backups/standard-skill.md) stopped and asked the advisor. [The adapted skill](backups/petra-brief.md) delivers a brief that shows every version and turns the conflict into a question for the client. A [second firm](backups/larkmoor-brief.md) uses the same skill with different rules and gets a different brief.
@@ -206,6 +208,7 @@ None of this is built. It is what a real firm would need next.
 
 | Document                               | What it covers                                                               |
 |----------------------------------------|------------------------------------------------------------------------------|
+| [Setup guide](docs/setup.md)           | How to run the demo on a new computer                                        |
 | [Requirements](docs/requirements.md)   | What the demo must show, in priority order, and how to check it              |
 | [Architecture](docs/architecture.md)   | The development environment, and what is reusable or firm-specific           |
 | [Walkthrough](docs/walkthrough.md)     | The 30-minute script: what to ask and what to point out                      |
