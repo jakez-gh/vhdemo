@@ -5,8 +5,15 @@ A plugin is a folder that Claude can install. It bundles skills, connections and
 | Item                             | What it is                                                                                    |
 |----------------------------------|-----------------------------------------------------------------------------------------------|
 | `claude-for-financial-advisors/` | Anthropic's plugin, version 2.2.1, unchanged. The starting point and the "before" in the demo |
+| `meeting-prep-fernhollow/`       | Our plugin, version 1.0.0, for one firm. The "after" in the demo                              |
 
-Our firm's plugin will be added beside it.
+## Inside `meeting-prep-fernhollow/`
+
+| Item                         | What it is                                                                                    |
+|------------------------------|-----------------------------------------------------------------------------------------------|
+| `.claude-plugin/plugin.json` | The plugin's name, version and description. Raise the version with every change               |
+| `.mcp.json`                  | One connection, to this firm's client records                                                 |
+| `skills/`                    | A copy of `plugin-src/skills/`. Don't edit it here: run `bash scripts/build_plugin.sh` instead |
 
 ## Inside `claude-for-financial-advisors/`
 

@@ -2,7 +2,7 @@
 
 A 30-minute technical demo: take a standard wealth management skill, change it to fit one advisory firm, and show that the result works.
 
-**Status:** in progress. The fictional firm, its records, the MCP server and the adapted skill are ready. The skill's tests found a failure, which is fixed: see [the results](evals/RESULTS.md). The plugin comes next. All firms, people and data in the demo are fictional.
+**Status:** in progress. The fictional firm, its records, the MCP server, the adapted skill and the installable plugin are ready. The skill's tests found a failure, which is fixed: see [the results](evals/RESULTS.md). The slides and the comparison with the standard skill come next. All firms, people and data in the demo are fictional.
 
 ## The idea
 
@@ -20,6 +20,23 @@ node --test                            # test the access rules
 node server/local.mjs                  # start the MCP server
 python3 evals/run_evals.py --grade evals/results/before.json   # the skill breaking its rules
 python3 evals/run_evals.py --grade evals/results/after.json    # the same checks after the fix
+```
+
+## Install the plugin
+
+Start the server first with `node server/local.mjs`, then in another terminal:
+
+```
+claude plugin marketplace add jakez-gh/vhdemo
+claude plugin install meeting-prep-fernhollow@vhdemo
+```
+
+Then ask Claude: *Prep me for my meeting with Petra*.
+
+To try it without installing or using personal settings:
+
+```
+claude --setting-sources "" --plugin-dir plugins/meeting-prep-fernhollow
 ```
 
 ## Contents

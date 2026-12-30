@@ -1,0 +1,7 @@
+{
+  "name": "meeting-prep-fernhollow",
+  "version": "1.0.0",
+  "description": "Prepares Fernhollow Advisory's advisors for client meetings, with conflicting records shown first.",
+  "author": { "name": "Jake Brewer" },
+  "license": "Apache-2.0"
+}

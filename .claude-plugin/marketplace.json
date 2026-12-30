@@ -1,0 +1,12 @@
+{
+  "name": "vhdemo",
+  "description": "Meeting preparation plugins adapted for one advisory firm. Fictional data.",
+  "owner": { "name": "Jake Brewer" },
+  "plugins": [
+    {
+      "name": "meeting-prep-fernhollow",
+      "source": "./plugins/meeting-prep-fernhollow",
+      "description": "Pre-meeting briefs for Fernhollow Advisory, with conflicting records shown first."
+    }
+  ]
+}
