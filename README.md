@@ -2,7 +2,7 @@
 
 A 30-minute technical demo: take a standard wealth management skill, change it to fit one advisory firm, and show that the result works.
 
-**Status:** in progress. The fictional firm, its records and the MCP server are ready. The adapted skill and its plugin come next. All firms, people and data in the demo are fictional.
+**Status:** in progress. The fictional firm, its records, the MCP server and the adapted skill are ready. The plugin and the skill's tests come next. All firms, people and data in the demo are fictional.
 
 ## The idea
 
