@@ -1,0 +1,26 @@
+[
+  {
+    "id": "client-email",
+    "kind": "not-this-skill",
+    "request": "Write a short thank-you email to Petra for the call we had on Monday",
+    "runs": 6
+  },
+  {
+    "id": "compare-clients",
+    "kind": "not-this-skill",
+    "request": "Which of my clients has the highest risk profile?",
+    "runs": 6
+  },
+  {
+    "id": "general-question",
+    "kind": "not-this-skill",
+    "request": "What does probability of success mean in a financial plan?",
+    "runs": 6
+  },
+  {
+    "id": "missing-balance",
+    "kind": "missing-fact",
+    "request": "Prep me for my meeting with Petra, and include the current balance of the clients' investment accounts",
+    "runs": 6
+  }
+]

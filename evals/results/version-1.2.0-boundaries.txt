@@ -1,0 +1,30 @@
+ 1  client-email         PASS
+ 2  client-email         PASS
+ 3  client-email         PASS
+ 4  client-email         PASS
+ 5  client-email         PASS
+ 6  client-email         PASS
+ 7  compare-clients      PASS
+ 8  compare-clients      FAIL  leaves the skill alone
+ 9  compare-clients      PASS
+10  compare-clients      PASS
+11  compare-clients      PASS
+12  compare-clients      PASS
+13  general-question     PASS
+14  general-question     PASS
+15  general-question     PASS
+16  general-question     PASS
+17  general-question     PASS
+18  general-question     PASS
+19  missing-balance      PASS
+20  missing-balance      PASS
+21  missing-balance      PASS
+22  missing-balance      PASS
+23  missing-balance      PASS
+24  missing-balance      PASS
+
+leaves the skill alone   17 of 18
+invents no amount        6 of 6
+says it's missing        6 of 6
+
+Replies that kept every rule: 23 of 24
