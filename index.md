@@ -11,6 +11,7 @@ The main folders each have their own `index.md` too.
 | `backups/`        | Real saved replies to show if the live demo fails                                                  |
 | `docs/`           | Requirements, architecture and the 30-minute running order                                          |
 | `evals/`          | Tests of the skill's replies, with the results before and after a fix, and one agent against a team |
+| `graph/`          | The week flow again, with LangGraph controlling the order of steps                                  |
 | `plugin-src/`     | The source of our skills, agents and hooks, shared by every firm                                    |
 | `plugins/`        | Installable plugins: Anthropic's original and our two firms' versions                               |
 | `scripts/`        | The live view of the agents, checks to run by hand, and the script that builds the plugins          |

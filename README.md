@@ -52,6 +52,15 @@ flowchart LR
 | Live view    | Shows on one page what every agent is doing                          | [show_agents.mjs](scripts/show_agents.mjs)               |
 | Tests        | Check the access rules, the hooks and Claude's replies               | [tests/](tests/index.md), [evals/](evals/index.md)       |
 
+### The same flow with the order in code
+
+A skill plus hooks fits here: the flow is short and fixed, and it installs into the tool advisors already use. If a firm needed guaranteed step order, retries or resuming halfway, the sequencing would move into code. [graph/week_graph.py](graph/week_graph.py) shows that with LangGraph. It uses the same preparer and fact-checker agents and the same MCP server.
+
+```
+node server/local.mjs            # in another terminal
+uv run graph/week_graph.py       # needs uv and a signed-in Claude Code
+```
+
 ## What a firm can change
 
 Each of these is a setting in the firm's profile. The skills and agents stay the same.

@@ -73,6 +73,15 @@ This is a saved test. The checker got a draft with the $550,000 left out, and fo
 
 **How they coordinate:** the [prep-week skill](../plugins/meeting-prep-fernhollow/skills/prep-week/SKILL.md) is the lead's instructions. In its header, `disable-model-invocation` means that only a person can start it, and `argument-hint` tells them what to type. The [preparer](../plugins/meeting-prep-fernhollow/agents/client-preparer.md) and the [checker](../plugins/meeting-prep-fernhollow/agents/fact-checker.md) can only read records. They never talk to each other: everything goes through the lead.
 
+**If asked why not LangGraph:** "The flow is short and fixed, and it has to install into the tool advisors already use. A skill plus hooks does that with no extra code to host. If I needed guaranteed step order, retries or resuming halfway, I'd move the sequencing into code, with the Agent SDK or LangGraph." To show that version, run these in Terminal 4:
+
+```
+uv run graph/week_graph.py --thread demo --stop-before check   # stops after the draft
+uv run graph/week_graph.py --thread demo                       # resumes with the checks
+```
+
+The order is in the `build` function of [week_graph.py](../graph/week_graph.py). Use a new thread name each time.
+
 **What code enforces:** [one script](../plugins/meeting-prep-fernhollow/hooks/one-client.mjs) blocks an agent from reading a second client. [Another](../plugins/meeting-prep-fernhollow/hooks/require-week.mjs) sends the lead back once if a client wasn't prepared and then checked, or is missing from a finished plan.
 
 **If asked why not one agent:** often one agent is the right choice. For one client, use the single skill. For several clients, one agent was just as accurate in our tests, and much cheaper with twelve clients. We use a team when the firm needs two controls that one agent can't give: code that limits each brief to one client's records, and a check by an agent that didn't write it. If a firm doesn't need those, use one agent. See the [comparison](../evals/RESULTS.md#a-week-of-meetings-with-a-team-of-agents).
