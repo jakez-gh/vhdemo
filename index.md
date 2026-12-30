@@ -17,4 +17,5 @@ The main folders each have their own `index.md` too.
 | `plugins/`        | Installable plugins: Anthropic's original and our two firms' versions                               |
 | `scripts/`        | The live view of the agents, checks to run by hand, and the script that builds the plugins          |
 | `server/`         | The MCP server: gives Claude the client records and enforces who can see what                       |
-| `tests/`          | Automated tests of the server's access rules, the plugin's hooks and the live view                  |
+| `tests/`          | Automated tests of the server's access rules, the plugin's hooks, the live view and the web page    |
+| `web/`            | The demo in a browser: sign in, press a button, watch the agents                                    |

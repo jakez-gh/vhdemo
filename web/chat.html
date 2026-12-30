@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claude · meeting prep</title>
+<link rel="icon" href="data:,">
+<style>
+  * { box-sizing: border-box; }
+  :root { --accent: #1f6f4a; --tint: #e5f2ec; }
+  :root[data-firm="larkmoor"] { --accent: #4a3a9c; --tint: #ecebf8; }
+  [hidden] { display: none !important; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-columns: 880px 1fr; font: 18px/1.5 system-ui, sans-serif; color: #191919; background: #fff; overflow: hidden; }
+  #chat { display: flex; flex-direction: column; min-height: 0; border-right: 2px solid #d8d8d4; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; padding: 14px 26px; border-top: 6px solid var(--accent); border-bottom: 1px solid #e2e2e0; font-weight: 700; font-size: 22px; }
+  header small { font-weight: 400; color: #5c5c5c; font-size: 16px; margin-left: 10px; }
+  #log { flex: 1; overflow-y: auto; padding: 18px 26px; scroll-behavior: smooth; }
+  .you { margin: 8px 0 14px auto; width: fit-content; max-width: 85%; background: var(--tint); border-radius: 14px; padding: 10px 16px; }
+  .step { color: #5c5c5c; font-size: 15px; margin: 3px 0; }
+  .step::before { content: "●"; color: var(--accent); margin-right: 9px; font-size: 11px; vertical-align: 2px; }
+  .reply { margin: 10px 0; }
+  .reply h1 { font-size: 26px; margin: 14px 0 10px; }
+  .reply h2 { font-size: 21px; margin: 18px 0 8px; }
+  .reply h3 { font-size: 19px; margin: 16px 0 6px; }
+  .reply p { margin: 8px 0; }
+  .reply ul, .reply ol { padding-left: 24px; margin: 8px 0; }
+  .reply li { margin: 4px 0; }
+  .reply table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 16px; }
+  .reply th, .reply td { border: 1px solid #c9c9c5; padding: 7px 10px; text-align: left; vertical-align: top; }
+  .reply th { background: #f1f1ef; }
+  .reply hr { border: 0; border-top: 1px solid #d8d8d4; margin: 14px 0; }
+  .reply code { font-size: 0.9em; background: #f1f1ef; border-radius: 4px; padding: 1px 5px; }
+  #working { color: #5c5c5c; font-size: 15px; padding: 0 26px 6px; visibility: hidden; }
+  form { display: flex; gap: 10px; padding: 12px 26px 18px; }
+  input { flex: 1; font: inherit; border: 2px solid #b9b9b6; border-radius: 10px; padding: 12px 14px; }
+  input:focus { outline: none; border-color: var(--accent); }
+  button { font: inherit; border: 0; border-radius: 10px; background: #191919; color: #fff; padding: 0 22px; }
+  #actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 26px 0; border-top: 1px solid #e2e2e0; }
+  #actions span { color: #5c5c5c; font-size: 16px; }
+  #actions button { padding: 9px 16px; border: 2px solid #b9b9b6; background: #fff; color: #191919; cursor: pointer; }
+  #actions #prepare { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  #actions button:disabled { opacity: 0.4; cursor: default; }
+  #ask { margin: 0 26px; padding: 14px 16px; border: 2px solid var(--accent); background: var(--tint); }
+  #ask[hidden] { display: none; }
+  #ask label { display: block; font-weight: 600; margin-bottom: 8px; }
+  #ask div { display: flex; gap: 10px; }
+  #ask input { flex: 1; min-width: 0; font: inherit; padding: 8px 12px; border: 2px solid #b9b9b6; }
+  #ask button { padding: 8px 18px; border: 2px solid var(--accent); background: #fff; color: #191919; cursor: pointer; }
+  #ask #go { background: var(--accent); color: #fff; font-weight: 600; }
+  #ask small { display: block; margin-top: 8px; color: #5c5c5c; font-size: 15px; }
+  #signout { margin-left: auto; font-size: 15px; font-weight: 400; background: none; color: var(--accent); padding: 0; cursor: pointer; text-decoration: underline; }
+  #sources { width: 100%; margin: 0; font-size: 15px; font-weight: 400; color: #5c5c5c; }
+  #signin { grid-column: 1 / -1; place-self: center; width: 620px; }
+  #signin h1 { margin: 0 0 6px; font-size: 30px; }
+  #signin fieldset { margin: 24px 0 0; padding: 0; border: 0; }
+  #signin legend { margin-bottom: 10px; padding: 0; font-size: 17px; font-weight: 600; }
+  #signin .choices { display: flex; gap: 12px; }
+  #signin .choices label { flex: 1; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 2px solid #b9b9b6; background: #fff; cursor: pointer; }
+  #signin .choices label:has(:checked) { border-color: var(--accent); background: var(--tint); font-weight: 600; }
+  #signin .choices input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); }
+  #enter { width: 100%; margin: 30px 0 14px; padding: 15px; background: var(--accent); cursor: pointer; }
+  #enter:disabled { opacity: 0.4; }
+  #actions #resume { border-color: var(--accent); color: var(--accent); font-weight: 600; }
+  #graph { overflow: auto; padding: 18px 20px; background: #f4f4f2; }
+  #graph h1 { margin: 0 0 4px; font-size: 22px; }
+  #graph > p { margin: 0 0 14px; font-size: 16px; color: #5c5c5c; }
+  #graph .two { display: grid; grid-template-columns: 280px 1fr; gap: 14px; align-items: start; }
+  .row2 { display: flex; gap: 8px; }
+  .node { flex: 1; border: 2px solid #c9c9c5; border-radius: 10px; background: #fff; padding: 9px 12px; font-size: 16px; text-align: center; }
+  .node b { display: block; font-family: ui-monospace, monospace; }
+  .node small { color: #5c5c5c; font-size: 13px; }
+  .node.running { border-color: #b7791f; background: #fff6e0; }
+  .node.done { border-color: var(--accent); background: var(--tint); }
+  .node.paused { border-color: #b3261e; border-style: dashed; }
+  .node.skipped { opacity: 0.45; border-style: dashed; }
+  .arrow { text-align: center; color: #8a8a86; line-height: 26px; }
+  #code { margin: 0; background: #fff; border: 1px solid #d8d8d4; border-radius: 10px; padding: 14px; font: 15.5px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
+  iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head>
+<body>
+<main id="signin" hidden>
+  <h1>Meeting prep</h1>
+  <p>Sign in to see your own clients, under your firm’s rules.</p>
+  <fieldset><legend>Firm</legend><div class="choices" id="firms"></div></fieldset>
+  <fieldset><legend>Advisor</legend><div class="choices" id="advisors"></div></fieldset>
+  <button type="button" id="enter" disabled>Sign in</button>
+  <p>Demo sign-in with sample data. In production this comes from the firm’s single sign-on.</p>
+</main>
+<div id="chat" hidden>
+  <header>Claude <small id="who"></small><button type="button" id="signout">Sign out</button><p id="sources"></p></header>
+  <div id="log" aria-live="polite"></div>
+  <div id="working">Claude is working…</div>
+  <div id="ask" hidden>
+    <label for="names" id="question"></label>
+    <div><input id="names" autocomplete="off"><button type="button" id="go">Go</button><button type="button" id="cancel">Cancel</button></div>
+    <small id="hint"></small>
+  </div>
+  <div id="actions">
+    <button type="button" id="prepare">Prepare the week</button>
+    <button type="button" id="langgraph" hidden>Run it with LangGraph</button>
+    <button type="button" id="resume" hidden>Resume the checks</button>
+    <button type="button" id="brief" hidden>Full brief</button>
+  </div>
+  <form><input id="box" autocomplete="off" placeholder="Or ask a question"><button>Send</button></form>
+</div>
+<iframe title="Agents at work" hidden></iframe>
+<section id="graph" hidden>
+  <h1>The same week, with LangGraph</h1>
+  <p>Code decides what runs next. Each agent step is <code>claude -p</code> with the same agent files.</p>
+  <div class="two"><div id="nodes"></div><pre id="code"></pre></div>
+</section>
+<script src="/marked.js"></script>
+<script>
+const $ = (s) => document.querySelector(s);
+const escape = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+marked.use({ gfm: true, renderer: { html: (token) => escape(token.text) } });
+let reply = null, source = "", follow = true;
+const send = (text, label) => fetch("/send", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text, label }) });
+const busy = (on) => {
+  $("#working").style.visibility = on ? "visible" : "hidden";
+  for (const b of document.querySelectorAll("#actions button")) b.disabled = on;
+  if (on) $("#ask").hidden = true;
+};
+// Every action asks who it is for before it runs.
+let answer = null;
+const ask = (question, example, then) => {
+  $("#question").textContent = question;
+  $("#names").value = "";
+  $("#names").placeholder = example;
+  $("#hint").textContent = `This week: ${me.book.map((c) => `${c.name} (${day(c.date)})`).join(", ")}`;
+  $("#ask").hidden = false;
+  $("#names").focus();
+  answer = then;
+};
+const typed = () => $("#names").value.split(",").map((n) => n.trim()).filter(Boolean);
+const submit = () => { const names = typed(); if (!names.length) return $("#names").focus(); $("#ask").hidden = true; answer(names); };
+$("#go").onclick = submit;
+$("#cancel").onclick = () => { $("#ask").hidden = true; };
+$("#names").onkeydown = (e) => { if (e.key === "Enter") submit(); if (e.key === "Escape") $("#ask").hidden = true; };
+const SEVERAL = "Which clients? Type their names, separated by commas.";
+$("#prepare").onclick = () => ask(SEVERAL, "First Last, First Last", (names) => send(`/meeting-prep-${me.firm}:prep-week ${names.join(", ")}`, `Prepare the week: ${names.join(", ")}`));
+$("#brief").onclick = () => ask("Whose full brief? Type one name.", "First Last", ([name]) => send(`Show me ${name}'s full brief`, `Full brief: ${name}`));
+// Once a plan is in, offer the full brief.
+const offer = (on) => { $("#brief").hidden = !on; };
+const add = (className, text) => { const d = document.createElement("div"); d.className = className; d.textContent = text ?? ""; $("#log").append(d); return d; };
+// Stay with new text, but show a long reply from its top once it starts, so it can be read.
+const scroll = () => {
+  if (!follow) return;
+  const log = $("#log"), end = log.scrollHeight - log.clientHeight;
+  log.scrollTop = reply ? Math.min(end, reply.offsetTop - log.offsetTop - 8) : end;
+};
+let graph = null;
+const drawGraph = () => {
+  const node = (name, state, note) => `<div class="node ${state}"><b>${name}</b><small>${escape(note)}</small></div>`;
+  const arrow = '<div class="arrow">↓</div>';
+  const { names, found, prepared, drafted, checked, resumed, paused, fixed, finished } = graph;
+  const prepare = names.map((n) => node("prepare", prepared.includes(n) ? "done" : found ? "running" : "", n)).join("");
+  const check = names.map((n) => node("check", checked.includes(n) ? "done" : resumed ? "running" : paused ? "paused" : "", n)).join("");
+  $("#nodes").innerHTML = node("find", found ? "done" : "running", "no model: asks the records server") + arrow + `<div class="row2">${prepare}</div>` + arrow +
+    node("draft", drafted ? "done" : prepared.length === names.length ? "running" : "", "waits for every preparer") + arrow + `<div class="row2">${check}</div>` + arrow +
+    node("fix", fixed ? "done" : finished ? "skipped" : "", "only if a check fails");
+};
+const onGraph = (e) => {
+  if (e.begin) offer(false); // A full brief would come from the chat session, not from this run.
+  if (e.begin) graph = { names: e.begin, prepared: [], checked: [] };
+  if (e.node === "find") graph.found = true;
+  if (e.node === "prepare") graph.prepared.push(e.who);
+  if (e.node === "draft") graph.drafted = true;
+  if (e.node === "check") graph.checked.push(e.who);
+  if (e.node === "fix") graph.fixed = true;
+  if (e.paused) graph.paused = true;
+  if (e.resume) { graph.paused = false; graph.resumed = true; }
+  if (e.finished) graph.finished = true;
+  $("iframe").hidden = true;
+  $("#graph").hidden = false;
+  $("#resume").hidden = !graph.paused;
+  drawGraph();
+};
+$("#langgraph").onclick = () => ask(SEVERAL, "First Last, First Last", async (names) => {
+  const r = await post("/graph", { names, label: `Run it with LangGraph: ${names.join(", ")}` });
+  if (!r.ok) add("step", await r.text());
+});
+$("#resume").onclick = () => post("/graph", { label: "Resume the checks" });
+const listen = () => new EventSource("/events").onmessage = (event) => {
+  const e = JSON.parse(event.data);
+  if (e.type === "graph") onGraph(e);
+  if (e.type === "you") { reply = null; follow = true; add("you", e.label ?? e.text); busy(true); if (e.text.includes(":prep-week ")) offer(false); }
+  if (e.type === "step") { reply = null; add("step", e.text); }
+  if (e.type === "start") { reply = add("reply"); source = ""; }
+  if (e.type === "text" && reply) { source += e.text; reply.innerHTML = marked.parse(source); }
+  if (e.type === "done") { if (e.error) add("step", e.error); else if (!e.graph) offer(true); busy(false); }
+  scroll();
+};
+const post = (url, body) => fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+// Names are made up for the demo; the sample records only have advisor IDs.
+const PEOPLE = { "ADV-01": "Dana Whitfield", "ADV-02": "Marcus Reyes" };
+const person = (id) => PEOPLE[id] ?? `Advisor ${id}`;
+const radio = (group, id, text, on) => {
+  const label = document.createElement("label"), input = document.createElement("input");
+  label.id = id;
+  Object.assign(input, { type: "radio", name: group, value: id, onchange: on });
+  label.append(input, text);
+  return label;
+};
+const day = (date) => new Date(`${date}T12:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const SOURCES = { crm: "CRM", planning: "planning", email: "email" };
+let me = null;
+fetch("/me").then((r) => r.json()).then(({ me: signedIn, firms, advisors, graphCode }) => {
+  me = signedIn;
+  if (!me) {
+    const pick = {};
+    const choose = (key, value) => () => {
+      pick[key] = value;
+      if (key === "firm") document.documentElement.dataset.firm = value;
+      $("#enter").disabled = !(pick.firm && pick.advisor);
+    };
+    $("#firms").replaceChildren(...firms.map((f) => radio("firm", f.id, f.name, choose("firm", f.id))));
+    $("#advisors").replaceChildren(...advisors.map((a) => radio("advisor", a, `${person(a)} (${a})`, choose("advisor", a))));
+    $("#enter").onclick = async () => { await post("/signin", pick); location.reload(); };
+    $("#signin").hidden = false;
+    return;
+  }
+  document.documentElement.dataset.firm = me.firm;
+  document.title = `${me.firm_name} · meeting prep`;
+  $("#who").textContent = `${me.firm_name} · ${person(me.advisor)} (${me.advisor})`;
+  $("#sources").textContent = `Your book: ${me.book.length} household${me.book.length === 1 ? "" : "s"}. Approved sources: ${me.sources.map((x) => SOURCES[x] ?? x).join(", ")}.`;
+  $("#signout").onclick = async () => { await post("/signout", {}); location.reload(); };
+  $("#code").textContent = graphCode;
+  $("#langgraph").hidden = me.firm !== "fernhollow";
+  $("#chat").hidden = false;
+  $("iframe").hidden = false;
+  $("iframe").src = "/agents";
+  listen();
+});
+$("#log").addEventListener("wheel", () => { follow = false; });
+$("form").onsubmit = (event) => {
+  event.preventDefault();
+  const text = $("#box").value.trim();
+  if (!text) return;
+  $("#box").value = "";
+  send(text);
+};
+</script>
+</body>
+</html>
