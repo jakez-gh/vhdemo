@@ -134,7 +134,7 @@ def main():
         return report(json.loads(Path(sys.argv[2]).read_text()))
     if len(sys.argv) not in (2, 3, 4) or sys.argv[1].startswith("-"):
         sys.exit(__doc__)
-    label, model, chosen = (sys.argv[1:] + ["sonnet", "standard"][len(sys.argv) - 2:])[:3]
+    label, model, chosen = (sys.argv[1:] + ["claude-sonnet-5-6", "standard"][len(sys.argv) - 2:])[:3]
     if chosen not in SETS:
         sys.exit(f"Choose one of: {', '.join(SETS)}")
     cases, port = SETS[chosen], PORTS[chosen]

@@ -3,6 +3,7 @@
 # Leaves out personal settings, saved notes and other connectors. A hook in demo_settings.json refuses everything except
 # skills, agents and the three read-only tools: with files or a shell, Claude could go around the server's rules.
 # It's a hook and not --tools, because taking tools away made Claude add an opening sentence more often (evals/RESULTS.md).
+# The model is named in full, because "sonnet" can mean an older one in an older Claude Code, and the tests used this one.
 # Start the server first, in another terminal: node server/local.mjs
 set -euo pipefail
 firm="${1:-}"
@@ -24,8 +25,9 @@ if ! bash "$repo/scripts/is_current.sh" 8787 server; then
 fi
 export ENABLE_CLAUDEAI_MCP_SERVERS=false
 export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
+export CLAUDE_CODE_ENABLE_PROMPT_SUGGESTION=false
 export CLAUDE_CODE_DISABLE_BACKGROUND_TASKS=1 # The lead agent waits for the others, so the plan arrives in one reply.
 cd "$repo"
-exec claude --model sonnet --setting-sources "" --no-chrome --plugin-dir "$plugin" \
+exec claude --model claude-sonnet-5-6 --setting-sources "" --no-chrome --plugin-dir "$plugin" \
   --settings "$repo/scripts/demo_settings.json" --disallowedTools=mcp__claude-artifacts \
   --allowedTools="Skill,mcp__plugin_meeting-prep-${firm}_client-records" "$@"

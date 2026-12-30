@@ -2,7 +2,7 @@
 
 A 30-minute technical demo: take a standard wealth management skill, change it to fit an advisory firm, show that the result works, then have a team of agents prepare a whole week of meetings with it.
 
-**Status:** ready to present. All firms, people and data in the demo are fictional.
+All firms, people and data in the demo are fictional.
 
 ## The idea
 
@@ -15,7 +15,7 @@ An advisor rarely has just one meeting. `/prep-week` splits a week of them the w
 ```mermaid
 flowchart LR
   A[Advisor asks Claude] --> S[Meeting-prep skill<br/>same for every firm]
-  S --> M[MCP server<br/>checks who is asking]
+  S --> M[MCP server<br/>enforces the access rules]
   P[Firm profile<br/>sources, wording, layout] --> M
   M --> D[(CRM, plan, email)]
   M --> L[Audit log]
@@ -66,7 +66,8 @@ Each of these is a setting in the firm's profile. The skills and agents stay the
 | First section    | Records that disagree     | Household summary                |
 | Extra wording    | None                      | Says that email wasn't checked   |
 | Footer           | Internal preparation only | Supervisor review before sharing |
-| Longest brief    | 400 words                 | 400 words                        |
+
+Adding a firm takes a new profile, its name in `server/tools.mjs`, and a small plugin folder listed in the marketplace. The build script fills that folder with the shared skills and agents.
 
 ## Data boundaries
 
@@ -76,6 +77,7 @@ Each of these is a setting in the firm's profile. The skills and agents stay the
 - **One client for each agent.** When a team prepares a week, a script blocks a preparer or checker from reading a second client.
 - **Read-only.** No tool lists clients, changes a record or sends anything.
 - **Every call that reaches the server is logged,** including refused ones. In this demo the log is printed, not stored.
+- **No sign-in yet.** The demo server always acts for one made-up advisor, so don't put real client data in it.
 
 ## Starting point
 
@@ -86,9 +88,9 @@ The standard version is the `pre-meeting` skill from Anthropic's [Claude for Fin
 This needs Claude Code, Node 22 or later and Python 3.
 
 ```
+git clone https://github.com/jakez-gh/vhdemo && cd vhdemo
 python3 scripts/check_sample_data.py   # show where the records disagree
 node --test                            # test the access rules and hooks
-node server/local.mjs                  # start the MCP server
 python3 evals/run_evals.py --grade evals/results/before.json   # the skill breaking its rules
 python3 evals/run_evals.py --grade evals/results/after.json    # the same checks after the fix
 ```
@@ -134,4 +136,4 @@ None of this is built. It is what a real firm would need next.
 
 ## Files and folders
 
-See [index.md](index.md). Each folder that has files in it has its own `index.md` too.
+See [index.md](index.md). The main folders each have their own `index.md` too.

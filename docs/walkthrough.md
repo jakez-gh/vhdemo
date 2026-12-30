@@ -12,8 +12,8 @@ Close every terminal left from an earlier demo. Then, in this order:
 - [ ] Terminal 4: open in this folder, for the commands below.
 - [ ] One full practice run is done. Afterwards, type `/clear` in both demo sessions.
 - [ ] Terminal 5: `node scripts/show_agents.mjs`, started after the last practice run. The page should say "Waiting for /prep-week to start".
-- [ ] One browser window to share: slides on slide 1, the live view at <http://localhost:8788>, the [saved replies](../demo/backups/index.md), and the files linked below.
-- [ ] Place the live view beside the Fernhollow terminal.
+- [ ] Share the entire screen, so the terminals show too. Open in one browser window: slides on slide 1, the live view at <http://localhost:8788>, the [saved replies](../demo/backups/index.md), and the files linked below.
+- [ ] Place the live view beside the Fernhollow terminal, wide enough to read every label.
 - [ ] `bash scripts/preflight.sh` says everything is ready. It names the fix for anything that isn't.
 - [ ] Notifications are off, and this script is on paper or on a screen that isn't shared.
 
@@ -52,7 +52,7 @@ Put the live view next to the Fernhollow terminal, type `/clear`, then ask:
 /prep-week Harlan Pike, Petra Novak, Renata Sousa, Gordon Teague, Naomi Tamura
 ```
 
-It takes about 40 seconds. While it runs, say what the lead is doing: it looks up five names, then starts one agent for each client it's allowed to see, all at once. Explain the rest from the finished bars, which stay on the screen:
+It takes about 45 seconds. While it runs, say what the lead is doing: it looks up five names, then starts one agent for each client it's allowed to see, all at once. Explain the rest from the finished bars, which stay on the screen:
 
 | Stage        | What the live view shows                        | Point out                                                                                   |
 |--------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|

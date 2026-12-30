@@ -204,8 +204,8 @@ python3 evals/run_evals.py --grade evals/results/before.json      # check the sa
 python3 evals/run_evals.py --grade evals/results/after.json
 python3 evals/run_evals.py latest                                 # ask Claude again, under a minute
 python3 evals/run_evals.py latest-opus opus                       # the same on another model
-python3 evals/run_evals.py latest-planted sonnet planted-email    # emails that give orders to an AI
-python3 evals/run_evals.py latest-boundaries sonnet boundaries    # when to stay quiet, and a missing fact
+python3 evals/run_evals.py latest-planted claude-sonnet-5-6 planted-email    # emails that give orders to an AI
+python3 evals/run_evals.py latest-boundaries claude-sonnet-5-6 boundaries    # when to stay quiet, and a missing fact
 python3 evals/run_week.py --grade evals/results/week-team-4.json  # check the saved week plans again
 python3 evals/run_week.py team latest-week                        # prepare the week again with the team
 python3 evals/run_week.py single latest-single                    # the same job with one agent

@@ -1,6 +1,6 @@
 # Requirements
 
-In priority order. If time runs short, protect 1, 3, 5 and 8.
+In priority order.
 
 | # | Requirement                 | Done when                                                                                        |
 |---|-----------------------------|--------------------------------------------------------------------------------------------------|

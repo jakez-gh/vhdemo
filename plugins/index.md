@@ -10,13 +10,15 @@ A plugin is a folder that Claude can install. It bundles skills, connections and
 
 ## Inside each `meeting-prep-…/` plugin
 
+The last three are generated. Change them in `plugin-src/`, then run `bash scripts/build_plugin.sh`.
+
 | Item                         | What it is                                                                                      |
 |------------------------------|-------------------------------------------------------------------------------------------------|
 | `.claude-plugin/plugin.json` | The plugin's name, version and description. Raise the version with every change                 |
 | `.mcp.json`                  | One connection, to this firm's client records                                                   |
 | `hooks/`                     | A copy of `plugin-src/hooks/`: the scripts that keep agents apart and check the result          |
 | `agents/`                    | Built from `plugin-src/agents/`: the client preparer and the fact-checker                       |
-| `skills/`                    | Built from `plugin-src/skills/`. Don't edit it here: run `bash scripts/build_plugin.sh` instead |
+| `skills/`                    | Built from `plugin-src/skills/`: the meeting brief and the week plan                            |
 
 ## Inside `claude-for-financial-advisors/`
 
