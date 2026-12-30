@@ -1,0 +1,50 @@
+# Requirements
+
+In priority order. If time runs short, protect 1, 3 and 5.
+
+| # | Requirement                 | Done when                                                                                  |
+|---|-----------------------------|--------------------------------------------------------------------------------------------|
+| 1 | A modified skill            | The standard and adapted versions run on the same request, and each change has a business reason |
+| 2 | A fictional firm            | A mid-size advisory firm with one clear business problem                                   |
+| 3 | A plugin around the skill   | It is installed with a visible version number, and its contents are explained              |
+| 4 | An environment architecture | One slide covers every part listed in [Architecture](architecture.md)                      |
+| 5 | A live MCP call             | Claude chooses the tool, data comes back, and each fact shows its source                   |
+| 6 | Data protection             | A request for another advisor's client is refused by the system, not just by the prompt    |
+| 7 | Proof that it is correct    | A small test set passes, and one failure that was found and fixed is shown                 |
+
+## 1. The modified skill
+
+Show what changed, and why, in each of these:
+
+- Trigger description
+- Steps
+- Firm rules
+- Output format
+- Data sources
+
+## 2. The fictional firm
+
+The business problem: client information is spread across systems that don't talk to each other, so advisors gather it by hand before and after each meeting.
+
+## 7. The tests
+
+The test set covers whether the skill:
+
+- triggers when it should
+- stays quiet when it shouldn't trigger
+- gets the right data
+- handles missing data without guessing
+
+The workflow ends with a person reviewing and approving the result.
+
+## Optional
+
+- **More workflows:** run one fully and only point to the others.
+- **Knowledge layer:** when document search is enough, and when a semantic layer or graph is worth it.
+- **Production:** versioning, deployment, logging, monitoring and rollback.
+
+## Out of scope
+
+- A full build of the development environment
+- Real client data
+- Trade recommendations
