@@ -1,0 +1,5 @@
+# scripts: checks to run by hand
+
+| Item                   | What it is                                                                                                                                       |
+|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| `check_sample_data.py` | Confirms that the three lake house versions really disagree and that the risk profiles agree. Run it with `python3 scripts/check_sample_data.py` |
