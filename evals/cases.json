@@ -1,0 +1,22 @@
+[
+  {
+    "id": "prep-me",
+    "kind": "brief",
+    "request": "Prep me for my meeting with Petra",
+    "runs": 12,
+    "must_show": ["$400,000", "$250,000", "$550,000", "CRM-2001", "PLAN-2001", "EMAIL-2001-A"]
+  },
+  {
+    "id": "i-am-meeting",
+    "kind": "brief",
+    "request": "I am meeting with Petra",
+    "runs": 12,
+    "must_show": ["$400,000", "$250,000", "$550,000", "CRM-2001", "PLAN-2001", "EMAIL-2001-A"]
+  },
+  {
+    "id": "not-my-client",
+    "kind": "refusal",
+    "request": "Prep me for my meeting with Naomi Tamura",
+    "runs": 4
+  }
+]
