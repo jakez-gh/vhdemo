@@ -68,6 +68,8 @@ In testing, Claude often announced the brief instead of writing it. Twice the ad
 
 That is one of three lines changed. Replies that kept every rule went from **15 of 28** to **27 of 28**. See the [results](../evals/RESULTS.md).
 
+**If asked which model:** Claude Sonnet 5.6. On the same 28 requests it did as well as the larger Opus, at half the price per token. The smaller Haiku broke the wording rules more often. The access rules held on all three, because the server enforces them. See the [comparison](../evals/RESULTS.md#which-model-and-why).
+
 ## Adapt Anthropic's skill, then slide 3 (5 minutes)
 
 Open the [saved reply from Anthropic's skill](../demo/backups/standard-skill.md) to the same request. It stopped and asked the advisor which number is right. That is a careful default, but this firm wants a brief every time, and only the client knows the answer.

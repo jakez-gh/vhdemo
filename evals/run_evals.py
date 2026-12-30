@@ -2,6 +2,7 @@
 """Runs the skill in Claude Code and checks each reply against its written rules.
 
     python3 evals/run_evals.py before          # run, save evals/results/before.json
+    python3 evals/run_evals.py NAME opus       # the same on another model (default: sonnet)
     python3 evals/run_evals.py --grade FILE    # check saved replies again, without Claude
 
 Starts its own copy of the server. Personal settings and connectors are off.
@@ -51,9 +52,9 @@ def grade(case, run):
     return checks
 
 
-def ask(case, plugin, mcp, cwd):
+def ask(case, model, plugin, mcp, cwd):
     out = subprocess.run(
-        ["claude", "-p", case["request"], "--model", "sonnet", "--plugin-dir", str(plugin),
+        ["claude", "-p", case["request"], "--model", model, "--plugin-dir", str(plugin),
          "--strict-mcp-config", "--mcp-config", str(mcp), "--allowedTools", "Skill,mcp__client-records",
          "--setting-sources", "", "--output-format", "stream-json", "--verbose"],
         cwd=cwd, capture_output=True, text=True, timeout=180, stdin=subprocess.DEVNULL).stdout
@@ -103,9 +104,9 @@ def report(saved):
 def main():
     if sys.argv[1:2] == ["--grade"] and len(sys.argv) == 3:
         return report(json.loads(Path(sys.argv[2]).read_text()))
-    if len(sys.argv) != 2 or sys.argv[1].startswith("-"):
+    if len(sys.argv) not in (2, 3) or sys.argv[1].startswith("-"):
         sys.exit(__doc__)
-    label = sys.argv[1]
+    label, model = sys.argv[1], (sys.argv[2:] or ["sonnet"])[0]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         plugin, cwd, mcp = tmp / "plugin", tmp / "empty", tmp / "mcp.json"
@@ -120,7 +121,7 @@ def main():
             if server.poll() is not None:
                 sys.exit(f"The server didn't start. Is port {PORT} in use?")
             with ThreadPoolExecutor(8) as pool:
-                runs = list(pool.map(lambda c: ask(c, plugin, mcp, cwd), [c for c in CASES for _ in range(c["runs"])]))
+                runs = list(pool.map(lambda c: ask(c, model, plugin, mcp, cwd), [c for c in CASES for _ in range(c["runs"])]))
         finally:
             server.terminate()
     saved = {"label": label, "date": datetime.now().strftime("%Y-%m-%d %H:%M"), "skill": (SKILL / "SKILL.md").read_text(), "runs": runs}

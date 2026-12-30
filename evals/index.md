@@ -10,4 +10,5 @@
 | `results/before.*`        | Every reply before the fix (`.json`) and the check results (`.txt`)                             |
 | `results/after.*`         | The same after the fix                                                                          |
 | `results/version-1.1.0.*` | The latest run, after the skill lost access to the shell, file editing and the web              |
+| `results/model-*.*`       | The same requests on a smaller model (Haiku) and a larger one (Opus)                            |
 | `results/pilot.json`      | The first, smaller run, before one check was corrected                                          |

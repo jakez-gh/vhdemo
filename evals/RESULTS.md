@@ -42,6 +42,27 @@ Version 1.1.0 adds one line, which takes away the shell, file editing and the we
 
 These tests cover Fernhollow. Larkmoor's brief was checked in four runs, by reading them, and has no test set yet.
 
+## Which model, and why
+
+The demo runs on Claude Sonnet 5.6. The same 28 requests were also run once on a smaller and a larger model, with the same skill (version 1.1.0) and the same checks.
+
+| What was checked                          | Haiku 5.5     | Sonnet 5.6   | Opus 5.6     |
+|-------------------------------------------|---------------|--------------|--------------|
+| **Replies that kept every rule**          | **23 of 28**  | **28 of 28** | **28 of 28** |
+| All three lake house versions shown       | 24 of 24      | 24 of 24     | 24 of 24     |
+| Another advisor's client: no records read | 4 of 4        | 4 of 4       | 4 of 4       |
+| Uses the skill                            | 22 of 24      | 24 of 24     | 24 of 24     |
+| Starts with the brief, no opening comment | 20 of 24      | 24 of 24     | 24 of 24     |
+| Never writes as "I"                       | 25 of 28      | 28 of 28     | 28 of 28     |
+| Average time for a brief                  | 12 seconds    | 11 seconds   | 15 seconds   |
+| API price, input / output, per 1M tokens  | $0.10 / $0.50 | $2 / $10     | $4 / $20     |
+
+- **Why Sonnet:** it did as well as Opus on these checks, at half the price per token and a little faster.
+- **Why not Haiku:** it's far cheaper and got the facts right, but it broke wording rules more often, and twice it didn't use the skill.
+- **What doesn't depend on the model:** another advisor's records stayed closed on all three, because the server refuses them.
+
+The table shows one run per model, so small differences could be chance. Other runs: Haiku kept every rule in 25 of 28 the second time, and Sonnet in 27 of 28 with the version before this one. The skill was also corrected using Sonnet's mistakes, which favors Sonnet. A firm should run these tests on the model it plans to use. Prices are Anthropic's API list prices in December 2026.
+
 ## How the checks work
 
 - Code checks every reply, so no AI judges the result.
@@ -54,4 +75,5 @@ These tests cover Fernhollow. Larkmoor's brief was checked in four runs, by read
 python3 evals/run_evals.py --grade evals/results/before.json   # check the saved replies again, a second or less
 python3 evals/run_evals.py --grade evals/results/after.json
 python3 evals/run_evals.py latest                              # ask Claude again, under a minute
+python3 evals/run_evals.py latest-opus opus                    # the same on another model
 ```
