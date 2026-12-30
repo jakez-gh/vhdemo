@@ -6,12 +6,12 @@
     {
       "name": "meeting-prep-fernhollow",
       "source": "./plugins/meeting-prep-fernhollow",
-      "description": "Pre-meeting briefs for Fernhollow Advisory, with conflicting records shown first."
+      "description": "Meeting preparation for Fernhollow Advisory, one client or a whole week, with conflicting records shown first."
     },
     {
       "name": "meeting-prep-larkmoor",
       "source": "./plugins/meeting-prep-larkmoor",
-      "description": "Pre-meeting briefs for Larkmoor Wealth, using only the sources the firm has approved."
+      "description": "Meeting preparation for Larkmoor Wealth, one client or a whole week, using only the sources the firm has approved."
     }
   ]
 }

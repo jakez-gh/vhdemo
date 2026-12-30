@@ -10,13 +10,21 @@ const entries = readFileSync(input.transcript_path, "utf8").split("\n").flatMap(
   try { return [JSON.parse(line)]; } catch { return []; }
 });
 const parts = (entry) => (["user", "assistant"].includes(entry.type) && Array.isArray(entry.message?.content) ? entry.message.content : []);
-const isRequest = (entry) => entry.type === "user" && !entry.isMeta &&
+const isNotice = (entry) => String(entry.message?.content).startsWith("<task-notification>"); // An agent finished.
+const isRequest = (entry) => entry.type === "user" && !entry.isMeta && !isNotice(entry) &&
   (typeof entry.message?.content === "string" || parts(entry).some((p) => p.type === "text"));
 
 const start = entries.findLastIndex(isRequest);
 if (start < 0 || !/<command-name>\/?[\w-]*:?prep-week<\/command-name>/.test(JSON.stringify(entries[start].message))) process.exit(0);
 
-const thisTurn = entries.slice(start + 1).flatMap(parts);
+// Agents can also run in the background. While any is still working, Claude only pauses and is woken by its answer.
+const later = entries.slice(start + 1);
+// An answer still in the queue hasn't reached Claude yet, so it doesn't count.
+const answered = later.filter((entry) => !entry.toolUseResult && !["assistant", "queue-operation"].includes(entry.type)).map((entry) => JSON.stringify(entry)).join("\n");
+const inBackground = later.filter((entry) => entry.toolUseResult?.status === "async_launched").map((entry) => entry.toolUseResult.agentId);
+if (inBackground.some((id) => !answered.includes(`<agent-message from=\\"${id}`) && !answered.includes(`<task-id>${id}`))) process.exit(0);
+
+const thisTurn = later.flatMap(parts);
 // The client-records tools answer in JSON. Anything else, such as an agent's brief, is skipped.
 const answers = thisTurn.filter((p) => p.type === "tool_result").flatMap((p) => {
   try { return [JSON.parse(Array.isArray(p.content) ? p.content[0].text : p.content)]; } catch { return []; }

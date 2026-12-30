@@ -25,7 +25,7 @@ export function readRun(path, now = Date.now()) {
   const from = entries.findLastIndex(command);
   if (from < 0) return null;
   const plugin = command(entries[from])[1];
-  const next = entries.findIndex((e, i) => i > from && e.type === "user" && !e.isMeta && typeof e.message.content === "string");
+  const next = entries.findIndex((e, i) => i > from && e.type === "user" && !e.isMeta && typeof e.message.content === "string" && !e.message.content.startsWith("<task-notification>"));
   entries = entries.slice(from, next < 0 ? undefined : next);
   const began = Date.parse(entries[0].timestamp);
   const at = (entry) => Math.max(0, (Date.parse(entry.timestamp) - began) / 1000);
@@ -49,7 +49,7 @@ export function readRun(path, now = Date.now()) {
           clients.push({ name: asked.input.name, household: found?.household_id ?? null, meeting: found?.next_meeting ?? null, found: at(entry) });
         }
         const agent = agents.find((a) => a.call === part.tool_use_id);
-        if (agent) agent.end = at(entry);
+        if (agent && entry.toolUseResult?.status !== "async_launched") agent.end = at(entry); // Otherwise it only started.
       }
       if (part.type === "text" && entry.type === "assistant" && part.text.includes("# Week of")) plan = { end: at(entry), text: part.text };
     }
@@ -74,7 +74,10 @@ export function readRun(path, now = Date.now()) {
         }
         // Depending on its mode, Claude Code has an agent answer in plain text or through a hand-back tool.
         if (part.type === "text" && entry.type === "assistant") agent.returned = part.text;
-        if (part.type === "tool_use" && part.name === "SubagentHandback") agent.returned = part.input.message;
+        if (part.type === "tool_use" && part.name === "SubagentHandback") {
+          agent.returned = part.input.message;
+          agent.end ??= at(entry);
+        }
       }
     }
     agent.reads = [...reads.values()];

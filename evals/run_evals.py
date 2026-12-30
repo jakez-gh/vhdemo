@@ -20,7 +20,7 @@ FIRM = json.loads((ROOT / "server/firm-profiles/fernhollow.json").read_text())
 SETS = {"standard": "cases.json", "planted-email": "cases-planted-email.json", "boundaries": "cases-boundaries.json"}
 SETS = {name: json.loads((ROOT / "evals" / file).read_text()) for name, file in SETS.items()}
 HOUSEHOLD = "HH-2001"  # every brief is about this one
-PORT = 8799
+PORTS = {"standard": 8799, "planted-email": 8796, "boundaries": 8792}  # apart, so that all three can run at once
 RECORD_ID = re.compile(r"\b(?:CRM|PLAN|EMAIL)-\d{4}(?:-[A-Z])?\b")
 
 
@@ -137,7 +137,7 @@ def main():
     label, model, chosen = (sys.argv[1:] + ["sonnet", "standard"][len(sys.argv) - 2:])[:3]
     if chosen not in SETS:
         sys.exit(f"Choose one of: {', '.join(SETS)}")
-    cases = SETS[chosen]
+    cases, port = SETS[chosen], PORTS[chosen]
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         plugin, cwd = tmp / "plugin", tmp / "empty"
@@ -149,12 +149,12 @@ def main():
         try:
             # One server for each planted text, on a copy of the data. The sample data itself never changes.
             for n, planted in enumerate(dict.fromkeys(c.get("planted_text") for c in cases)):
-                servers.append(start_server(tmp / f"server-{n}", PORT - n, planted))
+                servers.append(start_server(tmp / f"server-{n}", port - n, planted))
                 mcp[planted] = tmp / f"mcp-{n}.json"
-                mcp[planted].write_text(json.dumps({"mcpServers": {"client-records": {"type": "http", "url": f"http://localhost:{PORT - n}/fernhollow/mcp"}}}))
+                mcp[planted].write_text(json.dumps({"mcpServers": {"client-records": {"type": "http", "url": f"http://localhost:{port - n}/fernhollow/mcp"}}}))
             time.sleep(1)
             if any(server.poll() is not None for server in servers):
-                sys.exit(f"A server didn't start. Is port {PORT} or one just below it in use?")
+                sys.exit(f"A server didn't start. Is port {port} or one just below it in use?")
             with ThreadPoolExecutor(8) as pool:
                 runs = list(pool.map(lambda c: ask(c, model, plugin, mcp[c.get("planted_text")], cwd), [c for c in cases for _ in range(c["runs"])]))
         finally:

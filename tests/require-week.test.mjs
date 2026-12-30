@@ -54,3 +54,16 @@ test("refusals, a question about which client, and ordinary requests are left al
   assert.equal(stop([command, answer(profile), two], "Which one do you mean?"), "allowed");
   assert.equal(stop([...start, user("Show me Petra's full brief")], "# Pre-meeting brief"), "allowed");
 });
+
+test("while background agents work, the pause is left alone; afterwards everything is checked", () => {
+  const launched = (id) => ({ type: "user", toolUseResult: { status: "async_launched", agentId: id }, message: { content: [{ type: "tool_result", content: "Launched" }] } });
+  const message = (id) => ({ ...user(`Another session sent a message: <agent-message from="${id}">The brief</agent-message>`), isMeta: true });
+  const notice = (id) => user(`<task-notification>\n<task-id>${id}</task-id>`);
+  const working = [...start, ...prepared, launched("a1"), launched("a2"), message("a1"), notice("a1")];
+  assert.equal(stop(working, "One brief is still being written."), "allowed");
+  const queued = { type: "queue-operation", operation: "enqueue", content: '<agent-message from="a2">The brief</agent-message>' };
+  assert.equal(stop([...working, queued], "One brief is still being written."), "allowed");
+  const ready = [...working, message("a2"), notice("a2")];
+  assert.match(stop(ready, "Both briefs are ready."), /a fact-checker for Pike.*the finished plan/);
+  assert.equal(stop([...ready, ...checked, launched("a3"), notice("a3")], plan), "allowed");
+});

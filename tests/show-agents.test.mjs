@@ -55,6 +55,15 @@ test("an agent that answers through the hand-back tool is read the same way", ()
   assert.equal(readRun(session([...working, answer(9, "a", "Delivered as a message")], handBack)).agents[0].returned, "PASS");
 });
 
+test("an agent in the background is working until it hands its answer back", () => {
+  const launched = { ...answer(5, "a", "Launched"), toolUseResult: { status: "async_launched" } };
+  const notice = line(9, "user", "<task-notification>done</task-notification>");
+  const plan = line(12, "assistant", [{ type: "text", text: "# Week of January 11" }]);
+  assert.equal(readRun(session([...working, launched], subagent.slice(0, -1))).agents[0].end, null);
+  const run = readRun(session([...working, launched, notice, plan], [...subagent.slice(0, -1), call(8, "h", "SubagentHandback", { message: "PASS" })]));
+  assert.deepEqual([run.finished, run.agents[0].end], [true, 8]);
+});
+
 test("a session that only mentions the command isn't a run", () => {
   assert.equal(readRun(session([line(0, "user", "What does <command-name>/x:prep-week</command-name> do?")], [])), null);
 });
