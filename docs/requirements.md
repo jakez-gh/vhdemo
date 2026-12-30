@@ -1,16 +1,17 @@
 # Requirements
 
-In priority order. If time runs short, protect 1, 3 and 5.
+In priority order. If time runs short, protect 1, 3, 5 and 8.
 
-| # | Requirement                 | Done when                                                                                  |
-|---|-----------------------------|--------------------------------------------------------------------------------------------|
+| # | Requirement                 | Done when                                                                                        |
+|---|-----------------------------|--------------------------------------------------------------------------------------------------|
 | 1 | A modified skill            | The standard and adapted versions run on the same request, and each change has a business reason |
-| 2 | A fictional firm            | A mid-size advisory firm with one clear business problem                                   |
-| 3 | A plugin around the skill   | It is installed with a visible version number, and its contents are explained              |
-| 4 | An environment architecture | One slide covers every part listed in [Architecture](architecture.md)                      |
-| 5 | A live MCP call             | Claude chooses the tool, data comes back, and each fact shows its source                   |
-| 6 | Data protection             | A request for another advisor's client is refused by the system, not just by the prompt    |
-| 7 | Proof that it is correct    | A small test set passes, and one failure that was found and fixed is shown                 |
+| 2 | A fictional firm            | A mid-size advisory firm with one clear business problem                                         |
+| 3 | A plugin around the skill   | It is installed with a visible version number, and its contents are explained                    |
+| 4 | An environment architecture | One slide covers every part listed in [Architecture](architecture.md)                            |
+| 5 | A live MCP call             | Claude chooses the tool, data comes back, and each fact shows its source                         |
+| 6 | Data protection             | A request for another advisor's client is refused by the system, not just by the prompt          |
+| 7 | Proof that it is correct    | A small test set passes, and one failure that was found and fixed is shown                       |
+| 8 | Agents working together     | Several agents share one real job, and it is easy to see what each one did                       |
 
 ## 1. The modified skill
 
@@ -44,6 +45,15 @@ The test set covers whether the skill:
 - handles missing data without guessing
 
 The workflow ends with a person reviewing and approving the result.
+
+## 8. The agents
+
+The job must be one that several agents do better than one. An advisor's week of meetings fits: each client's work is separate, their records must not mix, and a second reader should check the facts.
+
+- A lead agent plans the work, hands it out and combines the results.
+- Each other agent gets one client and only the tools it needs.
+- Code, not only instructions, keeps the clients apart.
+- The same job is also run with one agent, and the comparison is reported honestly.
 
 ## Optional
 

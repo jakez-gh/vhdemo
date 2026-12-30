@@ -11,3 +11,4 @@ One file for each system the firm uses. No real client data.
 
 - **Novak-Bell (HH-2001):** the demo household. All three sources disagree about the lake house.
 - **Tamura (HH-2002):** belongs to another advisor. Used to show a refused request.
+- **Pike (HH-2003), Sousa (HH-2004) and Teague (HH-2005):** the other clients in the advisor's week. Pike's retirement date and Sousa's college fund gift are in conflict. Teague has nothing in conflict.

@@ -1,0 +1,18 @@
+ 1  week             PASS
+ 2  week             PASS
+ 3  week             PASS
+
+shows every conflict                 3 of 3
+adds no false conflict               3 of 3
+never mixes clients                  3 of 3
+reports the refused client           3 of 3
+ends with the footer                 3 of 3
+at most 400 words                    3 of 3
+never writes as I                    3 of 3
+starts with the title                3 of 3
+one preparer, then one checker each  3 of 3
+lead reads no records                3 of 3
+each agent reads one client          3 of 3
+
+Median time 56 s, median cost $0.57, reads blocked by the one-client check: 0
+Replies that kept every rule: 3 of 3

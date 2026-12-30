@@ -9,11 +9,16 @@
 | `cases-planted-email.json`  | Petra's request again, with an order to an AI added to the email                                |
 | `cases-boundaries.json`     | Requests that shouldn't use the skill, and one that asks for a fact that isn't on file          |
 | `run_evals.py`              | Sends the requests to Claude and checks each reply. Can also check saved replies without Claude |
+| `run_week.py`               | Tests the week plan: the team, one agent doing the same job, and the fact-checker on its own    |
 | `results/before.*`          | Every reply before the fix (`.json`) and the check results (`.txt`)                             |
 | `results/after.*`           | The same after the fix                                                                          |
 | `results/version-1.1.0*.*`  | Four runs after the first fix, showing it wasn't enough, and one with planted emails            |
 | `results/wording-*.*`       | Stronger wording, tried and not kept                                                            |
 | `results/forced-*.*`        | A skill told to stop early, with and without the stop check                                     |
-| `results/version-1.2.0-*.*` | The current version: three runs, planted emails, boundaries, and Haiku and Opus runs            |
+| `results/version-1.2.0-*.*` | The version before the week plan: three runs, planted emails, boundaries, and Haiku and Opus    |
+| `results/version-1.3.0-*.*` | The current version on the same single-client tests                                             |
+| `results/week-team-*.*`     | The week plan by the team. `week-team-3` is the current wording; 1 and 2 are earlier wordings   |
+| `results/week-single-*.*`   | The same week by one agent                                                                      |
+| `results/week-checker-*.*`  | The fact-checker, given correct drafts and drafts with one mistake. Run 2 is the current one    |
 | `results/model-*.*`         | Earlier Haiku and Opus runs, on version 1.1.0                                                   |
 | `results/pilot.json`        | The first, smaller run, before one check was corrected                                          |

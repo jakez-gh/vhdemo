@@ -2,20 +2,21 @@
 
 A plugin is a folder that Claude can install. It bundles skills, connections and settings under one version number.
 
-| Item                             | What it is                                                                                            |
-|----------------------------------|-------------------------------------------------------------------------------------------------------|
-| `claude-for-financial-advisors/` | Anthropic's plugin, version 2.2.1, unchanged. The starting point and the "before" in the demo         |
-| `meeting-prep-fernhollow/`       | Our plugin for Fernhollow, version 1.2.0. The "after" in the demo                                     |
-| `meeting-prep-larkmoor/`         | The same skill for a second firm, version 1.1.0. Only the name, description and server address differ |
+| Item                             | What it is                                                                                       |
+|----------------------------------|--------------------------------------------------------------------------------------------------|
+| `claude-for-financial-advisors/` | Anthropic's plugin, version 2.2.1, unchanged. The starting point and the "before" in the demo    |
+| `meeting-prep-fernhollow/`       | Our plugin for Fernhollow, version 1.3.0. The "after" in the demo                                |
+| `meeting-prep-larkmoor/`         | The same for a second firm, version 1.3.0. Only the names, description and server address differ |
 
 ## Inside each `meeting-prep-…/` plugin
 
-| Item                         | What it is                                                                                     |
-|------------------------------|------------------------------------------------------------------------------------------------|
-| `.claude-plugin/plugin.json` | The plugin's name, version and description. Raise the version with every change                |
-| `.mcp.json`                  | One connection, to this firm's client records                                                  |
-| `hooks/`                     | A copy of `plugin-src/hooks/`: the check that the advisor gets a brief                         |
-| `skills/`                    | A copy of `plugin-src/skills/`. Don't edit it here: run `bash scripts/build_plugin.sh` instead |
+| Item                         | What it is                                                                                      |
+|------------------------------|-------------------------------------------------------------------------------------------------|
+| `.claude-plugin/plugin.json` | The plugin's name, version and description. Raise the version with every change                 |
+| `.mcp.json`                  | One connection, to this firm's client records                                                   |
+| `hooks/`                     | A copy of `plugin-src/hooks/`: the scripts that keep agents apart and check the result          |
+| `agents/`                    | Built from `plugin-src/agents/`: the client preparer and the fact-checker                       |
+| `skills/`                    | Built from `plugin-src/skills/`. Don't edit it here: run `bash scripts/build_plugin.sh` instead |
 
 ## Inside `claude-for-financial-advisors/`
 

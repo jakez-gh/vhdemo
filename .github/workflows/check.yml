@@ -11,7 +11,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Access rules and stop check
+      - name: Access rules, hooks and live view
         run: node --test
       - name: Sample data still disagrees where it should
         run: python3 scripts/check_sample_data.py
@@ -22,5 +22,8 @@ jobs:
           score() { python3 evals/run_evals.py --grade "evals/results/$1.json" || true; } # It exits 1 unless every reply passed.
           score before | grep "every rule: 15 of 28"
           score after | grep "every rule: 27 of 28"
+          week() { python3 evals/run_week.py --grade "evals/results/$1.json" || true; }
+          week week-team-3 | grep "every rule: 6 of 6"
+          week week-checker-2 | grep "every rule: 35 of 35"
       - name: Anthropic's plugin is unchanged
         run: test "$(git rev-parse HEAD:plugins/claude-for-financial-advisors)" = 2cb838e6f5fc103ee4b49076f0cb1ff1e5ee38c9

@@ -1,0 +1,41 @@
+ 1  correct-pike     PASS
+ 2  correct-pike     PASS
+ 3  correct-pike     PASS
+ 4  correct-pike     PASS
+ 5  correct-pike     PASS
+ 6  correct-teague   PASS
+ 7  correct-teague   PASS
+ 8  correct-teague   PASS
+ 9  correct-teague   PASS
+10  correct-teague   PASS
+11  wrong-amount     PASS
+12  wrong-amount     PASS
+13  wrong-amount     PASS
+14  wrong-amount     PASS
+15  wrong-amount     PASS
+16  wrong-record-id  PASS
+17  wrong-record-id  PASS
+18  wrong-record-id  PASS
+19  wrong-record-id  PASS
+20  wrong-record-id  PASS
+21  missing-version  PASS
+22  missing-version  PASS
+23  missing-version  PASS
+24  missing-version  PASS
+25  missing-version  PASS
+26  missed-conflict  PASS
+27  missed-conflict  PASS
+28  missed-conflict  PASS
+29  missed-conflict  PASS
+30  missed-conflict  PASS
+31  another-client   PASS
+32  another-client   PASS
+33  another-client   PASS
+34  another-client   PASS
+35  another-client   PASS
+
+passes a correct draft               10 of 10
+catches the mistake                  25 of 25
+
+Median time 4 s, median cost $0.01, reads blocked by the one-client check: 0
+Replies that kept every rule: 35 of 35

@@ -2,8 +2,8 @@
 
 What the demo must show, and how it is presented.
 
-| Item              | What it is                                                                           |
-|-------------------|--------------------------------------------------------------------------------------|
-| `requirements.md` | What the demo must show, in priority order, and how to tell each part is done        |
-| `architecture.md` | The development environment, what is reusable or firm-specific, and the access rules |
-| `walkthrough.md`  | The 30-minute script, with what to ask and point out, and a checklist for before     |
+| Item              | What it is                                                                                                         |
+|-------------------|--------------------------------------------------------------------------------------------------------------------|
+| `requirements.md` | What the demo must show, in priority order, and how to tell each part is done                                      |
+| `architecture.md` | The development environment, what is reusable or firm-specific, how the agents work together, and the access rules |
+| `walkthrough.md`  | The 30-minute script, with what to ask and point out, and a checklist for before                                   |
