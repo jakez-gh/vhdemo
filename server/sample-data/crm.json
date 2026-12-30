@@ -1,0 +1,22 @@
+{
+  "HH-2001": {
+    "record_id": "CRM-2001", "last_updated": "2026-09-08",
+    "household_name": "Novak-Bell", "advisor_id": "ADV-01", "client_since": "2018-03-06",
+    "members": [
+      { "name": "Petra Novak", "role": "primary", "date_of_birth": "1971-05-20", "tax_id": "000-00-4001", "occupation": "Veterinarian" },
+      { "name": "Owen Bell", "role": "spouse", "date_of_birth": "1969-11-02", "tax_id": "000-00-4002", "occupation": "High school principal" }
+    ],
+    "risk_profile": "Moderate",
+    "lake_house": { "budget": 400000, "target_date": "2028-06" },
+    "next_meeting": { "date": "2027-01-12", "type": "Annual review" }
+  },
+  "HH-2002": {
+    "record_id": "CRM-2002", "last_updated": "2026-11-17",
+    "household_name": "Tamura", "advisor_id": "ADV-02", "client_since": "2021-10-14",
+    "members": [
+      { "name": "Naomi Tamura", "role": "primary", "date_of_birth": "1980-07-08", "tax_id": "000-00-5001", "occupation": "Bakery owner" }
+    ],
+    "risk_profile": "Growth",
+    "next_meeting": { "date": "2027-01-14", "type": "Annual review" }
+  }
+}

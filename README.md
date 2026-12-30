@@ -1,8 +1,8 @@
 # Adapting a Claude skill to a specific firm
 
-A plan for a 30-minute technical demo: take a standard wealth management skill, change it to fit one advisory firm, and show that the result works.
+A 30-minute technical demo: take a standard wealth management skill, change it to fit one advisory firm, and show that the result works.
 
-**Status:** plan only. The implementation is not in this repository. All firms, people and data in the demo are fictional.
+**Status:** in progress. The fictional firm and its sample data are ready. Check them with `python3 scripts/check_sample_data.py`. All firms, people and data in the demo are fictional.
 
 ## The idea
 
@@ -18,7 +18,7 @@ A general-purpose skill doesn't know a firm's rules, data sources or approval pr
 
 ## Folders
 
-Empty for now, apart from `docs/`.
+Folders that aren't built yet are empty.
 
 | Folder                  | What goes in it                                                     |
 |-------------------------|---------------------------------------------------------------------|
@@ -28,6 +28,7 @@ Empty for now, apart from `docs/`.
 | `server/`               | The MCP server that provides data and enforces access               |
 | `server/firm-profiles/` | What differs between firms: sources, rules, sections and approvers  |
 | `server/sample-data/`   | Fictional client records                                            |
+| `scripts/`              | Checks on the sample data                                           |
 | `tests/`                | Tests of the server's access rules                                  |
 | `evals/`                | Test requests for the skills, and their results                     |
 | `demo/backups/`         | Saved results to show if the live demo fails                        |

@@ -1,0 +1,8 @@
+{
+  "HH-2001": {
+    "record_id": "PLAN-2001", "last_updated": "2026-02-18",
+    "risk_profile": "Moderate",
+    "lake_house": { "budget": 250000, "target_date": "2030-06" },
+    "probability_of_success_pct": 87
+  }
+}

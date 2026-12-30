@@ -1,0 +1,11 @@
+{
+  "synthetic": true,
+  "notice": "All people, firms and figures are fictional. No real client data.",
+  "as_of": "2026-12-29",
+  "sources": {
+    "crm": { "file": "crm.json", "simulates": "CRM system of record" },
+    "planning": { "file": "planning.json", "simulates": "Financial planning platform" },
+    "email": { "file": "email.json", "simulates": "Advisor mailbox" }
+  },
+  "restricted_fields": ["tax_id", "date_of_birth"]
+}

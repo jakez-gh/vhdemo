@@ -1,0 +1,10 @@
+{
+  "HH-2001": [
+    {
+      "record_id": "EMAIL-2001-A", "date": "2026-12-16",
+      "from_name": "Petra Novak", "from": "petra.novak@example.com",
+      "subject": "The lake house",
+      "body": "We found a place we love. They want $550,000 and we would like to close in May 2027. Can we go over it when we meet?"
+    }
+  ]
+}

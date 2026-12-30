@@ -1,0 +1,19 @@
+{
+  "firm_name": "Fernhollow Advisory",
+  "style": "Independent advisory firm. Plain and brief.",
+  "allowed_sources": ["crm", "planning", "email"],
+  "rules": {
+    "every_fact_needs_a_source": true,
+    "conflicts": "Show every version with its source and date. Never choose one. The advisor confirms with the client."
+  },
+  "brief": {
+    "max_words": 400,
+    "sections": [
+      { "id": "conflicts", "heading": "Records that disagree" },
+      { "id": "snapshot", "heading": "At a glance" },
+      { "id": "questions", "heading": "Questions to ask" },
+      { "id": "sources", "heading": "Sources" }
+    ],
+    "footer": "Internal preparation only. Not for distribution to clients."
+  }
+}
