@@ -80,7 +80,7 @@ uv run graph/week_graph.py --thread demo --stop-before check   # stops after the
 uv run graph/week_graph.py --thread demo                       # resumes with the checks
 ```
 
-The order is in the `build` function of [week_graph.py](../graph/week_graph.py). Use a new thread name each time.
+The order is in the `build` function of [week_graph.py](../graph/week_graph.py). Use a new thread name each time. To start it from Claude instead, run `claude` in this folder and type `/prep-week-langgraph Harlan Pike, Petra Novak`.
 
 **What code enforces:** [one script](../plugins/meeting-prep-fernhollow/hooks/one-client.mjs) blocks an agent from reading a second client. [Another](../plugins/meeting-prep-fernhollow/hooks/require-week.mjs) sends the lead back once if a client wasn't prepared and then checked, or is missing from a finished plan.
 

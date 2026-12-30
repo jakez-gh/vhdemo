@@ -61,6 +61,8 @@ node server/local.mjs            # in another terminal
 uv run graph/week_graph.py       # needs uv and a signed-in Claude Code
 ```
 
+Or, in Claude Code opened in this folder: `/prep-week-langgraph Harlan Pike, Petra Novak`.
+
 ## What a firm can change
 
 Each of these is a setting in the firm's profile. The skills and agents stay the same.

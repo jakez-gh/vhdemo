@@ -28,6 +28,8 @@ MODEL = "claude-sonnet-5-6"
 SKILL = (ROOT / "plugin-src/skills/pre-meeting-brief/SKILL.md").read_text()
 # The plan's format and rules come from the skill, so both versions write the same page.
 PLAN_FORMAT = "## The plan" + (ROOT / "plugin-src/skills/prep-week/SKILL.md").read_text().split("## The plan", 1)[1]
+# This version doesn't hand out full briefs afterwards, so the plan mustn't offer them.
+PLAN_FORMAT = re.sub(r"- \*\*One last line before the footer.*\n|\nIf the advisor then asks.*\n", "", PLAN_FORMAT)
 WORK = Path(tempfile.gettempdir()) / f"week-graph-{os.getuid()}"
 
 

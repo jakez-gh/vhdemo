@@ -5,6 +5,7 @@ The main folders each have their own `index.md` too.
 | Item              | What it is                                                                                          |
 |-------------------|-----------------------------------------------------------------------------------------------------|
 | `README.md`       | What the demo is and how to run it                                                                  |
+| `.claude/`        | The `/prep-week-langgraph` command, which runs `graph/`                                              |
 | `.claude-plugin/` | `marketplace.json`: the list Claude reads to find and install our plugins                           |
 | `.github/`        | `workflows/check.yml`: runs every check that doesn't need Claude, on each push                      |
 | `.gitignore`      | Leaves out each person's own editor settings                                                        |
