@@ -1,6 +1,6 @@
 # Walkthrough
 
-About 26 minutes, leaving 4 for questions: 3 for slides 1 and 2, 5 for one client, 7 for the flow of Claude agents, 4 for the plugin, 4 for the skill, and 3 for Anthropic's skill and slide 3.
+About 26 minutes, leaving 4 for questions: 3 for slides 1 and 2, 5 for one client, 7 for the team of Claude agents, 4 for the plugin, 4 for the skill, and 3 for Anthropic's skill and slide 3.
 
 ## Before you start
 
@@ -19,8 +19,8 @@ Close every terminal left from an earlier demo. Then, in this order:
 
 ## Slides 1 and 2 (3 minutes)
 
-- **Slide 1, the problem:** we started from Anthropic's pre-meeting skill and changed it for a made-up advisory firm. Petra wants a lake house, and three records disagree about the price and the date. A good brief shows all three and doesn't pick one.
-- **Slide 2, the parts:** a skill is written instructions. An agent is a separate Claude with one job. The server controls which records Claude can see. A plugin packages it all for one firm. Point out which parts run today and which are proposed.
+- **Slide 1, one skill per meeting, a team for several:** we started from Anthropic's pre-meeting skill and changed it for a made-up advisory firm. Petra wants a lake house, and three records disagree about the price and the date. A good brief shows all three and doesn't pick one.
+- **Slide 2, build once, configure for each firm:** a skill is written instructions. An agent is a separate Claude with one job. A plugin packages them. The orange layer is the only writing that changes for each firm. The server controls which records Claude can see, and the bottom row is enforced by code.
 
 ## One client (5 minutes)
 
@@ -33,36 +33,33 @@ Close every terminal left from an earlier demo. Then, in this order:
 
 A made-up name gets the same answer from the server but is logged as `no_match`.
 
-## A flow of nine Claude agents (7 minutes)
+## A team of Claude agents (7 minutes)
 
-**Start with the job.** The advisor has a week of meetings, starting January 11. One client's facts must never end up in another client's brief, a wrong number could embarrass the advisor, and the advisor wants one page. The agents are split the way a careful office would split that work:
+**Start with the job.** The advisor has two client meetings, on January 11 and 12. One client's facts must never end up in the other client's brief, a wrong number could embarrass the advisor, and the advisor wants one page. There are three jobs, split the way a careful office would split them:
 
-| What the job needs                     | How a careful office does it                       | The agents                                |
-|----------------------------------------|----------------------------------------------------|-------------------------------------------|
-| Clients' facts don't get mixed up      | One client's file is open at a time                | One preparer for each client              |
-| Several clients to prepare, separately | Colleagues each take a client                      | The preparers work at the same time       |
-| The facts are right                    | Someone who didn't write it checks it              | A separate fact-checker for each client   |
-| The advisor gets one plan              | One person hands out the work and puts it together | One lead, told not to open records itself |
-
-That makes nine Claude agents for four clients: a lead, four preparers and four checkers. The advisor names five people, and one of them isn't their client.
+| Agent                             | Its one job                                 | Why it's separate                                                               |
+|-----------------------------------|---------------------------------------------|---------------------------------------------------------------------------------|
+| Lead                              | Hands out the work and writes the plan      | The advisor gets one plan. The lead is told not to open records itself          |
+| Preparer, one for each client     | Writes one client's brief                   | Clients' facts don't get mixed up, and both briefs are written at the same time |
+| Fact-checker, one for each client | Compares the plan with the original records | People miss their own mistakes, so the checker didn't write it                  |
 
 Put the live view next to the Fernhollow terminal, type `/clear`, then ask:
 
 ```
-/prep-week Harlan Pike, Petra Novak, Renata Sousa, Gordon Teague, Naomi Tamura
+/prep-week Harlan Pike, Petra Novak
 ```
 
-It takes about 45 seconds. While it runs, say what the lead is doing: it looks up five names, then starts one agent for each client it's allowed to see, all at once. Explain the rest from the finished bars, which stay on the screen:
+It takes about 35 seconds. While it runs, say what the lead is doing: it finds both clients, then starts one agent for each, at the same time. Explain the rest from the finished bars, which stay on the screen:
 
-| Stage        | What the live view shows                        | Point out                                                                                   |
-|--------------|-------------------------------------------------|---------------------------------------------------------------------------------------------|
-| Find clients | Five client rows. Naomi's says no agent started | The lead looks up five names. The server refuses Naomi, so no agent starts for that name    |
-| Prepare      | Four orange bars at once                        | One agent for each client, all at the same time. Each uses the same skill as step 1         |
-| Draft        | The lead's second bar                           | The lead works from the briefs. It didn't open any records                                  |
-| Check        | Four green bars at once                         | New agents compare the draft with the original records. They didn't write it                |
-| Deliver      | The lead's last bar                             | One page: the meetings in date order, what to settle with each client, and who was left out |
+| Bars   | What happened                                                  | Point out                                                                  |
+|--------|----------------------------------------------------------------|----------------------------------------------------------------------------|
+| Blue   | The lead found the clients, drafted the plan, and delivered it | One page: both meetings in date order, and what to settle with each client |
+| Orange | One agent prepared each client, both at once                   | Each uses the same skill as step 1                                         |
+| Green  | A new agent checked each client's part of the draft            | It went back to the original records. It didn't write the draft            |
 
-Click an orange bar to see what that agent was told and what it answered. It was given one client and nothing about the others.
+More clients means more agents doing the same three jobs, not a different design. We tested it with four and twelve clients.
+
+Click Petra's orange bar to see what that agent was told and what it answered. It was given one client and nothing about the other.
 
 Then ask *Show me Petra Novak's full brief*. It comes back in a few seconds, because the agent already wrote it.
 
@@ -78,7 +75,7 @@ This is a saved test. The checker got a draft with the $550,000 left out, and fo
 
 **What code enforces:** [one script](../plugins/meeting-prep-fernhollow/hooks/one-client.mjs) blocks an agent from reading a second client. [Another](../plugins/meeting-prep-fernhollow/hooks/require-week.mjs) sends the lead back once if a client wasn't prepared and then checked, or is missing from a finished plan.
 
-**If asked why not one agent:** often one agent is the right choice. For one client, use the single skill. For a whole week, one agent was just as accurate in our tests, and much cheaper with twelve clients. We use a team when the firm needs two controls that one agent can't give: code that limits each brief to one client's records, and a check by an agent that didn't write it. If a firm doesn't need those, use one agent. See the [comparison](../evals/RESULTS.md#a-week-of-meetings-with-a-team-of-agents).
+**If asked why not one agent:** often one agent is the right choice. For one client, use the single skill. For several clients, one agent was just as accurate in our tests, and much cheaper with twelve clients. We use a team when the firm needs two controls that one agent can't give: code that limits each brief to one client's records, and a check by an agent that didn't write it. If a firm doesn't need those, use one agent. See the [comparison](../evals/RESULTS.md#a-week-of-meetings-with-a-team-of-agents).
 
 **If asked whether the block has ever stopped a real mistake:** only in automated tests. No agent tried it in our runs. `node --test tests/one-client.test.mjs` shows it working.
 
@@ -132,10 +129,10 @@ In testing, Claude often announced the brief instead of writing it. Twice the ad
 + finished brief, in one reply.
 ```
 
-We tested three requests, 28 times in all. Replies that kept every rule went from **15 of 28** to **77 of 84** after two fixes.
+We tested three requests, 28 times in all. At first, **15 of 28** replies kept every rule. It took two fixes.
 
-1. **The wording above** moved that number. But in repeat runs, 5 of 96 briefs still never arrived.
-2. **[A script](../plugins/meeting-prep-fernhollow/hooks/require-brief.mjs)** is the safety net. It checks before Claude stops, and sends it back if there's no brief. When we told the skill to stop early, the script recovered **7 of 7**. In the three runs behind the 77 of 84, it wasn't needed.
+1. **The wording above** took that to **27 of 28**. But in repeat runs, 5 of 96 briefs still never arrived.
+2. **[A script](../plugins/meeting-prep-fernhollow/hooks/require-brief.mjs)** is the safety net. It checks before Claude stops, and sends it back if there's no brief. When we told the skill to stop early, the script recovered **7 of 7**.
 
 The current version keeps every rule in **109 of 112**. The three misses are an extra opening sentence before a complete brief. See the [results](../evals/RESULTS.md).
 
@@ -151,7 +148,7 @@ What we changed: we added the firm's rules, made a conflict the first section in
 
 **If asked whether Anthropic's skill could do this with the firm's rules:** yes, the rules make much of the difference. In one earlier run with them, it wrote the brief. Our version makes it short and tested.
 
-Finish on slide 3: what changed, what every firm can reuse, and how it was tested. A real firm would next need its own sign-in, read-only connections to its systems and a private marketplace. Those aren't built yet. Then ask which part to look at more closely.
+Finish on slide 3: 15 of 28 replies kept every rule at first, 27 of 28 after better wording, and 109 of 112 now that a script checks for a missing brief. A real firm would next need read-only connections to its systems, its own sign-in and a private marketplace. Those aren't built yet. Then ask which part to look at more closely.
 
 ## If something goes wrong
 

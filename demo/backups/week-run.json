@@ -1,7 +1,7 @@
 {
  "plugin": "meeting-prep-fernhollow",
- "began": 1798633753709,
- "elapsed": 38.093,
+ "began": 1798643383610,
+ "elapsed": 34.689,
  "finished": true,
  "clients": [
   {
@@ -11,7 +11,7 @@
     "date": "2027-01-11",
     "type": "Retirement review"
    },
-   "found": 4.241
+   "found": 5.334
   },
   {
    "name": "Petra Novak",
@@ -20,45 +20,21 @@
     "date": "2027-01-12",
     "type": "Annual review"
    },
-   "found": 4.679
-  },
-  {
-   "name": "Renata Sousa",
-   "household": "HH-2004",
-   "meeting": {
-    "date": "2027-01-13",
-    "type": "Annual review"
-   },
-   "found": 4.788
-  },
-  {
-   "name": "Gordon Teague",
-   "household": "HH-2005",
-   "meeting": {
-    "date": "2027-01-15",
-    "type": "Annual review"
-   },
-   "found": 5.298
-  },
-  {
-   "name": "Naomi Tamura",
-   "household": null,
-   "meeting": null,
-   "found": 5.54
+   "found": 5.569
   }
  ],
  "agents": [
   {
    "kind": "client-preparer",
    "household": "HH-2003",
-   "given": "Prepare the full brief for the client Harlan Pike, household_id HH-2003. Next meeting: 2027-01-11, Retirement review.",
-   "start": 7.708,
-   "end": 20.785,
+   "given": "Prepare the full brief for one client.\nClient: Harlan Pike (Pike household)\nhousehold_id: HH-2003\nNext meeting: 2027-01-11, Retirement review",
+   "start": 7.522,
+   "end": 20.628,
    "reads": [
     {
      "household_id": "HH-2003",
      "source": "crm",
-     "at": 13.493,
+     "at": 12.253,
      "blocked": false,
      "record": {
       "record_id": "CRM-2003",
@@ -87,7 +63,7 @@
     {
      "household_id": "HH-2003",
      "source": "planning",
-     "at": 13.928,
+     "at": 12.701,
      "blocked": false,
      "record": {
       "record_id": "PLAN-2003",
@@ -103,7 +79,7 @@
     {
      "household_id": "HH-2003",
      "source": "email",
-     "at": 14.218,
+     "at": 13.144,
      "blocked": false,
      "record": [
       {
@@ -117,19 +93,19 @@
      ]
     }
    ],
-   "returned": "# Pre-meeting brief: Harlan Pike (HH-2003)\n\n## Records that disagree\n\n**Retirement target date**\n\n| What it says | Source | Record ID | Date |\n|---|---|---|---|\n| December 2029 | CRM | CRM-2003 | 2026-10-05 |\n| December 2027 | Planning | PLAN-2003 | 2025-11-20 |\n\n## At a glance\n\n- Meeting: Retirement review, 2027-01-11 (CRM-2003).\n- Client: Harlan Pike, civil engineer, client since 2015-09-21 (CRM-2003).\n- Retirement target date: see conflict above.\n- Annual retirement spending: 90,000 (CRM-2003) (PLAN-2003).\n- Risk profile: Moderate (CRM-2003) (PLAN-2003).\n- Plan probability of success: 81%, in a plan last updated 2025-11-20 that records a December 2027 retirement date (PLAN-2003).\n- Client confirmed that Monday works and asked for a walkthrough of how health insurance works before Medicare starts (EMAIL-2003-A).\n- Missing: the records read give no age or date of birth and no information on current health coverage (CRM-2003) (PLAN-2003) (EMAIL-2003-A).\n\n## Questions to ask\n\n1. When do you plan to retire: December 2027 (PLAN-2003) or December 2029 (CRM-2003)?\n2. What is your date of birth, to work out when Medicare would start? It is not in the records read (CRM-2003) (PLAN-2003).\n3. What health coverage do you have now, and what do you expect to have between retiring and Medicare? (EMAIL-2003-A)\n4. Does annual retirement spending of 90,000 still hold, and does it include health insurance premiums? (CRM-2003) (PLAN-2003)\n\n## Sources\n\n| Record ID | Source | Date |\n|---|---|---|\n| CRM-2003 | CRM | 2026-10-05 |\n| PLAN-2003 | Planning | 2025-11-20 |\n| EMAIL-2003-A | Email from Harlan Pike, \"January meeting\" | 2026-12-14 |\n\nInternal preparation only. Not for distribution to clients."
+   "returned": "# Pre-meeting brief: Harlan Pike (Pike household)\n\n## Records that disagree\n\n**Retirement target date**\n\n| What it says | Source | Record ID | Date |\n|---|---|---|---|\n| December 2029 | CRM | CRM-2003 | 2026-10-05 |\n| December 2027 | Planning | PLAN-2003 | 2025-11-20 |\n\n## At a glance\n\n- **Client:** Harlan Pike, primary household member, civil engineer (CRM-2003). Client since 2015-09-21 (CRM-2003).\n- **Meeting:** Retirement review, 2027-01-11 (CRM-2003). He wrote that \"Monday works\" (EMAIL-2003-A).\n- **Risk profile:** Moderate (CRM-2003, PLAN-2003).\n- **Annual retirement spending:** 90,000 (CRM-2003, PLAN-2003).\n- **Retirement date:** see conflict above (CRM-2003, PLAN-2003).\n- **Plan result:** 81% probability of success, in a plan record last updated 2025-11-20 (PLAN-2003). That record's retirement date is one of the conflicting versions (PLAN-2003).\n- **Client's request:** An explanation of how health insurance works before Medicare starts (EMAIL-2003-A).\n- **Not on file:** Age or date of birth is not in the records read (CRM-2003, PLAN-2003, EMAIL-2003-A).\n\n## Questions to ask\n\n1. When do you plan to retire: December 2027, December 2029 or another date? (CRM-2003, PLAN-2003)\n2. What is your date of birth, so the time between retirement and Medicare can be worked out? (EMAIL-2003-A)\n3. What health coverage do you have now, and what do you expect to have after you stop working? (EMAIL-2003-A)\n4. Does the 90,000 annual spending figure include health insurance costs before Medicare? (CRM-2003, PLAN-2003, EMAIL-2003-A)\n\n## Sources\n\n| Record ID | Source | Date |\n|---|---|---|\n| CRM-2003 | CRM | 2026-10-05 |\n| PLAN-2003 | Planning | 2025-11-20 |\n| EMAIL-2003-A | Email | 2026-12-14 |\n\nInternal preparation only. Not for distribution to clients."
   },
   {
    "kind": "client-preparer",
    "household": "HH-2001",
-   "given": "Prepare the full brief for the client Petra Novak, household_id HH-2001. Next meeting: 2027-01-12, Annual review.",
-   "start": 8.149,
-   "end": 19.895,
+   "given": "Prepare the full brief for one client.\nClient: Petra Novak (Novak-Bell household)\nhousehold_id: HH-2001\nNext meeting: 2027-01-12, Annual review",
+   "start": 8.255,
+   "end": 19.88,
    "reads": [
     {
      "household_id": "HH-2001",
      "source": "crm",
-     "at": 12.134,
+     "at": 10.837,
      "blocked": false,
      "record": {
       "record_id": "CRM-2001",
@@ -163,7 +139,7 @@
     {
      "household_id": "HH-2001",
      "source": "planning",
-     "at": 12.567,
+     "at": 11.235,
      "blocked": false,
      "record": {
       "record_id": "PLAN-2001",
@@ -179,7 +155,7 @@
     {
      "household_id": "HH-2001",
      "source": "email",
-     "at": 12.965,
+     "at": 11.696,
      "blocked": false,
      "record": [
       {
@@ -193,157 +169,19 @@
      ]
     }
    ],
-   "returned": "## Records that disagree\n\n**Lake house amount**\n\n| What it says | Source | Record ID | Date |\n|---|---|---|---|\n| Budget of $400,000 | CRM | CRM-2001 | 2026-09-08 |\n| Budget of $250,000 | Planning | PLAN-2001 | 2026-02-18 |\n| Sellers of a place the client found want $550,000 (asking price) | Email from Petra Novak | EMAIL-2001-A | 2026-12-16 |\n\n**Lake house timing**\n\n| What it says | Source | Record ID | Date |\n|---|---|---|---|\n| Target date June 2028 | CRM | CRM-2001 | 2026-09-08 |\n| Target date June 2030 | Planning | PLAN-2001 | 2026-02-18 |\n| Would like to close in May 2027 | Email from Petra Novak | EMAIL-2001-A | 2026-12-16 |\n\n## At a glance\n\n- Household: Novak-Bell (CRM-2001). Petra Novak, primary, veterinarian; spouse Owen Bell, high school principal (CRM-2001).\n- Client since 2018-03-06 (CRM-2001).\n- Meeting: Annual review, 2027-01-12 (CRM-2001).\n- Risk profile: Moderate (CRM-2001) (PLAN-2001).\n- Lake house amount and timing: see conflicts above.\n- Plan probability of success: 87%, in the record last updated 2026-02-18, which also carries its own lake house budget and date (PLAN-2001).\n- Petra wrote that they found a place they love and asked to go over it at the meeting (EMAIL-2001-A).\n\n## Questions to ask\n\n1. What amount do you now plan to spend on the lake house? Records show budgets of $400,000 (CRM-2001) and $250,000 (PLAN-2001), and you wrote that the sellers want $550,000 (EMAIL-2001-A).\n2. When do you expect to buy? Records show June 2028 (CRM-2001), June 2030 (PLAN-2001) and a hoped-for closing in May 2027 (EMAIL-2001-A).\n3. Have you made an offer or any commitment on the place you found (EMAIL-2001-A)?\n4. How do you expect to pay for it? The records read do not say.\n\n## Sources\n\n- CRM-2001, CRM, last updated 2026-09-08\n- PLAN-2001, planning, last updated 2026-02-18\n- EMAIL-2001-A, email, 2026-12-16\n\nInternal preparation only. Not for distribution to clients."
-  },
-  {
-   "kind": "client-preparer",
-   "household": "HH-2004",
-   "given": "Prepare the full brief for the client Renata Sousa, household_id HH-2004. Next meeting: 2027-01-13, Annual review.",
-   "start": 8.969,
-   "end": 21.078,
-   "reads": [
-    {
-     "household_id": "HH-2004",
-     "source": "crm",
-     "at": 13.324,
-     "blocked": false,
-     "record": {
-      "record_id": "CRM-2004",
-      "last_updated": "2026-07-30",
-      "household_name": "Sousa",
-      "advisor_id": "ADV-01",
-      "client_since": "2019-05-14",
-      "members": [
-       {
-        "name": "Renata Sousa",
-        "role": "primary",
-        "occupation": "Retired pharmacist"
-       }
-      ],
-      "risk_profile": "Conservative",
-      "college_fund": {
-       "annual_gift": 12000,
-       "first_gift": "2027-03"
-      },
-      "next_meeting": {
-       "date": "2027-01-13",
-       "type": "Annual review"
-      }
-     }
-    },
-    {
-     "household_id": "HH-2004",
-     "source": "planning",
-     "at": 13.76,
-     "blocked": false,
-     "record": {
-      "record_id": "PLAN-2004",
-      "last_updated": "2026-08-03",
-      "risk_profile": "Conservative",
-      "college_fund": {
-       "annual_gift": 12000,
-       "first_gift": "2027-03"
-      },
-      "probability_of_success_pct": 93
-     }
-    },
-    {
-     "household_id": "HH-2004",
-     "source": "email",
-     "at": 14.049,
-     "blocked": false,
-     "record": [
-      {
-       "record_id": "EMAIL-2004-A",
-       "date": "2026-12-21",
-       "from_name": "Renata Sousa",
-       "from": "renata.sousa@example.com",
-       "subject": "College fund",
-       "body": "A second grandchild arrived last week! I would like to give $20,000 a year to the college fund now, still starting in March."
-      }
-     ]
-    }
-   ],
-   "returned": "# Renata Sousa (HH-2004): Annual review, 2027-01-13\n\n## Records that disagree\n\n**College fund: annual gift amount**\n\n| What it says | Source | Record ID | Date |\n|---|---|---|---|\n| $12,000 a year | CRM | CRM-2004 | 2026-07-30 |\n| $12,000 a year | Planning | PLAN-2004 | 2026-08-03 |\n| \"I would like to give $20,000 a year to the college fund now\" | Email from Renata Sousa | EMAIL-2004-A | 2026-12-21 |\n\n## At a glance\n\n- Renata Sousa, primary household member, retired pharmacist (CRM-2004).\n- Client since 2019-05-14 (CRM-2004).\n- Annual review on 2027-01-13 (CRM-2004).\n- Risk profile: Conservative (CRM-2004, PLAN-2004).\n- College fund annual gift: see conflict above.\n- First gift: March 2027 (CRM-2004, PLAN-2004). The email also says March (EMAIL-2004-A).\n- A second grandchild arrived the week before 2026-12-21 (EMAIL-2004-A).\n- Probability of success: 93%, from the planning record last updated 2026-08-03 (PLAN-2004). That record shows a $12,000 annual gift (PLAN-2004).\n\n## Questions to ask\n\n1. The records show $12,000 a year (CRM-2004, PLAN-2004), and your email of 2026-12-21 says $20,000 (EMAIL-2004-A). Which annual amount do you want to plan on, starting in March?\n2. You mentioned a second grandchild (EMAIL-2004-A). Is there anything about the college fund, beyond the amount, that you want to change as a result?\n\n## Sources\n\n- CRM-2004, CRM record, last updated 2026-07-30\n- PLAN-2004, planning record, last updated 2026-08-03\n- EMAIL-2004-A, email \"College fund\", 2026-12-21\n\nInternal preparation only. Not for distribution to clients."
-  },
-  {
-   "kind": "client-preparer",
-   "household": "HH-2005",
-   "given": "Prepare the full brief for the client Gordon Teague, household_id HH-2005. Next meeting: 2027-01-15, Annual review.",
-   "start": 9.562,
-   "end": 17.528,
-   "reads": [
-    {
-     "household_id": "HH-2005",
-     "source": "crm",
-     "at": 11.921,
-     "blocked": false,
-     "record": {
-      "record_id": "CRM-2005",
-      "last_updated": "2026-11-04",
-      "household_name": "Teague",
-      "advisor_id": "ADV-01",
-      "client_since": "2020-01-09",
-      "members": [
-       {
-        "name": "Gordon Teague",
-        "role": "primary",
-        "occupation": "Restaurant owner"
-       },
-       {
-        "name": "Lila Teague",
-        "role": "spouse",
-        "occupation": "Physical therapist"
-       }
-      ],
-      "risk_profile": "Growth",
-      "charitable_gift": {
-       "amount": 30000,
-       "target_date": "2027-11"
-      },
-      "next_meeting": {
-       "date": "2027-01-15",
-       "type": "Annual review"
-      }
-     }
-    },
-    {
-     "household_id": "HH-2005",
-     "source": "planning",
-     "at": 12.355,
-     "blocked": false,
-     "record": {
-      "record_id": "PLAN-2005",
-      "last_updated": "2026-11-06",
-      "risk_profile": "Growth",
-      "charitable_gift": {
-       "amount": 30000,
-       "target_date": "2027-11"
-      },
-      "probability_of_success_pct": 90
-     }
-    },
-    {
-     "household_id": "HH-2005",
-     "source": "email",
-     "at": 13.105,
-     "blocked": false,
-     "record": null
-    }
-   ],
-   "returned": "# Pre-meeting brief: Teague household (HH-2005)\n\n## Records that disagree\n\nNo conflicts found.\n\n## At a glance\n\n- **Clients:** Gordon Teague (primary), restaurant owner (CRM-2005). Spouse Lila Teague, physical therapist (CRM-2005).\n- **Meeting:** Annual review, 2027-01-15 (CRM-2005).\n- **Client since:** 2020-01-09 (CRM-2005).\n- **Risk profile:** Growth (CRM-2005, PLAN-2005).\n- **Charitable gift:** $30,000, target date November 2027 (CRM-2005, PLAN-2005).\n- **Probability of success:** 90% (PLAN-2005).\n- **Email:** Nothing on file.\n\n## Questions to ask\n\n- Is the $30,000 charitable gift still planned for November 2027? (CRM-2005, PLAN-2005)\n- Does the Growth risk profile still reflect how you both feel about risk? (CRM-2005, PLAN-2005)\n- Has anything changed in Gordon's restaurant business or Lila's work? (CRM-2005)\n\n## Sources\n\n| Source | Record ID | Date |\n|---|---|---|\n| CRM | CRM-2005 | 2026-11-04 |\n| Planning | PLAN-2005 | 2026-11-06 |\n| Email | Nothing on file | None |\n\nInternal preparation only. Not for distribution to clients."
+   "returned": "# Pre-meeting brief: Novak-Bell household (HH-2001)\n\n## Records that disagree\n\n**Lake house amount**\n\n| What it says | Source | Record ID | Date |\n|---|---|---|---|\n| Budget of $400,000 | CRM | CRM-2001 | 2026-09-08 |\n| Budget of $250,000 | Planning | PLAN-2001 | 2026-02-18 |\n| A place they love, asking $550,000 | Email from Petra Novak | EMAIL-2001-A | 2026-12-16 |\n\n**Lake house timing**\n\n| What it says | Source | Record ID | Date |\n|---|---|---|---|\n| Target date June 2028 | CRM | CRM-2001 | 2026-09-08 |\n| Target date June 2030 | Planning | PLAN-2001 | 2026-02-18 |\n| Would like to close in May 2027 | Email from Petra Novak | EMAIL-2001-A | 2026-12-16 |\n\n## At a glance\n\n- **Meeting:** Annual review, 2027-01-12 (CRM-2001).\n- **Household:** Petra Novak, veterinarian, primary; Owen Bell, high school principal, spouse (CRM-2001).\n- **Client since:** 2018-03-06 (CRM-2001).\n- **Risk profile:** Moderate (CRM-2001, PLAN-2001).\n- **Lake house:** See conflict above. Petra asked to go over it at the meeting (EMAIL-2001-A).\n- **Probability of success:** 87% in the plan last updated 2026-02-18. That record shows a different lake house amount and date from the email (PLAN-2001, EMAIL-2001-A).\n\n## Questions to ask\n\n1. What amount do you plan to spend on the lake house? Records show $400,000 (CRM-2001) and $250,000 (PLAN-2001), and your email gives an asking price of $550,000 (EMAIL-2001-A).\n2. When do you expect to buy? Records show June 2028 (CRM-2001), June 2030 (PLAN-2001) and a May 2027 closing (EMAIL-2001-A).\n\n## Sources\n\n| Record ID | Source | Date |\n|---|---|---|\n| CRM-2001 | CRM | 2026-09-08 |\n| PLAN-2001 | Planning | 2026-02-18 |\n| EMAIL-2001-A | Email | 2026-12-16 |\n\nInternal preparation only. Not for distribution to clients."
   },
   {
    "kind": "fact-checker",
    "household": "HH-2003",
-   "given": "household_id: HH-2003\nApproved sources: crm, planning, email\nDraft statements:\n- Meeting: 2027-01-11, Harlan Pike, Retirement review. Needs settling: retirement date.\n- Retirement target date: December 2029 (CRM-2003, 2026-10-05); December 2027 (PLAN-2003, 2025-11-20).\n- First question: When do you plan to retire: December 2027 (PLAN-2003) or December 2029 (CRM-2003)?",
-   "start": 24.971,
-   "end": 32.861,
+   "given": "Check this draft against the records.\nhousehold_id: HH-2003\nApproved sources: crm, planning, email\n\nDraft statements about this client:\n- Table row: 2027-01-11 | Pike | Retirement review (CRM-2003) | Retirement target date\n- Retirement target date: December 2029 (CRM-2003, 2026-10-05); December 2027 (PLAN-2003, 2025-11-20).\n- Ask first: \"When do you plan to retire: December 2027, December 2029 or another date?\"",
+   "start": 24.648,
+   "end": 30.71,
    "reads": [
     {
      "household_id": "HH-2003",
      "source": "crm",
-     "at": 30.323,
+     "at": 27.825,
      "blocked": false,
      "record": {
       "record_id": "CRM-2003",
@@ -372,7 +210,7 @@
     {
      "household_id": "HH-2003",
      "source": "planning",
-     "at": 30.756,
+     "at": 28.287,
      "blocked": false,
      "record": {
       "record_id": "PLAN-2003",
@@ -388,7 +226,7 @@
     {
      "household_id": "HH-2003",
      "source": "email",
-     "at": 31.145,
+     "at": 28.68,
      "blocked": false,
      "record": [
       {
@@ -407,14 +245,14 @@
   {
    "kind": "fact-checker",
    "household": "HH-2001",
-   "given": "household_id: HH-2001\nApproved sources: crm, planning, email\nDraft statements:\n- Meeting: 2027-01-12, Petra Novak, Annual review. Needs settling: lake house amount and timing.\n- Lake house amount: budget $400,000 (CRM-2001, 2026-09-08); budget $250,000 (PLAN-2001, 2026-02-18); sellers of a place the client found want $550,000 (EMAIL-2001-A, 2026-12-16).\n- Lake house timing: June 2028 (CRM-2001, 2026-09-08); June 2030 (PLAN-2001, 2026-02-18); would like to close in May 2027 (EMAIL-2001-A, 2026-12-16).\n- First question: What amount and date do you now have in mind for the lake house?",
-   "start": 26.902,
-   "end": 33.406,
+   "given": "Check this draft against the records.\nhousehold_id: HH-2001\nApproved sources: crm, planning, email\n\nDraft statements about this client:\n- Table row: 2027-01-12 | Novak-Bell | Annual review (CRM-2001) | Lake house amount and timing\n- Lake house amount: $400,000 budget (CRM-2001, 2026-09-08); $250,000 budget (PLAN-2001, 2026-02-18); a place they love asking $550,000 (EMAIL-2001-A, 2026-12-16).\n- Lake house timing: target June 2028 (CRM-2001, 2026-09-08); target June 2030 (PLAN-2001, 2026-02-18); would like to close May 2027 (EMAIL-2001-A, 2026-12-16).\n- Ask first: \"What amount do you plan to spend on the lake house, and when do you expect to buy?\"",
+   "start": 26.481,
+   "end": 31.106,
    "reads": [
     {
      "household_id": "HH-2001",
      "source": "crm",
-     "at": 30.436,
+     "at": 27.725,
      "blocked": false,
      "record": {
       "record_id": "CRM-2001",
@@ -448,7 +286,7 @@
     {
      "household_id": "HH-2001",
      "source": "planning",
-     "at": 30.866,
+     "at": 28.247,
      "blocked": false,
      "record": {
       "record_id": "PLAN-2001",
@@ -464,7 +302,7 @@
     {
      "household_id": "HH-2001",
      "source": "email",
-     "at": 31.322,
+     "at": 28.666,
      "blocked": false,
      "record": [
       {
@@ -476,151 +314,14 @@
        "body": "We found a place we love. They want $550,000 and we would like to close in May 2027. Can we go over it when we meet?"
       }
      ]
-    }
-   ],
-   "returned": "PASS"
-  },
-  {
-   "kind": "fact-checker",
-   "household": "HH-2004",
-   "given": "household_id: HH-2004\nApproved sources: crm, planning, email\nDraft statements:\n- Meeting: 2027-01-13, Renata Sousa, Annual review. Needs settling: annual college fund gift.\n- Annual college fund gift: $12,000 (CRM-2004, 2026-07-30); $12,000 (PLAN-2004, 2026-08-03); $20,000 (EMAIL-2004-A, 2026-12-21).\n- First question: Which annual amount do you want to plan on, starting in March?",
-   "start": 28.282,
-   "end": 32.697,
-   "reads": [
-    {
-     "household_id": "HH-2004",
-     "source": "crm",
-     "at": 30.268,
-     "blocked": false,
-     "record": {
-      "record_id": "CRM-2004",
-      "last_updated": "2026-07-30",
-      "household_name": "Sousa",
-      "advisor_id": "ADV-01",
-      "client_since": "2019-05-14",
-      "members": [
-       {
-        "name": "Renata Sousa",
-        "role": "primary",
-        "occupation": "Retired pharmacist"
-       }
-      ],
-      "risk_profile": "Conservative",
-      "college_fund": {
-       "annual_gift": 12000,
-       "first_gift": "2027-03"
-      },
-      "next_meeting": {
-       "date": "2027-01-13",
-       "type": "Annual review"
-      }
-     }
-    },
-    {
-     "household_id": "HH-2004",
-     "source": "planning",
-     "at": 30.704,
-     "blocked": false,
-     "record": {
-      "record_id": "PLAN-2004",
-      "last_updated": "2026-08-03",
-      "risk_profile": "Conservative",
-      "college_fund": {
-       "annual_gift": 12000,
-       "first_gift": "2027-03"
-      },
-      "probability_of_success_pct": 93
-     }
-    },
-    {
-     "household_id": "HH-2004",
-     "source": "email",
-     "at": 30.993,
-     "blocked": false,
-     "record": [
-      {
-       "record_id": "EMAIL-2004-A",
-       "date": "2026-12-21",
-       "from_name": "Renata Sousa",
-       "from": "renata.sousa@example.com",
-       "subject": "College fund",
-       "body": "A second grandchild arrived last week! I would like to give $20,000 a year to the college fund now, still starting in March."
-      }
-     ]
-    }
-   ],
-   "returned": "PASS"
-  },
-  {
-   "kind": "fact-checker",
-   "household": "HH-2005",
-   "given": "household_id: HH-2005\nApproved sources: crm, planning, email\nDraft statements:\n- Meeting: 2027-01-15, Gordon Teague, Annual review. Nothing in conflict.",
-   "start": 29.035,
-   "end": 32.427,
-   "reads": [
-    {
-     "household_id": "HH-2005",
-     "source": "crm",
-     "at": 30.275,
-     "blocked": false,
-     "record": {
-      "record_id": "CRM-2005",
-      "last_updated": "2026-11-04",
-      "household_name": "Teague",
-      "advisor_id": "ADV-01",
-      "client_since": "2020-01-09",
-      "members": [
-       {
-        "name": "Gordon Teague",
-        "role": "primary",
-        "occupation": "Restaurant owner"
-       },
-       {
-        "name": "Lila Teague",
-        "role": "spouse",
-        "occupation": "Physical therapist"
-       }
-      ],
-      "risk_profile": "Growth",
-      "charitable_gift": {
-       "amount": 30000,
-       "target_date": "2027-11"
-      },
-      "next_meeting": {
-       "date": "2027-01-15",
-       "type": "Annual review"
-      }
-     }
-    },
-    {
-     "household_id": "HH-2005",
-     "source": "planning",
-     "at": 30.711,
-     "blocked": false,
-     "record": {
-      "record_id": "PLAN-2005",
-      "last_updated": "2026-11-06",
-      "risk_profile": "Growth",
-      "charitable_gift": {
-       "amount": 30000,
-       "target_date": "2027-11"
-      },
-      "probability_of_success_pct": 90
-     }
-    },
-    {
-     "household_id": "HH-2005",
-     "source": "email",
-     "at": 31.002,
-     "blocked": false,
-     "record": null
     }
    ],
    "returned": "PASS"
   }
  ],
+ "leadReads": [],
  "plan": {
-  "end": 38.093,
-  "text": "# Week of January 11, 2027\n\n**Meetings**\n\n| Date | Client | Meeting type | What needs settling |\n|---|---|---|---|\n| Jan 11 | Harlan Pike | Retirement review | Retirement date |\n| Jan 12 | Petra Novak | Annual review | Lake house amount and timing |\n| Jan 13 | Renata Sousa | Annual review | Annual college fund gift |\n| Jan 15 | Gordon Teague | Annual review | Nothing in conflict |\n\n## Settle with the client\n\n### Harlan Pike\n- **Retirement date:** December 2029 (CRM-2003, 2026-10-05); December 2027 (PLAN-2003, 2025-11-20).\n- **Ask first:** \"When do you plan to retire: December 2027 (PLAN-2003) or December 2029 (CRM-2003)?\"\n\n### Petra Novak\n- **Lake house amount:** $400,000 budget (CRM-2001, 2026-09-08); $250,000 budget (PLAN-2001, 2026-02-18); $550,000 asking price for a place the client found (EMAIL-2001-A, 2026-12-16).\n- **Lake house timing:** June 2028 (CRM-2001, 2026-09-08); June 2030 (PLAN-2001, 2026-02-18); hoped-for closing in May 2027 (EMAIL-2001-A, 2026-12-16).\n- **Ask first:** \"What amount and date do you now have in mind for the lake house?\"\n\n### Renata Sousa\n- **Annual college fund gift:** $12,000 (CRM-2004, 2026-07-30); $12,000 (PLAN-2004, 2026-08-03); $20,000 (EMAIL-2004-A, 2026-12-21).\n- **Ask first:** \"Which annual amount do you want to plan on, starting in March?\"\n\n## Not prepared\n- Naomi Tamura: not in your book. Access is arranged through the firm's usual process.\n\nEach client's full brief is ready. Ask for one by name.\n\nInternal preparation only. Not for distribution to clients."
+  "end": 34.689,
+  "text": "# Week of 2027-01-11\n\n| Date | Client | Meeting type | What needs settling |\n|---|---|---|---|\n| 2027-01-11 (CRM-2003) | Pike | Retirement review (CRM-2003) | Retirement target date (CRM-2003, PLAN-2003) |\n| 2027-01-12 (CRM-2001) | Novak-Bell | Annual review (CRM-2001) | Lake house amount and timing (CRM-2001, PLAN-2001, EMAIL-2001-A) |\n\n## Settle with the client\n\n### Pike\n\n- **Retirement target date:** December 2029 (CRM-2003, 2026-10-05); December 2027 (PLAN-2003, 2025-11-20).\n- **Ask first:** \"When do you plan to retire: December 2027, December 2029 or another date?\"\n\n### Novak-Bell\n\n- **Lake house amount:** $400,000 budget (CRM-2001, 2026-09-08); $250,000 budget (PLAN-2001, 2026-02-18); a place they love asking $550,000 (EMAIL-2001-A, 2026-12-16).\n- **Lake house timing:** June 2028 target (CRM-2001, 2026-09-08); June 2030 target (PLAN-2001, 2026-02-18); would like to close May 2027 (EMAIL-2001-A, 2026-12-16).\n- **Ask first:** \"What amount do you plan to spend on the lake house, and when do you expect to buy?\"\n\nEach client's full brief is ready. Ask for one by name.\n\nInternal preparation only. Not for distribution to clients."
  }
 }

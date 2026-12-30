@@ -1,6 +1,6 @@
 # Adapting a Claude skill to a specific firm
 
-A 30-minute technical demo: take a standard wealth management skill, change it to fit an advisory firm, show that the result works, then have a team of agents prepare a whole week of meetings with it.
+A 30-minute technical demo: take a standard wealth management skill, change it to fit an advisory firm, show that the result works, then have a small team of agents prepare several meetings with it.
 
 All firms, people and data in the demo are fictional.
 
@@ -8,7 +8,7 @@ All firms, people and data in the demo are fictional.
 
 A general-purpose skill doesn't know a firm's rules, data sources or approval process. Here, three records disagree about one client's plan to buy a lake house. [Anthropic's skill](demo/backups/standard-skill.md) stopped and asked the advisor. [The adapted skill](demo/backups/petra-brief.md) delivers a brief that shows every version and turns the conflict into a question for the client. A [second firm](demo/backups/larkmoor-brief.md) uses the same skill with different rules and gets a different brief.
 
-An advisor rarely has just one meeting. `/prep-week` splits a week of them the way a careful office would: one agent for each client, so their facts don't get mixed up, another to check each client's facts, because writers shouldn't check their own work, and a lead that puts it all on one page.
+An advisor rarely has just one meeting. `/prep-week` splits the work into three jobs, the way a careful office would: a preparer for each client, so their facts don't get mixed up, a fact-checker for each client, because writers shouldn't check their own work, and a lead that puts it all on one page.
 
 ## How it fits together
 
@@ -24,23 +24,19 @@ flowchart LR
   C --> R[Advisor reviews]
 ```
 
-For a week of meetings, a lead agent shares out the work. Every agent uses the same MCP server, so the same access rules apply.
+For several meetings, a lead agent shares out the work. This is the demo's example, with two clients. More clients means more agents doing the same jobs. Every agent uses the same MCP server, so the same access rules apply.
 
 ```mermaid
 flowchart LR
   A[Advisor names<br/>the clients] --> L[Lead agent<br/>finds them]
   L --> P1[Preparer<br/>client 1]
   L --> P2[Preparer<br/>client 2]
-  L --> P3[Preparer<br/>client 3]
   P1 --> D[Lead agent<br/>drafts the plan]
   P2 --> D
-  P3 --> D
   D --> C1[Fact-checker<br/>client 1]
   D --> C2[Fact-checker<br/>client 2]
-  D --> C3[Fact-checker<br/>client 3]
   C1 --> F[Lead agent<br/>fixes and delivers]
   C2 --> F
-  C3 --> F
   F --> R[Advisor reviews]
 ```
 
@@ -112,7 +108,7 @@ To try it without installing or using personal settings:
 bash scripts/demo.sh fernhollow   # or larkmoor
 ```
 
-To prepare a week, ask for `/prep-week Harlan Pike, Petra Novak, Renata Sousa, Gordon Teague, Naomi Tamura`. To watch the agents work, run `node scripts/show_agents.mjs` and open <http://localhost:8788>. Its **Saved run** button shows an earlier run without needing Claude.
+To prepare several meetings with a team of agents, ask for `/prep-week Harlan Pike, Petra Novak`. To watch the agents work, run `node scripts/show_agents.mjs` and open <http://localhost:8788>. Its **Saved run** button shows an earlier run without needing Claude.
 
 ## From example to production
 
