@@ -15,3 +15,22 @@ A general-purpose skill doesn't know a firm's rules, data sources or approval pr
 | [Requirements](docs/requirements.md)    | What the demo must show, in priority order, and how to check it  |
 | [Architecture](docs/architecture.md)    | The development environment, and what is reusable or firm-specific |
 | [Walkthrough](docs/walkthrough.md)      | Slides and running order for 30 minutes                          |
+
+## Folders
+
+Empty for now, apart from `docs/`.
+
+| Folder                  | What goes in it                                                     |
+|-------------------------|---------------------------------------------------------------------|
+| `.claude-plugin/`       | The marketplace file that lists the plugins                         |
+| `plugin-src/skills/`    | Skill source, shared by every firm                                  |
+| `plugins/`              | Installable plugins: the standard one and one for each firm         |
+| `server/`               | The MCP server that provides data and enforces access               |
+| `server/firm-profiles/` | What differs between firms: sources, rules, sections and approvers  |
+| `server/sample-data/`   | Fictional client records                                            |
+| `tests/`                | Tests of the server's access rules                                  |
+| `evals/`                | Test requests for the skills, and their results                     |
+| `demo/backups/`         | Saved results to show if the live demo fails                        |
+| `presentation/`         | Slides                                                              |
+| `research/`             | Experiments and white papers, not installed                         |
+| `docs/`                 | Requirements, architecture and walkthrough                          |
