@@ -15,6 +15,7 @@ An advisor rarely has just one meeting. `/prep-week` splits the work into three 
 ## Run the demo
 
 Every person and client record here is made up. The demo takes about ten minutes to walk through.
+To see it before installing anything, watch the [6-minute captioned video](docs/demo.mp4) (no sound).
 
 ### 1. What you need
 
