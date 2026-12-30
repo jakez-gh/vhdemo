@@ -61,3 +61,9 @@ test("every tool is marked read-only", async () => {
   assert.equal(tools.length, 3);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint));
 });
+
+test("a search too short to be a name is turned down, and still logged", async () => {
+  const { call, log } = setup();
+  assert.equal((await call("find_household", { name: "a" })).status, "invalid_request");
+  assert.deepEqual(log.map((e) => e.outcome), ["invalid_request"]);
+});

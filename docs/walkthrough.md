@@ -7,8 +7,9 @@ About 25 minutes, leaving 5 for questions: 5 for slides 1 and 2, 7 for the live 
 - [ ] Terminal 1: `node server/local.mjs`. Keep it visible, because the audit log prints here.
 - [ ] Terminal 2: `bash scripts/demo.sh fernhollow`
 - [ ] Terminal 3: `bash scripts/demo.sh larkmoor`
+- [ ] Terminal 4: open in this folder, for the install.
 - [ ] Browser tabs: this page, the [saved replies](../demo/backups/index.md), and the files linked below.
-- [ ] `node --test` shows 13 passed.
+- [ ] `node --test` shows 14 passed.
 - [ ] One full practice run is done, notifications are off, and only the windows you need are shared.
 
 ## Script
@@ -26,7 +27,13 @@ Type `/clear` before step 3. A made-up name gets the same answer from the server
 
 ## Show the plugin (4 minutes)
 
-A plugin is the package a firm installs.
+A plugin is the package a firm installs. Install it live in Terminal 4, which takes a few seconds:
+
+```
+bash scripts/install_demo.sh
+```
+
+It runs the two real install commands against GitHub, in temporary settings, then lists what arrived: version 1.2.0, one skill, one stop check ("Hooks") and one MCP server. These are the files behind that list:
 
 ```
 meeting-prep-fernhollow/
@@ -41,12 +48,7 @@ meeting-prep-fernhollow/
 3. **[marketplace.json](../.claude-plugin/marketplace.json)** lists both firms' plugins, so people can find and install them from one place.
 4. **Configure it for another firm.** Compare the [Fernhollow](../server/firm-profiles/fernhollow.json) and [Larkmoor](../server/firm-profiles/larkmoor.json) profiles. Larkmoor leaves `email` out of `allowed_sources`, which is why step 2 has no $550,000. The skill is identical.
 
-To install it:
-
-```
-claude plugin marketplace add jakez-gh/vhdemo
-claude plugin install meeting-prep-fernhollow@vhdemo
-```
+**If asked about more workflows:** Anthropic's plugin has eight skills, including `post-meeting`, `compliance` and `portfolio-rebalance-review`. Each could be adapted the same way: start from the standard skill, move the firm's rules into its profile, and test it.
 
 ## Show the skill (4 minutes)
 
@@ -91,6 +93,7 @@ Finish on slide 3.
 - **Claude is slow or fails:** open the [saved reply](../demo/backups/index.md) for that step.
 - **`demo.sh` says the server isn't ready:** restart `node server/local.mjs`.
 - **Time is short:** skip the file tour in "Show the plugin" and only compare the two profiles.
+- **The install fails:** it needs GitHub. Say so and carry on, because the demo sessions load the plugin from this folder.
 
 ## What is simulated
 

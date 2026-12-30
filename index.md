@@ -6,6 +6,7 @@ Each folder that has files in it also has its own `index.md`.
 |-------------------|--------------------------------------------------------------------------------------|
 | `README.md`       | What the demo is, its status and how to run it                                       |
 | `.claude-plugin/` | `marketplace.json`: the list Claude reads to find and install our plugins            |
+| `.github/`        | `workflows/check.yml`: runs every check that doesn't need Claude, on each push       |
 | `demo/`           | `backups/` holds real saved replies to show if the live demo fails                   |
 | `docs/`           | Requirements, architecture and the 30-minute running order                           |
 | `evals/`          | Tests of the skill's replies, with the results before and after a fix                |

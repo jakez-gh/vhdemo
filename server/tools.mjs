@@ -51,7 +51,10 @@ export function createTools({ firm, advisorId, log }) {
       },
       run({ name }) {
         const query = String(name ?? "").trim().toLowerCase();
-        if (query.length < 3) return { status: "invalid_request", message: "Give at least 3 letters of the name." };
+        if (query.length < 3) {
+          audit("find_household", "invalid_request");
+          return { status: "invalid_request", message: "Give at least 3 letters of the name." };
+        }
         const found = Object.entries(crm).filter(([, h]) =>
           [h.household_name, ...h.members.map((m) => m.name)].some((n) => n.toLowerCase().includes(query)));
         const own = found.filter(([, h]) => h.advisor_id === advisorId);

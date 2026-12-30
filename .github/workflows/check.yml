@@ -1,0 +1,26 @@
+# Runs the checks that don't need Claude, on every push. The tests of Claude's replies are run by hand (see evals/).
+name: Check
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Access rules and stop check
+        run: node --test
+      - name: Sample data still disagrees where it should
+        run: python3 scripts/check_sample_data.py
+      - name: Both plugins contain the current skill
+        run: bash scripts/build_plugin.sh --check
+      - name: Saved test results still give the reported scores
+        run: |
+          score() { python3 evals/run_evals.py --grade "evals/results/$1.json" || true; } # It exits 1 unless every reply passed.
+          score before | grep "every rule: 15 of 28"
+          score after | grep "every rule: 27 of 28"
+      - name: Anthropic's plugin is unchanged
+        run: test "$(git rev-parse HEAD:plugins/claude-for-financial-advisors)" = 2cb838e6f5fc103ee4b49076f0cb1ff1e5ee38c9

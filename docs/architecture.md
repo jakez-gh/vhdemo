@@ -2,16 +2,18 @@
 
 ## Development environment
 
-| Part               | Purpose                                                          |
-|--------------------|------------------------------------------------------------------|
-| Build, test, demo  | Separate areas, so unfinished work never reaches a demo          |
-| Plugin marketplace | One place to find and install versioned plugins                  |
-| Skills registry    | A list of reusable skills that developers share                  |
-| MCP connections    | Give Claude controlled access to the firm's data                 |
-| Knowledge sources  | Google Drive, Slack and Confluence                               |
-| Research area      | Experiments and white papers, kept apart from installed plugins  |
+| Part               | Purpose                                                         | Status in this demo                              |
+|--------------------|-----------------------------------------------------------------|--------------------------------------------------|
+| Plugin marketplace | One place to find and install versioned plugins                 | Built: this repository                           |
+| MCP connections    | Give Claude controlled access to the firm's data                | Built, with fictional data on one computer       |
+| Automated tests    | Show that a change works before anyone installs it              | Built                                            |
+| Build, test, demo  | Separate areas, so unfinished work never reaches a demo         | Proposed                                         |
+| Skills registry    | A list of reusable skills that developers share                 | Proposed                                         |
+| Knowledge sources  | Google Drive, Slack and Confluence                              | Proposed                                         |
+| Research area      | Experiments and white papers, kept apart from installed plugins | Proposed                                         |
+| Enterprise sign-on | The server knows which advisor is asking                        | Proposed: the demo uses one fixed advisor        |
 
-On the slide, mark each part as built, tested or proposed.
+The [README](../README.md#how-it-fits-together) shows how the built parts connect.
 
 ## Reusable or firm-specific
 
