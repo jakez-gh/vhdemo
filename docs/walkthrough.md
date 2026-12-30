@@ -12,7 +12,7 @@ Close every terminal left from an earlier demo. Then, in this order:
 - [ ] Terminal 4: open in this folder, for the commands below.
 - [ ] One full practice run is done. Afterwards, type `/clear` in both demo sessions.
 - [ ] Terminal 5: `node scripts/show_agents.mjs`, started after the last practice run. The page should say "Waiting for /prep-week to start".
-- [ ] Share the entire screen, so the terminals show too. Open in one browser window: slides on slide 1, the live view at <http://localhost:8788>, the [saved replies](../demo/backups/index.md), and the files linked below.
+- [ ] Share the entire screen, so the terminals show too. Open in one browser window: slides on slide 1, the live view at <http://localhost:8788>, the [saved replies](../backups/index.md), and the files linked below.
 - [ ] Place the live view beside the Fernhollow terminal, wide enough to read every label.
 - [ ] `bash scripts/preflight.sh` says everything is ready. It names the fix for anything that isn't.
 - [ ] Notifications are off, and this script is on paper or on a screen that isn't shared.
@@ -142,7 +142,7 @@ The current version keeps every rule in **109 of 112**. The three misses are an 
 
 ## Adapt Anthropic's skill, then slide 3 (3 minutes)
 
-Open the [saved reply from Anthropic's skill](../demo/backups/standard-skill.md) to the same request. In two of three runs it stopped and asked which number is right. In the third it asked which Petra. That is a careful default, but this firm wants a brief every time, and only the client knows the answer.
+Open the [saved reply from Anthropic's skill](../backups/standard-skill.md) to the same request. In two of three runs it stopped and asked which number is right. In the third it asked which Petra. That is a careful default, but this firm wants a brief every time, and only the client knows the answer.
 
 What we changed: we added the firm's rules, made a conflict the first section instead of a stop, and removed what this firm doesn't need. What we kept: cite every fact, never guess, and the advisor reviews the result.
 
@@ -152,7 +152,7 @@ Finish on slide 3: 15 of 28 replies kept every rule at first, 27 of 28 after bet
 
 ## If something goes wrong
 
-- **Claude is slow or fails on one client:** open the [saved reply](../demo/backups/index.md) for that step.
+- **Claude is slow or fails on one client:** open the [saved reply](../backups/index.md) for that step.
 - **The week plan is slow or fails:** click **Saved run** in the live view. It shows a real earlier run, with every agent's work. Say that it's saved.
 - **`demo.sh` says the server isn't ready:** restart `node server/local.mjs`.
 - **Time is short:** keep the team of agents. Skip, in this order: Petra's full brief after the week plan, the saved checker test, and the file tour in "Show the plugin" (keep the two profiles).

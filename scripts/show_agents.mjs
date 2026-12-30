@@ -9,7 +9,7 @@ import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const REPO = fileURLToPath(new URL("..", import.meta.url)).replace(/\/$/, "");
-const SAVED = join(REPO, "demo/backups/week-run.json");
+const SAVED = join(REPO, "backups/week-run.json");
 const SESSIONS = join(process.env.CLAUDE_CONFIG_DIR ?? join(homedir(), ".claude"), "projects", REPO.replace(/[^a-zA-Z0-9]/g, "-"));
 
 const parts = (entry) => (Array.isArray(entry.message?.content) ? entry.message.content : []);

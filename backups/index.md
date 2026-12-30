@@ -1,6 +1,6 @@
-# demo/backups: saved replies
+# backups: saved replies
 
-Real replies to show if the live demo fails. The step numbers match the [walkthrough](../../docs/walkthrough.md).
+Real replies to show if the live demo fails. The step numbers match the [walkthrough](../docs/walkthrough.md).
 
 | Item                 | What it is                                                                             |
 |----------------------|----------------------------------------------------------------------------------------|

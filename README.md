@@ -6,7 +6,7 @@ All firms, people and data in the demo are fictional.
 
 ## The idea
 
-A general-purpose skill doesn't know a firm's rules, data sources or approval process. Here, three records disagree about one client's plan to buy a lake house. [Anthropic's skill](demo/backups/standard-skill.md) stopped and asked the advisor. [The adapted skill](demo/backups/petra-brief.md) delivers a brief that shows every version and turns the conflict into a question for the client. A [second firm](demo/backups/larkmoor-brief.md) uses the same skill with different rules and gets a different brief.
+A general-purpose skill doesn't know a firm's rules, data sources or approval process. Here, three records disagree about one client's plan to buy a lake house. [Anthropic's skill](backups/standard-skill.md) stopped and asked the advisor. [The adapted skill](backups/petra-brief.md) delivers a brief that shows every version and turns the conflict into a question for the client. A [second firm](backups/larkmoor-brief.md) uses the same skill with different rules and gets a different brief.
 
 An advisor rarely has just one meeting. `/prep-week` splits the work into three jobs, the way a careful office would: a preparer for each client, so their facts don't get mixed up, a fact-checker for each client, because writers shouldn't check their own work, and a lead that puts it all on one page.
 
@@ -127,7 +127,7 @@ None of this is built. It is what a real firm would need next.
 | [Requirements](docs/requirements.md)   | What the demo must show, in priority order, and how to check it              |
 | [Architecture](docs/architecture.md)   | The development environment, and what is reusable or firm-specific           |
 | [Walkthrough](docs/walkthrough.md)     | The 30-minute script: what to ask and what to point out                      |
-| [Saved replies](demo/backups/index.md) | Real replies for each live step                                              |
+| [Saved replies](backups/index.md) | Real replies for each live step                                              |
 | [Skill test results](evals/RESULTS.md) | What failed, both fixes, and the results, including one agent against a team |
 
 ## Files and folders
