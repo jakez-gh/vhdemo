@@ -13,6 +13,7 @@ import json, os, re, shutil, subprocess, sys, tempfile, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILL = ROOT / "plugin-src/skills/pre-meeting-brief"
@@ -118,6 +119,8 @@ def ask(case, model, plugin, mcp, cwd):
         if event.get("type") == "result":
             run["reply"], run["seconds"] = event.get("result") or "", round(event["duration_ms"] / 1000, 1)
             run["error"] = run["reply"] if event.get("is_error") else None
+            # What Claude Code says the request cost at API prices, and the tokens behind it.
+            run["cost"], run["tokens"] = event.get("total_cost_usd"), event.get("modelUsage")
     if not run["reply"]:
         run["error"] = "no reply"
     return run
@@ -156,6 +159,9 @@ def report(saved):
     print()
     for rule, (ok, total) in tally.items():
         print(f"{rule:<24} {ok} of {total}")
+    costs = [r["cost"] for r in saved["runs"] if r.get("cost") is not None] # Older saved runs have no cost.
+    if costs:
+        print(f"\nMedian time {median(r['seconds'] for r in saved['runs'] if 'seconds' in r):.0f} s, average cost ${sum(costs) / len(costs):.4f} a request")
     print(f"\nReplies that kept every rule: {passed} of {len(saved['runs'])}")
     return passed == len(saved["runs"])
 

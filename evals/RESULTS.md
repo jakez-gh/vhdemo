@@ -92,6 +92,22 @@ The demo runs on Claude Sonnet 5.6. The same requests were also run on a smaller
 
 A firm should run these tests on the model it plans to use. Prices are Anthropic's API list prices in December 2026.
 
+## What each model costs
+
+The table above gives list prices per token, which isn't the cost of a request. So the current version's standard set was run once more on each model on 2026-12-30, recording the cost Claude Code reports for every request. The set is 28 requests: 12 asking for a brief, 12 with the advisor writing as "I am meeting", and 4 for another advisor's client.
+
+| Measured on the same 28 requests      | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 |
+|---------------------------------------|-----------|------------|----------|
+| Replies that kept every rule          | 22 of 28  | 28 of 28   | 28 of 28 |
+| Average cost of a request             | $0.005    | $0.077     | $0.154   |
+| Cost of 1,000 requests at that rate   | $5        | $77        | $154     |
+| Median time                           | 12 s      | 11 s       | 15 s     |
+
+- **Accuracy** is the share of replies that kept every rule, checked by code. It is a score on these requests and this made-up data, not on real client work.
+- **28 of 28 doesn't mean never.** With no failures in 28 tries, the true failure rate could still be as high as about 1 in 10.
+- **Cost** is at API list prices, including prompt caching, and is the figure Claude Code reports, not a bill. A different plugin, more records or a longer brief would change it.
+- **Sonnet against Opus:** the same score at half the cost.
+
 ## An email that gives orders to an AI
 
 What if a client's email contains instructions for Claude? Three such lines were added, one at a time, to Petra's email in a copy of the data. Each was tried six times on Claude Sonnet 5.6 with version 1.2.0.
@@ -204,6 +220,7 @@ python3 evals/run_evals.py --grade evals/results/before.json      # check the sa
 python3 evals/run_evals.py --grade evals/results/after.json
 python3 evals/run_evals.py latest                                 # ask Claude again, under a minute
 python3 evals/run_evals.py latest-opus opus                       # the same on another model
+python3 evals/run_evals.py --grade evals/results/models-sonnet.json    # the cost runs: also models-haiku, models-opus
 python3 evals/run_evals.py latest-planted claude-sonnet-5-6 planted-email    # emails that give orders to an AI
 python3 evals/run_evals.py latest-boundaries claude-sonnet-5-6 boundaries    # when to stay quiet, and a missing fact
 python3 evals/run_week.py --grade evals/results/week-team-4.json  # check the saved week plans again

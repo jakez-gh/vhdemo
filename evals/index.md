@@ -22,5 +22,6 @@
 | `results/week-team-*.*`     | The week plan by the team. `week-team-4`, `busy-3` and `planted-3` are version 1.3.1; earlier numbers are earlier versions |
 | `results/week-single-*.*`   | The same week by one agent                                                                                                 |
 | `results/week-checker-*.*`  | The fact-checker, given correct drafts and drafts with one mistake. Run 3 missed one mistake; run 4 is after the fix       |
+| `results/models-*.json`     | The same requests on Haiku, Sonnet and Opus, with the cost of each                                                          |
 | `results/model-*.*`         | Earlier Haiku and Opus runs, on version 1.1.0                                                                              |
 | `results/pilot.json`        | The first, smaller run, before one check was corrected                                                                     |

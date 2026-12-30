@@ -86,6 +86,7 @@ node --test                                                     # access rules, 
 python3 scripts/check_sample_data.py                            # where the records disagree
 python3 evals/run_evals.py --grade evals/results/before.json    # the skill breaking its rules
 python3 evals/run_evals.py --grade evals/results/after.json     # the same checks after the fix
+python3 evals/run_evals.py --grade evals/results/models-sonnet.json  # accuracy and cost: also models-haiku, models-opus
 python3 evals/run_week.py --grade evals/results/week-team-4.json  # a team of agents, with time and cost
 ```
 
