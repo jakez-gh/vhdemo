@@ -14,7 +14,7 @@ In priority order. If time runs short, protect 1, 3 and 5.
 
 ## 1. The modified skill
 
-Show what changed, and why, in each of these:
+Start with a standard wealth management skill, ideally one of Anthropic's. A general skill can't be copied into a firm unchanged. Show what changed, and why, in each of these:
 
 - Trigger description
 - Steps
@@ -25,6 +25,14 @@ Show what changed, and why, in each of these:
 ## 2. The fictional firm
 
 The business problem: client information is spread across systems that don't talk to each other, so advisors gather it by hand before and after each meeting.
+
+Workflows to choose from: pre-meeting preparation, post-meeting follow-up, financial planning and portfolio proposals.
+
+## 3. The plugin
+
+- Show the folder structure, the manifest, and what is bundled: skills, connectors and settings.
+- Install it live, or show it installed with its version number.
+- Separate what is reusable from what is specific to the firm.
 
 ## 7. The tests
 
@@ -39,7 +47,7 @@ The workflow ends with a person reviewing and approving the result.
 
 ## Optional
 
-- **More workflows:** run one fully and only point to the others.
+- **More workflows:** have two or three, run one fully and only point to the others.
 - **Knowledge layer:** when document search is enough, and when a semantic layer or graph is worth it.
 - **Production:** versioning, deployment, logging, monitoring and rollback.
 

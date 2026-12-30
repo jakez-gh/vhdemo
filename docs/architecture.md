@@ -28,5 +28,5 @@ Keeping these apart is what makes the plugin adaptable to the next firm.
 
 - Access is enforced where the data is served. A prompt can be talked around, but data that is never returned can't leak.
 - An agent helping with one client can see that client's data. A company-wide agent sees nothing about specific clients.
-- Each skill gets only the tools it needs.
-- Requests, including refused ones, are logged.
+- Least privilege: each skill gets only the tools it needs.
+- An audit log records every request, including refused ones.

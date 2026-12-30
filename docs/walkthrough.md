@@ -17,6 +17,11 @@
 | 18-22   | Refused request, tests and human approval                           |
 | 22-30   | Questions                                                           |
 
+## Questions to be ready for
+
+- How were these skills created?
+- How would this change for a different firm?
+
 ## Before presenting
 
 - [ ] The installed plugin matches the latest version
