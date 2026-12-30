@@ -3,3 +3,4 @@
 | Item                   | What it is                                                                                                                                       |
 |------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
 | `check_sample_data.py` | Confirms that the three lake house versions really disagree and that the risk profiles agree. Run it with `python3 scripts/check_sample_data.py` |
+| `ask_server.sh`        | Asks the running server for a household by name, without Claude. Run it with `bash scripts/ask_server.sh Tamura`                                 |
